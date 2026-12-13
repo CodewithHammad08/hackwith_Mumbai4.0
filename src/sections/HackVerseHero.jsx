@@ -35,18 +35,6 @@ const HackVerseHero = ({ onOpenRegister }) => {
     return () => clearInterval(timer);
   }, []);
 
-  const handleScrollToTimeline = (e) => {
-    e.preventDefault();
-    const targetEl = document.querySelector("#timeline");
-    if (targetEl) {
-      if (typeof window !== "undefined" && window.lenis) {
-        window.lenis.scrollTo(targetEl, { offset: -60, duration: 1.4 });
-      } else {
-        targetEl.scrollIntoView({ behavior: "smooth" });
-      }
-    }
-  };
-
   return (
     <section id="hackverse-hero" className="relative z-30 w-full py-16 md:py-24 px-4 sm:px-6 md:px-12 lg:px-16 overflow-hidden">
       
@@ -130,11 +118,11 @@ const HackVerseHero = ({ onOpenRegister }) => {
               </a>
 
               <a
-                href="#timeline"
-                onClick={handleScrollToTimeline}
+                href="mailto:hackwithindia.bvdu@gmail.com?subject=Sponsorship%20Inquiry%20-%20Hack%20With%20Mumbai%204.0"
+                aria-label="Sponsor Hack With Mumbai 4.0 via HackWithIndia BVDU email"
                 className="inline-block bg-black/60 hover:bg-black/90 text-[#f6efe2] px-6 sm:px-7 py-3 border-3 border-[#1a1612] rounded-md font-inter font-bold text-xs sm:text-sm tracking-[0.08em] uppercase shadow-[4px_4px_0px_#ff3d8b] hover:shadow-[6px_6px_0px_#ff3d8b] hover:-translate-x-0.5 hover:-translate-y-0.5 transition-all cursor-pointer select-none"
               >
-                TIMELINE
+                SPONSOR US?
               </a>
             </div>
 

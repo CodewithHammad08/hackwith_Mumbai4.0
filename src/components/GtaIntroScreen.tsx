@@ -1,6 +1,7 @@
 import { useEffect, useState, useCallback, useRef } from "react";
 import { ArrowRight } from "lucide-react";
 import HangingGlassGallery, { GTA_GALLERY_IMAGES } from "@/components/ui/hanging-glass-gallery";
+import { bgmAudio } from "../utils/bgmAudio";
 
 type GtaIntroScreenProps = {
   onComplete: () => void;
@@ -13,9 +14,16 @@ const GtaIntroScreen = ({ onComplete, stayOpen = false }: GtaIntroScreenProps) =
   const [exiting, setExiting] = useState(false);
   const exitedRef = useRef(false);
 
+  useEffect(() => {
+    bgmAudio.setIntroMode(true);
+    bgmAudio.initAutoPlay();
+  }, []);
+
   const handleExit = useCallback(() => {
     if (exitedRef.current) return;
     exitedRef.current = true;
+    bgmAudio.setIntroMode(false);
+    bgmAudio.unlockFromGesture();
     setExiting(true);
     setTimeout(() => {
       onComplete();

@@ -1,21 +1,28 @@
+import { useRef } from "react";
 import gsap from "gsap";
 import { useGSAP } from "@gsap/react";
-import { Users, Check, ArrowRight, Trophy, Sparkles } from "lucide-react";
+import { Users, Check } from "lucide-react";
+import { SyndicateZoomStage } from "../components/ui/syndicate-zoom-stage";
 
-const Lucia = ({ onOpenRegister }) => {
+const Lucia = () => {
+  const sectionRef = useRef(null);
+  const finalPhotoBoxRef = useRef(null);
+  const finalPhotoImgRef = useRef(null);
+
   useGSAP(() => {
-    gsap.to('.lucia-life .img-box', {
+    gsap.to('.img-box', {
       scrollTrigger: {
-        trigger: '.lucia-life',
+        trigger: sectionRef.current,
         start: 'top center',
         end: '80% center',
         scrub: 1.5
       }, y: -120, duration: 1, ease: 'power1.inOut'
     });
-  }, []);
+  }, { scope: sectionRef });
 
   return (
-    <section className="lucia-life">
+    <>
+      <section ref={sectionRef} className="lucia-life">
       <div className="flex flex-col gap-5 items-end img-box lg:w-1/2 ps-4 sm:ps-10 mt-10 lg:mt-96 z-10">
         <div className="lucia-1">
           <img src="/images/lucia-1.webp" alt="Team Lead Persona" />
@@ -58,7 +65,7 @@ const Lucia = ({ onOpenRegister }) => {
             </div>
           </div>
 
-          <ul className="text-xs space-y-1.5 font-bold mb-4">
+          <ul className="text-xs space-y-1.5 font-bold">
             <li className="flex items-center gap-2">
               <Check className="w-4 h-4 text-green-700 shrink-0" />
               <span>Full Access for all 2 to 4 Team Members</span>
@@ -72,19 +79,10 @@ const Lucia = ({ onOpenRegister }) => {
               <span>Direct VC Incubation & Fast-Track Interview Referrals</span>
             </li>
           </ul>
-
-          <button
-            onClick={() => onOpenRegister?.("team")}
-            className="w-full comic-box-sm bg-[#e63946] hover:bg-[#d62839] text-white py-3 px-4 font-round-bold text-xs md:text-sm font-black uppercase tracking-wider flex items-center justify-center gap-2 transition-transform active:translate-y-0.5 cursor-pointer shadow-[3px_3px_0px_#000]"
-          >
-            <span className="w-2 h-2 rounded-full bg-white animate-ping" />
-            <span>REGISTER SQUAD ON UNSTOP</span>
-            <ArrowRight className="w-4 h-4" />
-          </button>
         </div>
 
-        <div className="lucia-2">
-          <img src="/images/lucia-2.webp" alt="Coding Squad" />
+        <div ref={finalPhotoBoxRef} className="lucia-2 overflow-hidden">
+          <img ref={finalPhotoImgRef} src="/images/lucia-2.webp" alt="Coding Squad" />
         </div>
 
         <p className="max-w-xl lg:ps-32 ps-10 mt-6 text-sm text-gray-300">
@@ -92,6 +90,16 @@ const Lucia = ({ onOpenRegister }) => {
         </p>
       </div>
     </section>
+
+      <SyndicateZoomStage
+        sectionRef={sectionRef}
+        photoBoxRef={finalPhotoBoxRef}
+        photoImgRef={finalPhotoImgRef}
+        imageSrc="/images/lucia-2.webp"
+        imageAlt="Coding Squad"
+        nextSectionSelector="#timeline"
+      />
+    </>
   );
 };
 

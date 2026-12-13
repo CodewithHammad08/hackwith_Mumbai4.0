@@ -1,3 +1,4 @@
+import { memo } from "react";
 import { POSTER_THEMES } from "../constants/timelineThemes";
 
 /**
@@ -46,7 +47,7 @@ const BulletCraterSvg = ({ accent, isFinale }) => (
   </svg>
 );
 
-const TimelinePoster = ({
+const TimelinePoster = memo(({
   item,
   index,
   posterRef,
@@ -90,15 +91,14 @@ const TimelinePoster = ({
         aria-hidden="true"
       />
 
-      {/* Grand Finale wall neon spill */}
+      {/* Grand Finale wall neon spill (blur-free multi-stop gradient for fast compositing) */}
       {theme.isFinale && (
         <div
-          className="absolute -inset-4 pointer-events-none -z-10 transition-opacity duration-500"
+          className="absolute -inset-8 pointer-events-none -z-10 transition-opacity duration-500"
           style={{
-            opacity: isActive ? 0.9 : 0.35,
+            opacity: isActive ? 0.92 : 0.3,
             background:
-              "radial-gradient(ellipse at 50% 50%, rgba(255,46,136,0.34) 0%, rgba(106,61,240,0.22) 45%, transparent 74%)",
-            filter: "blur(18px)",
+              "radial-gradient(ellipse at 50% 50%, rgba(255,46,136,0.34) 0%, rgba(106,61,240,0.2) 38%, transparent 72%)",
           }}
         />
       )}
@@ -260,6 +260,8 @@ const TimelinePoster = ({
       </article>
     </div>
   );
-};
+});
+
+TimelinePoster.displayName = "TimelinePoster";
 
 export default TimelinePoster;

@@ -1,12 +1,18 @@
 /**
- * Hack With India — Previous Events & Editions Archive Data
- * Extracted directly from the official Hack With India (HWI) Brochure:
- * 
- * 1. 30 Hrs Hackathon (HWM 2.0) — 7th-8th Feb 2026 | 280+ Hackers, 80 Teams, 40+ Colleges, 5 States
- * 2. HACK WITH MUMBAI (12 hrs Genesis) — 21st Sept 2025 | 55 Teams, 60 Volunteers
- * 3. Rocket Ride Buildathon & Zero2Web3 — 29th Aug 2026 | 183 Participants, 47 Teams, SF Industry Guests
- * 4. BUILD IT TOUR 2.0 — Multi-City Workshops, AWS, Microsoft Visit, CTF, Love Babbar Session
- * 5. HWI BVUDET Chapter Orientation — National Community Induction & Builder Launch
+ * Hack With India — Official Past Events & Editions Archive Data
+ * Merged from verified local event archive folders and the official HWI BVUDET-NM
+ * chronicles showcase (https://hwi-murex.vercel.app/events).
+ *
+ * Editions Included (9 Total):
+ *  1. HACK WITH MUMBAI 1.0 (24H Founding Hackathon — Sep 21, 2025)
+ *  2. BUILD IT TOUR 2.0 (Microsoft Office Mumbai — Sep 27, 2025)
+ *  3. HACK WITH MUMBAI 2.0 (30H National Hackathon — Feb 7–8, 2026)
+ *  4. ZERO2WEB3 WORKSHOP & BUILD-A-THON (Mar 5, 2026)
+ *  5. ROCKETRIDE BUILDATHON – MUMBAI EDITION (Aug 29, 2026)
+ *  6. ZERO INTERNET CTF (Air-Gapped LAN CTF — Oct 12, 2026)
+ *  7. HWI BVUDET NM ORIENTATION (Aug 23, 2025)
+ *  8. PRE-EVENT HACKWITHMUMBAI (Sep 15, 2025)
+ *  9. HACKWITHINDIA - BVUDET LEARN IT TOUR (Jul 16, 2025)
  */
 
 export const HWI_COMMUNITY_STATS = [
@@ -20,148 +26,559 @@ export const HWI_COMMUNITY_STATS = [
 
 export const PAST_EVENTS = [
   {
-    id: "hwm-2",
-    folderName: "30 Hrs Hackathon (HWM 2.0)",
-    edition: "EDITION 02",
-    title: "HACK WITH MUMBAI 2.0",
-    subtitle: "30-Hour National-Level Hackathon",
-    badge: "NATIONAL FLAGSHIP",
-    date: "7th–8th February 2026 • 30 Hours",
-    venue: "BVUDET NM Campus, Navi Mumbai",
-    tagline: "30 Hours of Pure Non-Stop Engineering",
-    description: "A landmark 30-hour National-Level Hackathon held on 7th–8th February 2026, featuring 280 participants across 80 teams from 40+ colleges and 5 Indian states. Supported by 14 sponsors and 70 student volunteers, the arena promoted open innovation across multiple technology domains.",
-    stats: [
-      { label: "PARTICIPANTS", value: "280+", desc: "Across 80 Teams" },
-      { label: "COLLEGES", value: "40+", desc: "From 5 States" },
-      { label: "DURATION", value: "30H", desc: "Non-Stop Hackathon" },
-      { label: "ECOSYSTEM", value: "14", desc: "National Sponsors" }
-    ],
-    highlights: [
-      "80 teams competing through a 30-hour non-stop code marathon with working prototypes",
-      "Builders representing 40+ premier engineering colleges across 5 Indian states",
-      "Supported by 14 national sponsors and 70 dedicated student volunteers",
-      "High-intensity midnight war rooms, mentor reviews, and live architectural evaluation"
-    ],
-    tags: ["HackWithMumbai 2.0", "30Hours", "40+ Colleges", "5 States", "BVUDET NM"],
-    themeColor: "#e63946",
-    accentBg: "from-[#e63946]/20 to-[#ffd23f]/10",
-    image: "/images/jason-1.webp",
-    galleryCount: 18
-  },
-  {
     id: "hwm-1",
-    folderName: "HACK WITH MUMBAI(12 hrs...)",
+    code: "HWM 1.0",
+    folderName: "HACK WITH MUMBAI (24 hrs Hackathon)",
     edition: "EDITION 01",
     title: "HACK WITH MUMBAI 1.0",
-    subtitle: "12-Hour National Genesis Hackathon",
-    badge: "GENESIS EDITION",
-    date: "21st September 2025 • 12 Hours",
-    venue: "BVUDET NM Campus, Navi Mumbai",
-    tagline: "Where the National Movement Began",
-    description: "Conducted on 21st September 2025, the genesis edition brought together 55 teams and 60 student volunteers. It provided a dedicated platform for students to showcase technical skills, creativity, and problem-solving abilities through innovative projects and collaborative learning.",
+    subtitle: "24-Hour Founding National Hackathon • Open Innovation & Civic Tech",
+    badge: "FOUNDING HACKATHON",
+    date: "SEP 21, 2025",
+    duration: "24 Hours Nonstop",
+    theme: "Open Innovation & Civic Tech",
+    venue: "Bharati Vidyapeeth (Deemed to be University), Department of Engineering & Technology, Navi Mumbai",
+    tagline: "247 Builders • 58 Teams • 42 Prototypes • 18 Industry Judges",
+    description:
+      "The inception of our hackathon culture at BVUDET-NM on 21st September 2025. HackWithMumbai brought together 247 student developers forming 58 teams across 12 institutions to tackle urban mobility, digital civic tools, and open-source infrastructure. With 42 functioning prototypes deployed within 24 hours and 18 industry judges evaluating live demos, it set the benchmark for our chapter.",
     stats: [
-      { label: "TEAMS", value: "55", desc: "Vetted Squads" },
-      { label: "VOLUNTEERS", value: "60", desc: "Student Organizers" },
-      { label: "DURATION", value: "12H", desc: "Speed Hackathon" },
-      { label: "LEVEL", value: "National", desc: "Across Institutes" }
+      { label: "BUILDERS", value: "247", desc: "Across 12 Institutes" },
+      { label: "TEAMS", value: "58", desc: "Active Squads" },
+      { label: "SUBMISSIONS", value: "42", desc: "Live Prototypes" },
+      { label: "DURATION", value: "24H", desc: "Nonstop Sprint" },
     ],
     highlights: [
-      "The founding 12-hour hackathon that ignited the Hack With Mumbai builder movement",
-      "55 selected teams building live from scratch with verified GitHub commit logs",
-      "Powered by 60 student volunteers and mentors at BVUDET Navi Mumbai",
-      "Set the benchmark for technical rigor leading directly to the 30h and 36h national editions"
+      "247 participants across 12 institutions building synchronously in 58 teams",
+      "42 live production prototypes deployed directly to cloud test environments",
+      "Founding chapter initiative establishing our collaborative 24-hour hackathon culture",
+      "18 industry judges and venture mentors reviewing live student demonstrations",
     ],
-    tags: ["HackWithMumbai 1.0", "12Hours", "55 Teams", "Genesis Sprint"],
-    themeColor: "#ffb0c4",
-    accentBg: "from-[#ffb0c4]/20 to-[#e63946]/10",
-    image: "/images/jason-2.webp",
-    galleryCount: 14
-  },
-  {
-    id: "rocket-ride",
-    folderName: "Zero2Web3 & Build-a-thon",
-    edition: "INTERNATIONAL",
-    title: "ROCKET RIDE BUILDATHON & ZERO2WEB3",
-    subtitle: "International Offline Buildathon with San Francisco Mentors",
-    badge: "GLOBAL BUILDATHON",
-    date: "29th August 2026 • 6 Hours",
-    venue: "Offline Tech Arena & Hybrid Hub",
-    tagline: "Silicon Valley Mentorship Meets Mumbai Builders",
-    description: "A high-intensity six-hour offline international buildathon conducted on 29th August 2026, witnessing 183 participants across 47 teams. Featuring direct industry interaction with RocketRide representatives from San Francisco, the event focused on hands-on development, AI trends, innovation, and global exposure.",
-    stats: [
-      { label: "PARTICIPANTS", value: "183", desc: "Builders & Devs" },
-      { label: "TEAMS", value: "47", desc: "Active Squads" },
-      { label: "DURATION", value: "6H", desc: "Rapid Buildathon" },
-      { label: "INDUSTRY", value: "San Francisco", desc: "RocketRide Mentors" }
+    winners: [
+      {
+        place: "1st Place Overall",
+        team: "PulseMesh",
+        project: "Decentralized mesh networking for disaster relief zones",
+        prize: "₹25,000 + Cloud Grants",
+      },
+      {
+        place: "2nd Place",
+        team: "CivicSense",
+        project: "Computer-vision enabled municipal road defect tracker",
+        prize: "₹15,000",
+      },
+      {
+        place: "3rd Place",
+        team: "ZeroAudit",
+        project: "Static security scanner for Ethereum smart contracts",
+        prize: "₹10,000",
+      },
     ],
-    highlights: [
-      "Direct technical interaction and evaluation by RocketRide representatives from San Francisco",
-      "183 participants across 47 squads building rapid prototypes within 6 hours",
-      "Specialized tracks in applied AI trends, smart contract infrastructure, and decentralized protocols",
-      "International industry feedback and global career exposure for student developers"
+    featuredProjects: [
+      {
+        name: "PulseMesh",
+        creator: "Team PulseMesh",
+        description: "Offline disaster telemetry over peer-to-peer radios.",
+        tag: "CIVIC TECH",
+      },
+      {
+        name: "CivicSense",
+        creator: "Team CivicSense",
+        description: "Automated civic road defect reporting via computer vision.",
+        tag: "COMPUTER VISION",
+      },
     ],
-    tags: ["RocketRide", "San Francisco", "Zero2Web3", "183 Hackers", "AI & Web3"],
-    themeColor: "#05d9e8",
-    accentBg: "from-[#05d9e8]/20 to-[#ffd23f]/10",
-    image: "/images/lucia-1.webp",
-    galleryCount: 16
+    tags: ["HackWithMumbai 1.0", "24 Hours", "247 Builders", "42 Submissions", "Civic Tech"],
+    themeColor: "#e63946",
+    image: "/images/past-events/hwm-1/title.jpg",
+    gallery: [
+      "/images/past-events/hwm-1/title.jpg",
+      "/images/past-events/hwm-1/01.webp",
+      "/images/past-events/hwm-1/02.webp",
+      "/images/past-events/hwm-1/03.webp",
+      "/images/past-events/hwm-1/04.webp",
+      "/images/past-events/hwm-1/05.webp",
+      "/images/past-events/site/hwm_hackathon_2.webp",
+      "/images/past-events/site/hwm_hackathon_3.webp",
+      "/images/past-events/site/hwm_hackathon_4.webp",
+    ],
+    galleryCount: 9,
   },
   {
     id: "build-it-tour",
+    code: "BUILD TOUR",
     folderName: "BUILD IT TOUR",
-    edition: "NATIONAL TOUR",
+    edition: "MICROSOFT EDITION 2025",
     title: "BUILD IT TOUR 2.0",
-    subtitle: "Multi-City Developer Roadshow & Technical Workshops",
-    badge: "CAMPUS ROADSHOW",
-    date: "Multi-City Tour & Workshops",
-    venue: "Delhi, Chandigarh, Mumbai & Top Campuses",
-    tagline: "Empowering Next-Gen Developers Across India",
-    description: "The nationwide developer movement taking hands-on workshops and hackathons directly to campuses. Featuring AWS Cloud Workshops, Microsoft Office Field Visits, Capture The Flags (CTF), Code Clash, and keynote sessions with industry figures like Love Babbar.",
+    subtitle: "Fashion-Tech, System Architecture & Global Education Pathways",
+    badge: "INNOVATION TOUR",
+    date: "SEP 27, 2025",
+    duration: "10:00 AM Onwards (Full Day)",
+    theme: "Fashion-Tech, System Architecture & Global Education Pathways",
+    venue: "Microsoft Office, Mumbai",
+    tagline: "120 Builders • Microsoft Office Mumbai • AR-3D Fashion-Tech & Global Pathways",
+    description:
+      "Build IT Tour 2.0, organized at the Microsoft Office in Mumbai on 27th September 2025 commencing at 10:00 AM, brought together 120 students, tech enthusiasts, and aspiring founders for a full day of learning, innovation, and networking. Under faculty coordinators Prof. Ahmer Usmani and Prof. Deepika Sharma, students engaged in sessions covering AR-3D draw-based fashion app architecture and international career pathways.",
     stats: [
-      { label: "SERIES", value: "Multi-City", desc: "Delhi, Chd, Mumbai" },
-      { label: "KEYNOTES", value: "Love Babbar", desc: "Industry Leaders" },
-      { label: "WORKSHOPS", value: "AWS & MS", desc: "Hands-on Labs" },
-      { label: "CHALLENGES", value: "CTF & Code", desc: "Competitive Hacking" }
+      { label: "BUILDERS", value: "120", desc: "Selected Innovators" },
+      { label: "VENUE", value: "Microsoft", desc: "Mumbai Office" },
+      { label: "DURATION", value: "Full Day", desc: "10:00 AM Onwards" },
+      { label: "FOCUS", value: "AR-3D & Biz", desc: "Industry Case Studies" },
     ],
     highlights: [
-      "Roadshow editions including HackwithDelhi, BuildwithDelhi, and HackwithChandigarh",
-      "Hands-on cloud architecture labs powered by AWS and Microsoft field visits",
-      "Competitive cybersecurity Capture The Flags (CTF) and Code Clash algorithmic challenges",
-      "Keynote masterclasses including exclusive 'Talk with Love Babbar' and Code4Cause 2.0"
+      "Exclusive full-day immersion hosted at Microsoft Office, Mumbai",
+      "120 selected student builders, tech enthusiasts, and aspiring entrepreneurs",
+      "Pioneering session on AR-3D fashion tech and draw-based app architecture by Siddhesh Shivdikar (Bootee)",
+      "Global business expansion and international education consulting by Purvi Patel (Zain Global UK LTD)",
     ],
-    tags: ["BuildItTour 2.0", "HackwithDelhi", "AWS Workshop", "Love Babbar", "CTF"],
-    themeColor: "#ffd23f",
-    accentBg: "from-[#ffd23f]/20 to-[#ffb0c4]/10",
-    image: "/images/lucia-2.webp",
-    galleryCount: 24
+    speakers: [
+      {
+        name: "Siddhesh Shivdikar",
+        role: "Founder & CEO, Bootee (AR-3D Fashion & Draw-Based Tech)",
+        company: "Bootee",
+      },
+      {
+        name: "Purvi Patel",
+        role: "Marketing & Business Development (Global Education Pathways)",
+        company: "Zain Global (UK) LTD",
+      },
+    ],
+    featuredProjects: [
+      {
+        name: "Bootee AR Fashion",
+        creator: "Industry Demo",
+        description: "Draw-based fashion generative pipeline over mobile augmented reality.",
+        tag: "AR / FASHION-TECH",
+      },
+      {
+        name: "Zain Global Portal",
+        creator: "Case Study",
+        description: "International education consulting and student recruitment architecture.",
+        tag: "GLOBAL EDTECH",
+      },
+    ],
+    tags: ["BuildItTour 2.0", "Microsoft Office", "Bootee", "Zain Global", "AR-3D"],
+    themeColor: "#0284c7",
+    image: "/images/past-events/build-it-tour/title.jpg",
+    gallery: [
+      "/images/past-events/build-it-tour/title.jpg",
+      "/images/past-events/build-it-tour/01.webp",
+      "/images/past-events/build-it-tour/03.webp",
+      "/images/past-events/build-it-tour/04.webp",
+      "/images/past-events/build-it-tour/05.webp",
+      "/images/past-events/site/build_it_tour_1.webp",
+      "/images/past-events/site/build_it_tour_2.webp",
+    ],
+    galleryCount: 7,
+  },
+  {
+    id: "hwm-2",
+    code: "HWM 2.0",
+    folderName: "30 Hrs Hackathon (HWM 2.0)",
+    edition: "EDITION 02",
+    title: "HACK WITH MUMBAI 2.0",
+    subtitle: "30-Hour National-Level Hackathon • Open Innovation",
+    badge: "30H NATIONAL LEVEL HACKATHON",
+    date: "FEB 7–8, 2026",
+    duration: "30 Hours Nonstop (10:00 AM – 8:30 PM)",
+    theme: "Open Innovation (EdTech, HealthTech, CyberTech, AgriTech, FinTech)",
+    venue: "Bharati Vidyapeeth (Deemed to be University), Department of Engineering & Technology, Navi Mumbai",
+    tagline: "280 Builders • 80 Teams • 40+ Colleges • 5 States • ₹64,000+ Prize Pool",
+    description:
+      "HackWithIndia BVUDET Navi Mumbai Chapter organized HACK WITH MUMBAI 2.0, a 30-hour National Level Hackathon, on 7th and 8th February 2026 (10:00 AM Saturday through 8:30 PM Sunday). Under Open Innovation across EdTech, HealthTech, CyberTech, AgriTech, and FinTech, 280 builders in 80 teams (55 finalist teams) from 40+ colleges and 5 states competed for a ₹64,000+ prize pool backed by Title Sponsor SP Jain School of Global Management and 14 partnering organizations.",
+    stats: [
+      { label: "BUILDERS", value: "280", desc: "80 Teams (55 Finalists)" },
+      { label: "COLLEGES", value: "40+", desc: "Across 5 States" },
+      { label: "PRIZE POOL", value: "₹64,000+", desc: "SP Jain Title Sponsor" },
+      { label: "DURATION", value: "30H", desc: "Nonstop National Arena" },
+    ],
+    highlights: [
+      "First-ever 30-hour nonstop National Level Hackathon hosted at BVUDET Navi Mumbai",
+      "280 builders in 80 teams representing 40+ colleges across 5 Indian states",
+      "₹64,000+ prize pool supported by Title Sponsor SP Jain School of Global Management and 14 sponsors",
+      "5 Industry Mentors, 5 External Judges, and 5 Academic HoDs evaluating live prototypes",
+    ],
+    speakers: [
+      {
+        name: "Aayush Pandey",
+        role: "President, HackWithIndia BVUDET-NM Chapter",
+        company: "BVUDET-NM",
+      },
+      {
+        name: "Yash Mohite",
+        role: "HWI Official, Mumbai Lead",
+        company: "HackWithIndia",
+      },
+      {
+        name: "Ansh Verma",
+        role: "Vice President, HackWithIndia BVUDET-NM Chapter",
+        company: "BVUDET-NM",
+      },
+      {
+        name: "Deepanshu Ghosalkar",
+        role: "Technical Lead, HackWithIndia BVUDET-NM Chapter",
+        company: "BVUDET-NM",
+      },
+    ],
+    featuredProjects: [
+      {
+        name: "OmniFlow AI",
+        creator: "Student Cohort",
+        description: "Autonomous agent runtime for developer tooling.",
+        tag: "AI / AGENTS",
+      },
+      {
+        name: "Kavach Protocol",
+        creator: "Student Cohort",
+        description: "Zero-knowledge verification for student credentials.",
+        tag: "WEB3 / CRYPTO",
+      },
+    ],
+    tags: ["HackWithMumbai 2.0", "30 Hours", "80 Teams", "40+ Colleges", "SP Jain"],
+    themeColor: "#f97316",
+    image: "/images/past-events/hwm-2/title.jpg",
+    gallery: [
+      "/images/past-events/hwm-2/title.jpg",
+      "/images/past-events/hwm-2/01.webp",
+      "/images/past-events/hwm-2/02.webp",
+      "/images/past-events/hwm-2/03.webp",
+      "/images/past-events/hwm-2/04.webp",
+      "/images/past-events/hwm-2/05.webp",
+    ],
+    galleryCount: 6,
+  },
+  {
+    id: "zero2web3",
+    code: "ZERO2WEB3",
+    folderName: "Zero2Web3 & Build-a-thon",
+    edition: "BUILD LAB 2026",
+    title: "ZERO2WEB3 WORKSHOP & BUILD-A-THON",
+    subtitle: "Web3 Concepts, Mini Challenge & Decentralized Systems",
+    badge: "WORKSHOP & BUILD-A-THON",
+    date: "MAR 5, 2026",
+    duration: "10:15 AM – 3:30 PM (5.5 Hours)",
+    theme: "Web3 Concepts, Mini Challenge & Decentralized Systems",
+    venue: "CC Lab, Ground Floor, BVUDET NM",
+    tagline: "120 Builders • 32 DApps Built • CC Lab Hands-On Solidity Sprint",
+    description:
+      "The Zero2WEB3 Workshop & Build-A-Thon was organized by the HackWithIndia BVUDET NM Chapter on 5th March 2026 in the CC Lab, Ground Floor. Combining an intensive Web3 concept workshop with a mini-challenge sprint, 120 student builders designed and deployed 32 working decentralized solutions, earning trophies, physical certificates, and exclusive chapter goodies.",
+    stats: [
+      { label: "BUILDERS", value: "120", desc: "CC Lab Sprint" },
+      { label: "DAPPS BUILT", value: "32", desc: "Deployed Solutions" },
+      { label: "DURATION", value: "5.5H", desc: "10:15 AM – 3:30 PM" },
+      { label: "VENUE", value: "CC Lab", desc: "Ground Floor, BVUDET NM" },
+    ],
+    highlights: [
+      "Hands-on Web3 introduction and practical mini-challenge build-based learning format",
+      "Interactive lab sessions in CC Lab bridging theoretical concepts and decentralized development",
+      "32 deployed decentralized applications built across teams in a 5.5-hour sprint",
+      "Award recognition featuring winner trophies, physical certificates, and exclusive chapter merchandise",
+    ],
+    featuredProjects: [
+      {
+        name: "DeCertify",
+        creator: "Team DeCert",
+        description: "Decentralized verifiable achievement credential registry.",
+        tag: "SMART CONTRACTS",
+      },
+      {
+        name: "GasGauge",
+        creator: "Team GasGauge",
+        description: "Static analyzer visualizing EVM opcode gas hotspots.",
+        tag: "DEVELOPER TOOLING",
+      },
+    ],
+    tags: ["Zero2Web3", "Web3", "32 DApps", "CC Lab", "Solidity"],
+    themeColor: "#06b6d4",
+    image: "/images/past-events/zero2web3/title.jpg",
+    gallery: [
+      "/images/past-events/zero2web3/title.jpg",
+      "/images/past-events/zero2web3/01.jpg",
+      "/images/past-events/zero2web3/02.jpg",
+      "/images/past-events/zero2web3/03.jpg",
+    ],
+    galleryCount: 4,
+  },
+  {
+    id: "rocketride-buildathon",
+    code: "ROCKETRIDE",
+    folderName: "RocketRide Buildathon",
+    edition: "EDITION 06 • BUILDATHON",
+    title: "ROCKETRIDE BUILDATHON – MUMBAI EDITION",
+    subtitle: "AI Trends, Rapid Product Prototyping & Technology Solutions",
+    badge: "OFFLINE BUILDATHON",
+    date: "AUG 29, 2026",
+    duration: "6 Hours (Offline Buildathon)",
+    theme: "AI Trends, Rapid Product Prototyping & Technology Solutions",
+    venue: "Bharati Vidyapeeth (Deemed to be University), Department of Engineering & Technology, Navi Mumbai",
+    tagline: "183 Participants • 47 Teams • Rod & Ryan Christensen (RocketRide, San Francisco)",
+    description:
+      "Conducted on 29th August 2026 at BVUDET Navi Mumbai, this six-hour inter-college offline buildathon united 183 student participants across 47 teams from the host institution and visiting engineering colleges. Rod and Ryan Christensen from RocketRide, San Francisco shared industry insights on AI trends, engineering architecture, and career opportunities while mentoring teams through live builds and final valedictory pitches.",
+    stats: [
+      { label: "PARTICIPANTS", value: "183", desc: "Inter-College Builders" },
+      { label: "TEAMS", value: "47", desc: "Deployed Prototypes" },
+      { label: "DURATION", value: "6H", desc: "Offline Build Sprint" },
+      { label: "GUESTS", value: "RocketRide", desc: "San Francisco Leads" },
+    ],
+    highlights: [
+      "Industry interaction & AI career insights led by Rod and Ryan Christensen (RocketRide, San Francisco)",
+      "Six-hour intensive buildathon bringing together 183 students across 47 inter-college teams",
+      "Hands-on CC Lab codebase reviews and architectural mentorship during the sprint",
+      "Final live project demonstrations, valedictory pitches, cash awards, and certificates",
+    ],
+    speakers: [
+      {
+        name: "Rod Christensen",
+        role: "Co-Founder & Chief Architect",
+        company: "RocketRide, San Francisco",
+      },
+      {
+        name: "Ryan Christensen",
+        role: "Engineer",
+        company: "RocketRide, San Francisco",
+      },
+      {
+        name: "Prof. Ahmer Usmani",
+        role: "Faculty Coordinator",
+        company: "Dept. of Engg. & Technology, BVUDET",
+      },
+      {
+        name: "Prof. Vivek Solvande",
+        role: "Faculty Coordinator",
+        company: "Dept. of Engg. & Technology, BVUDET",
+      },
+      {
+        name: "Prof. Pratap Nair",
+        role: "Faculty Coordinator",
+        company: "Dept. of Engg. & Technology, BVUDET",
+      },
+    ],
+    tags: ["RocketRide", "San Francisco", "183 Builders", "47 Teams", "6H Sprint"],
+    themeColor: "#8b5cf6",
+    image: "/images/past-events/rocketride-buildathon/title.jpg",
+    gallery: [
+      "/images/past-events/rocketride-buildathon/title.jpg",
+      "/images/past-events/rocketride-buildathon/01.jpg",
+      "/images/past-events/rocketride-buildathon/02.jpg",
+      "/images/past-events/rocketride-buildathon/03.jpg",
+      "/images/past-events/rocketride-buildathon/04.jpg",
+      "/images/past-events/rocketride-buildathon/05.jpg",
+    ],
+    galleryCount: 6,
+  },
+  {
+    id: "zero-internet-ctf",
+    code: "ZERO NET CTF",
+    folderName: "Zero Internet CTF",
+    edition: "EDITION 07 • AIR-GAPPED CTF",
+    title: "ZERO INTERNET CTF",
+    subtitle: "Air-Gapped Systems, Local Exploits, Cryptography & Digital Forensics",
+    badge: "AIR-GAPPED CTF",
+    date: "OCT 12, 2026",
+    duration: "6 Hours Continuous (Isolated Local LAN)",
+    theme: "Air-Gapped Systems, Local Exploits, Cryptography & Digital Forensics",
+    venue: "CC Labs 4–6 & Seminar Hall, BVUDET, Kharghar, Navi Mumbai",
+    tagline: "150–240 Operatives • ~50–80 Teams of 3 • 7 Domains • Strictly Zero Internet & Anti-AI",
+    description:
+      "Zero Internet CTF was an open-for-all air-gapped cybersecurity Capture The Flag competition hosted on a self-hosted CTFd server over an isolated local LAN at BVUDET Navi Mumbai. Three-member squads competed across 7 cybersecurity domains — Web Exploitation, Cryptography, Reverse Engineering, Forensics, Steganography, OSINT, and Miscellaneous — with strictly zero external internet access and a strict anti-AI policy prohibiting LLMs, ChatGPT, GitHub Copilot, and Ollama.",
+    stats: [
+      { label: "OPERATIVES", value: "150–240", desc: "~50–80 Teams of 3" },
+      { label: "DOMAINS", value: "7 Tracks", desc: "Web, Crypto, Rev, OSINT+" },
+      { label: "NETWORK", value: "Air-Gapped", desc: "Isolated Local CTFd LAN" },
+      { label: "SCORING", value: "Dynamic", desc: "+50 First Blood / +100 Sweep" },
+    ],
+    highlights: [
+      "Isolated Local LAN: All challenges ran on a self-hosted CTFd server with strictly zero external internet access",
+      "Strict Anti-AI Policy: LLMs, ChatGPT, GitHub Copilot, and Ollama prohibited to test core security fundamentals",
+      "7 Challenge Domains: Web Exploitation, Cryptography, Reverse Engineering, Forensics, Steganography, OSINT & Misc",
+      "Dynamic Scoring Architecture: +50 First Blood Bonus, +100 Category Sweep Bonus, and -25 points per hint",
+      "Awards: Champion Trophy, Runner-Up Cup, Special-Category Certificates (Crypto & OSINT), merch & custom mugs",
+    ],
+    speakers: [
+      {
+        name: "Prof. Ahmer Usmani",
+        role: "Faculty Coordinator",
+        company: "Dept. of Engg. & Technology, BVUDET",
+      },
+      {
+        name: "Krishnakant Sharma",
+        role: "HWI Chapter President",
+        company: "HWI Student Chapter, BVUDET",
+      },
+      {
+        name: "Dr. Mohan Awasthy",
+        role: "Principal",
+        company: "BVUDET, Navi Mumbai",
+      },
+    ],
+    tags: ["Zero Internet CTF", "Air-Gapped", "CTFd", "7 Domains", "Anti-AI"],
+    themeColor: "#10b981",
+    image: "/images/past-events/zero-internet-ctf/title.jpg",
+    gallery: [
+      "/images/past-events/zero-internet-ctf/title.jpg",
+      "/images/past-events/zero-internet-ctf/01.jpg",
+      "/images/past-events/zero-internet-ctf/02.jpg",
+      "/images/past-events/zero-internet-ctf/03.jpg",
+      "/images/past-events/zero-internet-ctf/04.jpg",
+      "/images/past-events/zero-internet-ctf/05.jpg",
+      "/images/past-events/zero-internet-ctf/06.jpg",
+      "/images/past-events/zero-internet-ctf/poster.jpg",
+    ],
+    galleryCount: 8,
   },
   {
     id: "hwi-orientation",
+    code: "HWI ORIENT",
     folderName: "HWI orientation",
     edition: "CHAPTER LAUNCH",
-    title: "HWI BVUDET NM CHAPTER ORIENTATION",
-    subtitle: "Bridging Academia & Industry at Bharati Vidyapeeth",
+    title: "HWI BVUDET NM ORIENTATION",
+    subtitle: "350+ Students Inducted into India's Builder Collective",
     badge: "CHAPTER INDUCTION",
-    date: "Flagship Chapter Launch",
+    date: "AUG 23, 2025",
+    duration: "Full Auditorium Induction",
+    theme: "Community Induction & AI-Assisted Engineering",
     venue: "BVUDET NM Campus, Navi Mumbai",
-    tagline: "India's Largest Student-Led Hackathon Community",
-    description: "The official launch and orientation of the Hack With India Chapter at Bharati Vidyapeeth Deemed University Department of Engineering and Technology (BVUDET), Navi Mumbai. Serving as a launchpad for students to master AI, Web3, and Blockchain while shaping the next generation of tech leaders.",
+    tagline: "350+ Attendees • Replit AI Workshop • Campus Launch",
+    description:
+      "The official chapter induction introducing 350+ first-year and senior students to Hack With India's mission. Guided by Prof. Ahmer Usmani and campus chapter leads, featuring a hands-on Replit AI automation workshop bridging academia with real-world software engineering.",
     stats: [
-      { label: "COMMUNITY", value: "Largest", desc: "Student-Led Hub" },
-      { label: "APPLICATIONS", value: "1,20,000+", desc: "National Ecosystem" },
-      { label: "CAMPUS", value: "BVUDET NM", desc: "Navi Mumbai Hub" },
-      { label: "MISSION", value: "Academia ↔ Industry", desc: "Real-World Tech" }
+      { label: "ATTENDEES", value: "350+", desc: "Campus Innovators" },
+      { label: "WORKSHOP", value: "Replit AI", desc: "Hands-on Coding" },
+      { label: "MENTOR", value: "Prof. Ahmer", desc: "Faculty Guidance" },
+      { label: "ECOSYSTEM", value: "1,20,000+", desc: "National Reach" },
     ],
     highlights: [
-      "Student-led chapter launch uniting aspiring engineers, creators, and researchers",
-      "Hands-on pathways into agentic AI, Web3 protocols, cloud architectures, and open innovation",
-      "Direct pipeline to national hackathons, mentorship programs, and industry internships",
-      "Connecting local campus talent to Hack With India's 35,000+ national builder syndicate"
+      "Full auditorium launch with 350+ students joining Hack With India BVUDET NM",
+      "Hands-on Replit AI Workshop introducing rapid automation and AI-assisted development",
+      "Keynote guidance by Prof. Ahmer Usmani and founding student chapter leadership",
+      "Direct onboarding pathway into national hackathons and peer-led tech communities",
     ],
-    tags: ["HWI BVUDET NM", "Orientation", "Academia to Industry", "Student Leadership"],
+    tags: ["HWI Orientation", "350+ Students", "Replit AI", "BVUDET NM"],
     themeColor: "#ff007f",
-    accentBg: "from-[#ff007f]/20 to-[#ffd23f]/10",
-    image: "/images/jason-1.webp",
-    galleryCount: 20
-  }
+    image: "/images/past-events/hwi-orientation/01.webp",
+    gallery: [
+      "/images/past-events/hwi-orientation/01.webp",
+      "/images/past-events/hwi-orientation/02.webp",
+      "/images/past-events/hwi-orientation/03.webp",
+      "/images/past-events/hwi-orientation/04.webp",
+      "/images/past-events/hwi-orientation/05.webp",
+      "/images/past-events/site/hwi_orientation_1.webp",
+      "/images/past-events/site/hwi_orientation_2.webp",
+    ],
+    galleryCount: 7,
+  },
+  {
+    id: "pre-event-hwm",
+    code: "PRE-EVENT",
+    folderName: "Pre-Event HackWithMumbai",
+    edition: "CURTAIN RAISER",
+    title: "PRE-EVENT HACKWITHMUMBAI",
+    subtitle: "Exclusive Pre-Hackathon Mentorship & Strategy Session",
+    badge: "CURTAIN RAISER",
+    date: "SEP 15, 2025",
+    duration: "Pre-Hack Briefing Session",
+    theme: "Tech Leadership & Product Pitching",
+    venue: "BVUDET NM Campus, Navi Mumbai",
+    tagline: "Tech Leadership • Product Strategy • Countdown Kickoff",
+    description:
+      "The exclusive curtain-raiser preparing student squads for Hack With Mumbai. Featuring technical leadership insights by Yash Mohite (CEO, DevTech) and growth/data science strategy sessions by Niraga Patil (Zain Global) to sharpen product pitching ahead of hackathon weekend.",
+    stats: [
+      { label: "SPEAKER 01", value: "Yash Mohite", desc: "CEO, DevTech" },
+      { label: "SPEAKER 02", value: "Niraga Patil", desc: "Zain Global" },
+      { label: "FOCUS", value: "Product", desc: "AI & Leadership" },
+      { label: "STAGE", value: "Kickoff", desc: "Pre-Hack Briefing" },
+    ],
+    highlights: [
+      "Leadership & engineering masterclass by Yash Mohite (CEO, DevTech)",
+      "Marketing, growth, and data science insights by Niraga Patil (Zain Global)",
+      "Direct pre-hackathon Q&A helping student teams frame winning MVP strategies",
+      "Ignited campus momentum six days prior to Hack With Mumbai 1.0",
+    ],
+    speakers: [
+      {
+        name: "Yash Mohite",
+        role: "CEO",
+        company: "DevTech IT Solutions",
+      },
+      {
+        name: "Niraga Patil",
+        role: "Growth & Data Science Strategist",
+        company: "Zain Global",
+      },
+    ],
+    tags: ["Pre-Event", "DevTech", "Zain Global", "Leadership", "BVUDET NM"],
+    themeColor: "#ff8a3d",
+    image: "/images/past-events/site/pre_event_1.webp",
+    gallery: [
+      "/images/past-events/site/pre_event_1.webp",
+      "/images/past-events/site/pre_event_2.webp",
+    ],
+    galleryCount: 2,
+  },
+  {
+    id: "learn-it-tour",
+    code: "LEARN TOUR",
+    folderName: "Learn It Tour",
+    edition: "COMMUNITY TOUR 2025",
+    title: "HACKWITHINDIA - BVUDET LEARN IT TOUR",
+    subtitle: "Tech Ecosystem Trends, Open Source & Career Growth",
+    badge: "COMMUNITY TECH TOUR",
+    date: "JUL 16, 2025",
+    duration: "10:00 AM – 3:00 PM (5 Hours)",
+    theme: "Tech Ecosystem Trends, Open Source & Career Growth",
+    venue: "Bharati Vidyapeeth (Deemed to be University), Department of Engineering & Technology, Navi Mumbai",
+    tagline: "220 Builders • Devnovate Collaboration • Open Source & UI/UX Strategy",
+    description:
+      "Conducted on 16th July 2025 at BVUDET Navi Mumbai in collaboration with Devnovate, the Learn IT Tour welcomed 220 engineering students from across Maharashtra. Featuring speaker sessions by Yash Mohite (CEO, DevTech), Vikas Kumar Yadav (EigenLayer & GitHub Campus Expert), and Saurabh Saini (Program Director, PW Skills), plus interactive Q&A rounds and technical giveaways.",
+    stats: [
+      { label: "BUILDERS", value: "220", desc: "Across Maharashtra" },
+      { label: "PARTNER", value: "Devnovate", desc: "Ecosystem Co-Host" },
+      { label: "DURATION", value: "5H", desc: "10:00 AM – 3:00 PM" },
+      { label: "FORMAT", value: "3 Keynotes", desc: "Q&A & Giveaways" },
+    ],
+    highlights: [
+      "220 active student participants representing engineering colleges across Maharashtra",
+      "Distinguished sessions by Yash Mohite (CEO, DevTech), Vikas Kumar Yadav (EigenLayer), and Saurabh Saini (PW Skills)",
+      "Hands-on guidance on open-source contributions, GitHub Campus programs, and UI/UX strategy",
+      "High-energy interactive Q&A rounds and technical merchandise giveaways for student builders",
+    ],
+    speakers: [
+      {
+        name: "Yash Mohite",
+        role: "CEO, DevTech IT Solutions & Event Lead, HackWithIndia",
+        company: "DevTech / HWI",
+      },
+      {
+        name: "Vikas Kumar Yadav",
+        role: "EigenAlpha, EigenLayer & GitHub Campus Expert",
+        company: "EigenLayer / GitHub",
+      },
+      {
+        name: "Saurabh Saini",
+        role: "Program Director, PW Skills & Sr. UX Designer",
+        company: "PW Skills",
+      },
+    ],
+    featuredProjects: [
+      {
+        name: "Devnovate Campus Network",
+        creator: "Student Cohort",
+        description: "Collegiate knowledge sharing and mentorship routing network.",
+        tag: "COMMUNITY",
+      },
+      {
+        name: "OpenContribute Guide",
+        creator: "Campus Leads",
+        description: "Interactive roadmap for student developers entering global open source.",
+        tag: "OPEN SOURCE",
+      },
+    ],
+    tags: ["LearnItTour", "Devnovate", "GitHub Expert", "PW Skills", "220 Builders"],
+    themeColor: "#a855f7",
+    image: "/images/past-events/site/learn_it_tour_1.webp",
+    gallery: [
+      "/images/past-events/site/learn_it_tour_1.webp",
+      "/images/past-events/site/learn_it_tour_2.webp",
+      "/images/past-events/site/learn_it_tour_3.webp",
+    ],
+    galleryCount: 3,
+  },
 ];

@@ -433,26 +433,26 @@ main {
     }
 
     .jason-1 {
-      @apply bg-yellow lg:h-[80vh] w-auto -translate-x-5;
+      @apply bg-yellow aspect-[16/10] w-full max-w-2xl -translate-x-5 overflow-hidden;
 
       img {
-        @apply size-full object-cover [object-position:5%_center] hover:scale-[0.98] transition duration-700 ease-in-out;
+        @apply size-full object-cover object-center hover:scale-[0.98] transition duration-700 ease-in-out;
       }
     }
 
     .jason-2 {
-      @apply bg-yellow h-[90vh] w-auto md:mt-36 mt-20 -translate-x-5;
+      @apply bg-yellow aspect-[4/3] w-full md:mt-24 mt-14 -translate-x-5 overflow-hidden;
 
       img {
-        @apply size-full object-cover [object-position:80%_center] hover:scale-x-[0.97] hover:scale-y-[0.98] transition duration-700 ease-in-out;
+        @apply size-full object-cover object-center hover:scale-x-[0.97] hover:scale-y-[0.98] transition duration-700 ease-in-out;
       }
     }
 
     .jason-3 {
-      @apply bg-yellow h-[50vh] md:w-[60%] -translate-x-5;
+      @apply bg-yellow aspect-[4/3] w-full md:w-[72%] -translate-x-5 overflow-hidden;
 
       img {
-        @apply size-full object-cover [object-position:42%_center] hover:scale-[0.97] transition duration-700 ease-in-out;
+        @apply size-full object-cover object-center hover:scale-[0.97] transition duration-700 ease-in-out;
       }
     }
   }

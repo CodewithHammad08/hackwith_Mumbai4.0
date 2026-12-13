@@ -17,6 +17,7 @@ export class TimelineVfxEngine {
     this.flashes = [];
     this.activeProjectiles = [];
     this.isMobile = false;
+    this.isActive = false;
     this.rafId = null;
     this.lastTime = 0;
   }
@@ -25,13 +26,33 @@ export class TimelineVfxEngine {
     if (!this.canvas) return;
     const rect = this.canvas.getBoundingClientRect();
     this.isMobile = typeof window !== "undefined" && window.innerWidth < 768;
-    this.dpr = Math.min(window.devicePixelRatio || 1, this.isMobile ? 1.5 : 2);
+    this.dpr = Math.min(window.devicePixelRatio || 1, this.isMobile ? 1.25 : 1.5);
     this.width = Math.max(1, rect.width);
     this.height = Math.max(1, rect.height);
     this.canvas.width = Math.round(this.width * this.dpr);
     this.canvas.height = Math.round(this.height * this.dpr);
     if (this.ctx) {
       this.ctx.setTransform(this.dpr, 0, 0, this.dpr, 0, 0);
+    }
+  }
+
+  hasWork() {
+    return (
+      this.activeProjectiles.length > 0 ||
+      this.flashes.length > 0 ||
+      this.shockwaves.length > 0 ||
+      this.debris.length > 0 ||
+      this.dust.length > 0 ||
+      this.sparks.length > 0
+    );
+  }
+
+  setActive(active) {
+    this.isActive = Boolean(active);
+    if (this.isActive && this.hasWork()) {
+      this.start();
+    } else if (!this.isActive) {
+      this.stop();
     }
   }
 
@@ -43,6 +64,10 @@ export class TimelineVfxEngine {
       this.lastTime = now;
       this.update(dt);
       this.render();
+      if (!this.isActive || !this.hasWork()) {
+        this.rafId = null;
+        return;
+      }
       this.rafId = requestAnimationFrame(loop);
     };
     this.rafId = requestAnimationFrame(loop);
@@ -72,7 +97,14 @@ export class TimelineVfxEngine {
    * Each projectile item: { startX, startY, endX, endY, progress, accentColor, scale }
    */
   setScrollProjectiles(projectiles) {
-    this.activeProjectiles = projectiles || [];
+    const next = projectiles || [];
+    const hadPrev = this.activeProjectiles.length > 0;
+    this.activeProjectiles = next;
+    if (next.length > 0) {
+      if (this.isActive) this.start();
+    } else if (hadPrev && !this.hasWork() && this.ctx) {
+      this.ctx.clearRect(0, 0, this.width, this.height);
+    }
   }
 
   /**
@@ -166,6 +198,10 @@ export class TimelineVfxEngine {
         life: 0,
         maxLife: 0.18 + Math.random() * 0.26,
       });
+    }
+
+    if (this.isActive) {
+      this.start();
     }
   }
 

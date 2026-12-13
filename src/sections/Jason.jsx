@@ -115,17 +115,17 @@ const Jason = () => {
 
         {/* Left Column Image (Appears driven by scroll) */}
         <div className="jason-2">
-          <img src="/images/jason-2.webp" alt="Hack With India Hands-on Coding" />
+          <img src="/images/hwi-about-2.jpg" alt="Hack With Mumbai Organizing Team" />
         </div>
       </div>
 
       {/* Right Column Images (Preserving layout with scroll-driven parallax and appearance) */}
       <div className="space-y-5 mt-10 lg:mt-96 img-box z-10">
         <div className="jason-1">
-          <img src="/images/jason-1.webp" alt="Hack With India Hackathon Arena" />
+          <img src="/images/hwi-about-1.jpg" alt="Hack With Mumbai 2.0 Builders Community" />
         </div>
         <div className="jason-3">
-          <img src="/images/jason-3.webp" alt="Hack With India Mentorship & Code Review" />
+          <img src="/images/hwi-about-3.jpg" alt="Hack With India Auditorium Audience & Mentors" />
         </div>
       </div>
     </section>

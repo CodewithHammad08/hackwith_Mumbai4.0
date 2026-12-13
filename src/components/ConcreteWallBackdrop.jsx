@@ -1,9 +1,11 @@
+import { memo } from "react";
+
 /**
  * Continuous dark, weathered Miami concrete wall backdrop.
- * Renders plaster imperfections, hairline cracks, water stains,
- * subtle pink/purple/cyan neon wall bounce, and fine analog film grain.
+ * Memoized and GPU-friendly (uses lightweight CSS gradients & micro-grain
+ * without expensive SVG feTurbulence filters or per-frame React re-renders).
  */
-const ConcreteWallBackdrop = ({ finaleGlow = 0 }) => {
+const ConcreteWallBackdrop = memo(() => {
   return (
     <div className="absolute inset-0 pointer-events-none select-none overflow-hidden bg-[#0c0b10]">
       {/* Base concrete plaster tonal gradient */}
@@ -43,15 +45,15 @@ const ConcreteWallBackdrop = ({ finaleGlow = 0 }) => {
         }}
       />
 
-      {/* Subtle Vice City neon alley bounce (pink/purple left-top, sunset-red right, muted cyan accent) */}
+      {/* Base Vice City neon alley bounce */}
       <div
-        className="absolute inset-0 transition-opacity duration-500"
+        className="absolute inset-0"
         style={{
           backgroundImage: `
-            radial-gradient(ellipse 45% 40% at 8% 15%, rgba(255, 46, 136, ${0.14 + finaleGlow * 0.08}) 0%, transparent 70%),
-            radial-gradient(ellipse 40% 38% at 92% 24%, rgba(230, 57, 70, ${0.13 + finaleGlow * 0.08}) 0%, transparent 70%),
-            radial-gradient(ellipse 50% 42% at 52% 82%, rgba(106, 61, 240, ${0.14 + finaleGlow * 0.14}) 0%, transparent 72%),
-            radial-gradient(ellipse 35% 32% at 82% 86%, rgba(25, 181, 165, ${0.07 + finaleGlow * 0.08}) 0%, transparent 70%)
+            radial-gradient(ellipse 45% 40% at 8% 15%, rgba(255, 46, 136, 0.14) 0%, transparent 70%),
+            radial-gradient(ellipse 40% 38% at 92% 24%, rgba(230, 57, 70, 0.13) 0%, transparent 70%),
+            radial-gradient(ellipse 50% 42% at 52% 82%, rgba(106, 61, 240, 0.14) 0%, transparent 72%),
+            radial-gradient(ellipse 35% 32% at 82% 86%, rgba(25, 181, 165, 0.07) 0%, transparent 70%)
           `,
         }}
       />
@@ -79,20 +81,16 @@ const ConcreteWallBackdrop = ({ finaleGlow = 0 }) => {
         </g>
       </svg>
 
-      {/* Fine plaster concrete grain + analog film grain */}
-      <svg className="absolute inset-0 w-full h-full opacity-[0.14] mix-blend-overlay" aria-hidden="true">
-        <filter id="concrete-plaster-grain">
-          <feTurbulence
-            type="fractalNoise"
-            baseFrequency="0.72"
-            numOctaves="4"
-            seed="17"
-            stitchTiles="stitch"
-          />
-          <feColorMatrix type="saturate" values="0" />
-        </filter>
-        <rect width="100%" height="100%" filter="url(#concrete-plaster-grain)" />
-      </svg>
+      {/* Lightweight plaster & analog grain texture (zero SVG filter cost) */}
+      <div
+        className="absolute inset-0 opacity-[0.07]"
+        style={{
+          backgroundImage:
+            "radial-gradient(rgba(255,255,255,0.45) 0.65px, transparent 0.65px), radial-gradient(rgba(0,0,0,0.55) 0.65px, transparent 0.65px)",
+          backgroundSize: "5px 5px, 7px 7px",
+          backgroundPosition: "0 0, 2px 3px",
+        }}
+      />
 
       {/* Atmospheric smoke / street haze drifting across lower concrete */}
       <div
@@ -112,6 +110,8 @@ const ConcreteWallBackdrop = ({ finaleGlow = 0 }) => {
       />
     </div>
   );
-};
+});
+
+ConcreteWallBackdrop.displayName = "ConcreteWallBackdrop";
 
 export default ConcreteWallBackdrop;

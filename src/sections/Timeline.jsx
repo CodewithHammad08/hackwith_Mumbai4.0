@@ -11,12 +11,14 @@ import { timelineAudio } from "../utils/timelineAudio";
 
 /**
  * Scroll schedule for the coordinated master sequence (progress 0 -> 1):
- * - 0.000 -> 0.145 : Scene 01 (Character intro video, guns aimed -> firing climax)
- * - 0.145 -> 0.215 : Scene 02 (Muzzle flash, lens break, push-in match-cut, Bullet 01 flight)
+ * - 0.000 -> 0.145 : Scene 01 (Character intro frames, guns aimed -> firing climax)
+ * - 0.145 -> 0.215 : Scene 02 (Muzzle flash, push-in match-cut, Bullet 01 flight)
  * - 0.215 -> 0.890 : Scene 03-04 (6 bullet impacts & vintage poster reveals across the wall)
  * - 0.890 -> 1.000 : Scene 05 (Grand Finale completed wall hold)
  */
-const VIDEO_CLIMAX_END = 3.55; // Right after dual muzzle burst & lens shatter (~3.0-3.45s)
+const INTRO_FRAME_COUNT = 86; // Covers 0.00s -> 3.55s at 24fps cleanly with zero decoder seek stalls
+const INTRO_FRAME_URL = (idx) =>
+  `/frames/timeline/frame-${String(idx + 1).padStart(3, "0")}.webp`;
 
 const SHOT_WINDOWS = [
   // Phase 01 — 09:30 (Right side): linked directly to the intro shot transition
@@ -103,9 +105,10 @@ const Timeline = () => {
   const sectionRef = useRef(null);
   const stageRef = useRef(null);
   const videoLayerRef = useRef(null);
-  const videoRef = useRef(null);
+  const introCanvasRef = useRef(null);
   const muzzleFlashRef = useRef(null);
   const wallLayerRef = useRef(null);
+  const finaleGlowRef = useRef(null);
   const wallCameraRef = useRef(null);
   const wallShakeRef = useRef(null);
   const wallHeaderRef = useRef(null);
@@ -125,9 +128,7 @@ const Timeline = () => {
   const mobileSlotRefs = useRef([]);
 
   const [activePhase, setActivePhase] = useState(-1);
-  const [finaleGlow, setFinaleGlow] = useState(0);
   const [soundEnabled, setSoundEnabled] = useState(false);
-  const [videoError, setVideoError] = useState(false);
   const [reducedMotion, setReducedMotion] = useState(false);
 
   // Detect prefers-reduced-motion cleanly
@@ -148,8 +149,8 @@ const Timeline = () => {
   useEffect(() => {
     const section = sectionRef.current;
     const stage = stageRef.current;
-    const video = videoRef.current;
-    const canvas = vfxCanvasRef.current;
+    const introCanvas = introCanvasRef.current;
+    const vfxCanvas = vfxCanvasRef.current;
     if (!section || !stage) return;
 
     // Reduced-motion fallback: reveal wall and all 6 posters cleanly without pin/shake
@@ -162,193 +163,297 @@ const Timeline = () => {
       });
       if (wallLayerRef.current) gsap.set(wallLayerRef.current, { opacity: 1 });
       if (wallHeaderRef.current) gsap.set(wallHeaderRef.current, { opacity: 1, y: 0 });
+      if (finaleGlowRef.current) finaleGlowRef.current.style.opacity = "1";
       setActivePhase(5);
-      setFinaleGlow(1);
       return;
     }
 
     let isDestroyed = false;
-    let isVisible = false;
-    let isSeeking = false;
-    let pendingSeekTime = null;
-    let targetVideoTime = 0.04;
-    let currentVideoTime = 0.04;
-    let watchdogTimer = null;
-    let rafId = null;
     let lastProgress = 0;
     let lastTriggeredPhase = -1;
     let shakeAmp = 0;
     let shakeTime = 0;
+    let shakeRafId = null;
 
-    // Initialize Canvas VFX Engine
+    // ─── Instant Pre-Decoded Frame Scrubber (Zero MP4 Keyframe Decoder Stalls) ───
+    const frames = new Array(INTRO_FRAME_COUNT).fill(null);
+    const introCtx = introCanvas
+      ? introCanvas.getContext("2d", { alpha: false, desynchronized: true })
+      : null;
+    let introCW = 0;
+    let introCH = 0;
+    let currentFrameFloat = 0;
+    let drawnFrameIdx = -1;
+
+    const resizeIntroCanvas = () => {
+      if (!introCanvas || !introCtx) return;
+      const dpr = Math.min(window.devicePixelRatio || 1, window.innerWidth < 768 ? 1.25 : 1.5);
+      introCW = Math.max(1, introCanvas.clientWidth || window.innerWidth);
+      introCH = Math.max(1, introCanvas.clientHeight || window.innerHeight);
+      introCanvas.width = Math.round(introCW * dpr);
+      introCanvas.height = Math.round(introCH * dpr);
+      introCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      drawnFrameIdx = -1;
+    };
+
+    const resolveDecodedFrame = (targetIdx) => {
+      const clamped = Math.max(0, Math.min(INTRO_FRAME_COUNT - 1, Math.round(targetIdx)));
+      const direct = frames[clamped];
+      if (direct && direct.complete && direct.naturalWidth > 0) return direct;
+      for (let offset = 1; offset < INTRO_FRAME_COUNT; offset++) {
+        const prev = clamped - offset;
+        if (prev >= 0 && frames[prev]?.complete && frames[prev].naturalWidth > 0) {
+          return frames[prev];
+        }
+        const next = clamped + offset;
+        if (next < INTRO_FRAME_COUNT && frames[next]?.complete && frames[next].naturalWidth > 0) {
+          return frames[next];
+        }
+      }
+      return null;
+    };
+
+    const drawIntroFrame = (idx, force = false) => {
+      if (!introCtx || introCW === 0 || introCH === 0) return;
+      const rounded = Math.max(0, Math.min(INTRO_FRAME_COUNT - 1, Math.round(idx)));
+      if (!force && rounded === drawnFrameIdx) return;
+
+      const img = resolveDecodedFrame(rounded);
+      if (!img) return;
+
+      const imgAspect = img.naturalWidth / img.naturalHeight;
+      const canvasAspect = introCW / introCH;
+      let drawW = introCW;
+      let drawH = introCH;
+      let offsetX = 0;
+      let offsetY = 0;
+
+      // Exact object-cover + objectPosition: "50% 42%" parity
+      if (imgAspect > canvasAspect) {
+        drawH = introCH;
+        drawW = introCH * imgAspect;
+        offsetX = (introCW - drawW) * 0.5;
+      } else {
+        drawW = introCW;
+        drawH = introCW / imgAspect;
+        offsetY = (introCH - drawH) * 0.42;
+      }
+
+      introCtx.drawImage(img, offsetX, offsetY, drawW, drawH);
+      drawnFrameIdx = rounded;
+    };
+
+    // Priority preloader: frame 0 first -> sparse every-4th frames -> remaining in-betweens
+    let preloadStarted = false;
+    const loadSingleFrame = (i) =>
+      new Promise((resolve) => {
+        if (isDestroyed || frames[i]) {
+          resolve();
+          return;
+        }
+        const img = new Image();
+        img.decoding = "async";
+        img.onload = () => {
+          frames[i] = img;
+          if (i === 0 || Math.abs(currentFrameFloat - i) <= 2) {
+            drawIntroFrame(currentFrameFloat, true);
+          }
+          if (typeof img.decode === "function") {
+            img.decode().catch(() => {}).finally(resolve);
+          } else {
+            resolve();
+          }
+        };
+        img.onerror = () => resolve();
+        img.src = INTRO_FRAME_URL(i);
+      });
+
+    const startFramePreload = () => {
+      if (preloadStarted || isDestroyed) return;
+      preloadStarted = true;
+
+      const keyOrder = [];
+      const fillOrder = [];
+      for (let i = 1; i < INTRO_FRAME_COUNT; i++) {
+        if (i % 4 === 0) keyOrder.push(i);
+        else fillOrder.push(i);
+      }
+      const queue = [...keyOrder, ...fillOrder];
+
+      let cursor = 0;
+      const CONCURRENCY = 6;
+      const worker = async () => {
+        while (!isDestroyed && cursor < queue.length) {
+          const nextIdx = queue[cursor++];
+          await loadSingleFrame(nextIdx);
+        }
+      };
+      for (let w = 0; w < CONCURRENCY; w++) {
+        worker();
+      }
+    };
+
+    resizeIntroCanvas();
+    loadSingleFrame(0).then(() => {
+      drawIntroFrame(0, true);
+    });
+
+    // Trigger background preloading well before the user reaches #timeline
+    const preloadTimer = setTimeout(startFramePreload, 450);
+
+    // ─── Initialize On-Demand Canvas VFX Engine ───
     let vfx = null;
-    if (canvas) {
-      vfx = new TimelineVfxEngine(canvas);
+    if (vfxCanvas) {
+      vfx = new TimelineVfxEngine(vfxCanvas);
       vfx.resize();
-      vfx.start();
     }
 
+    // ─── Pre-Cached Geometry (Zero Layout Thrashing During Scroll) ───
+    let cachedDesktopPts = [];
+    let cachedCameraCenter = { x: 0, y: 0 };
+    let cachedMobilePts = [];
+    let cachedMobileTargetsY = [];
+    let cachedCanvasSize = { w: window.innerWidth, h: window.innerHeight };
+
+    const measureLayoutGeometry = () => {
+      if (!vfxCanvas) return;
+      const cRect = vfxCanvas.getBoundingClientRect();
+      cachedCanvasSize = {
+        w: Math.max(1, cRect.width),
+        h: Math.max(1, cRect.height),
+      };
+
+      const camEl = wallCameraRef.current;
+      const prevCamTransform = camEl ? camEl.style.transform : "";
+      if (camEl) {
+        camEl.style.transform = "translate3d(0, 0, 0) scale(1)";
+        const camRect = camEl.getBoundingClientRect();
+        cachedCameraCenter = {
+          x: camRect.left - cRect.left + camRect.width * 0.5,
+          y: camRect.top - cRect.top + camRect.height * 0.5,
+        };
+      }
+
+      cachedDesktopPts = SHOT_WINDOWS.map((_, idx) => {
+        const el = desktopImpactRefs.current[idx];
+        if (!el) return { x: cachedCanvasSize.w * 0.5, y: cachedCanvasSize.h * 0.5 };
+        const r = el.getBoundingClientRect();
+        return {
+          x: r.left - cRect.left + r.width * 0.5,
+          y: r.top - cRect.top + r.height * 0.5,
+        };
+      });
+
+      if (camEl) {
+        camEl.style.transform = prevCamTransform;
+      }
+
+      const mobVp = mobileViewportRef.current;
+      const mobTrack = mobileTrackRef.current;
+      if (mobVp && mobTrack) {
+        const vpRect = mobVp.getBoundingClientRect();
+        const vpH = mobVp.clientHeight || vpRect.height;
+        const prevTrackTransform = mobTrack.style.transform;
+        mobTrack.style.transform = "translate3d(0, 0, 0)";
+
+        cachedMobileTargetsY = mobileSlotRefs.current.map((slotEl) => {
+          if (!slotEl) return 0;
+          const slotCenter = slotEl.offsetTop + slotEl.offsetHeight * 0.5;
+          return vpH * 0.5 - slotCenter;
+        });
+
+        cachedMobilePts = SHOT_WINDOWS.map((_, idx) => {
+          const el = mobileImpactRefs.current[idx];
+          if (!el) return { x: cachedCanvasSize.w * 0.5, y: cachedCanvasSize.h * 0.5 };
+          const r = el.getBoundingClientRect();
+          const targetY = cachedMobileTargetsY[idx] || 0;
+          return {
+            x: r.left - cRect.left + r.width * 0.5,
+            y: r.top - cRect.top + r.height * 0.5 + targetY,
+          };
+        });
+
+        mobTrack.style.transform = prevTrackTransform;
+      }
+    };
+
+    const getImpactPoint = (phaseIdx, isDesktop, camX, camY, camScale) => {
+      if (isDesktop) {
+        const base = cachedDesktopPts[phaseIdx];
+        if (!base) return { x: cachedCanvasSize.w * 0.5, y: cachedCanvasSize.h * 0.5 };
+        return {
+          x: cachedCameraCenter.x + (base.x - cachedCameraCenter.x) * camScale + camX,
+          y: cachedCameraCenter.y + (base.y - cachedCameraCenter.y) * camScale + camY,
+        };
+      }
+      const mobBase = cachedMobilePts[phaseIdx];
+      return mobBase || { x: cachedCanvasSize.w * 0.5, y: cachedCanvasSize.h * 0.5 };
+    };
+
+    let resizeTimer = null;
     const handleResize = () => {
+      resizeIntroCanvas();
+      drawIntroFrame(currentFrameFloat, true);
       if (vfx) vfx.resize();
-      ScrollTrigger.refresh();
+      if (resizeTimer) clearTimeout(resizeTimer);
+      resizeTimer = setTimeout(() => {
+        if (!isDestroyed) {
+          measureLayoutGeometry();
+          ScrollTrigger.refresh();
+        }
+      }, 120);
     };
     window.addEventListener("resize", handleResize);
 
-    // Non-blocking video seek controller (eliminates browser decoder stalls)
-    const isLowEnd =
-      typeof navigator !== "undefined" &&
-      ((navigator.hardwareConcurrency && navigator.hardwareConcurrency <= 4) ||
-        "ontouchstart" in window ||
-        window.innerWidth < 768);
-    const lerpFactor = isLowEnd ? 0.34 : 0.24;
-    const minSeekDelta = isLowEnd ? 0.025 : 0.014;
-
-    if (video) {
-      video.pause();
-      video.muted = true;
-      video.defaultMuted = true;
-      video.playsInline = true;
-      video.preload = "auto";
-    }
-
-    const unlockDecoder = () => {
+    // ─── On-Demand Camera Shake Loop (Sleeps at 0% CPU when idle) ───
+    let prevShakeTick = performance.now();
+    const runShakeTick = (now) => {
       if (isDestroyed) return;
-      isSeeking = false;
-      if (watchdogTimer) {
-        clearTimeout(watchdogTimer);
-        watchdogTimer = null;
-      }
-      if (pendingSeekTime !== null) {
-        const next = pendingSeekTime;
-        pendingSeekTime = null;
-        dispatchSeek(next);
-      }
-    };
+      const dt = Math.min(0.05, Math.max(0.004, (now - prevShakeTick) / 1000));
+      prevShakeTick = now;
 
-    const dispatchSeek = (time) => {
-      if (isDestroyed || !video || videoError || !video.duration || isNaN(video.duration)) {
-        return;
-      }
-      const safeMax = Math.min(video.duration - 0.04, VIDEO_CLIMAX_END);
-      const safeTime = Math.max(0.02, Math.min(safeMax, time));
-      if (Math.abs(video.currentTime - safeTime) < minSeekDelta) return;
-
-      if (isSeeking || video.seeking) {
-        pendingSeekTime = safeTime;
-        return;
-      }
-
-      isSeeking = true;
-      if (watchdogTimer) clearTimeout(watchdogTimer);
-      watchdogTimer = setTimeout(() => {
-        if (!isDestroyed && isSeeking) unlockDecoder();
-      }, 320);
-
-      try {
-        video.currentTime = safeTime;
-      } catch {
-        unlockDecoder();
-      }
-
-      if ("requestVideoFrameCallback" in video) {
-        try {
-          video.requestVideoFrameCallback(() => unlockDecoder());
-        } catch {
-          // Handled by 'seeked'
+      if (wallShakeRef.current && shakeAmp > 0.15) {
+        shakeTime += dt * 42;
+        const sx = Math.sin(shakeTime * 1.9) * shakeAmp;
+        const sy = Math.cos(shakeTime * 2.3) * shakeAmp * 0.72;
+        const sr = Math.sin(shakeTime * 1.4) * (shakeAmp * 0.045);
+        wallShakeRef.current.style.transform = `translate3d(${sx.toFixed(2)}px, ${sy.toFixed(2)}px, 0) rotate(${sr.toFixed(2)}deg)`;
+        shakeAmp *= Math.pow(0.025, dt);
+        shakeRafId = requestAnimationFrame(runShakeTick);
+      } else {
+        shakeAmp = 0;
+        shakeRafId = null;
+        if (wallShakeRef.current) {
+          wallShakeRef.current.style.transform = "translate3d(0, 0, 0) rotate(0deg)";
         }
       }
     };
 
-    const handleSeeked = () => unlockDecoder();
-    if (video) {
-      video.addEventListener("seeked", handleSeeked);
-    }
-
-    const paintInitialFrame = () => {
-      if (isDestroyed || !video || !video.duration) return;
-      dispatchSeek(0.04);
+    const startShake = (amp) => {
+      shakeAmp = Math.max(shakeAmp, amp);
+      shakeTime = 0;
+      if (!shakeRafId) {
+        prevShakeTick = performance.now();
+        shakeRafId = requestAnimationFrame(runShakeTick);
+      }
     };
 
-    if (video) {
-      if (video.readyState >= 1 && video.duration) {
-        paintInitialFrame();
-      } else {
-        video.addEventListener("loadedmetadata", paintInitialFrame, { once: true });
-        video.addEventListener("canplay", paintInitialFrame, { once: true });
-      }
-    }
-
-    // Measure live canvas-relative target coordinates for the active layout
-    const getImpactPoint = (phaseIdx) => {
-      const isDesktop = window.innerWidth >= 1024;
-      const targetEl = isDesktop
-        ? desktopImpactRefs.current[phaseIdx]
-        : mobileImpactRefs.current[phaseIdx];
-      if (!canvas || !targetEl) {
-        return {
-          x: (canvas?.clientWidth || 1000) * 0.5,
-          y: (canvas?.clientHeight || 700) * 0.5,
-        };
-      }
-      const cRect = canvas.getBoundingClientRect();
-      const tRect = targetEl.getBoundingClientRect();
-      return {
-        x: tRect.left - cRect.left + tRect.width * 0.5,
-        y: tRect.top - cRect.top + tRect.height * 0.5,
-      };
-    };
-
-    const triggerImpact = (phaseIdx) => {
+    const triggerImpact = (phaseIdx, isDesktop, camX, camY, camScale) => {
       const win = SHOT_WINDOWS[phaseIdx];
       if (!win || !vfx) return;
-      const pt = getImpactPoint(phaseIdx);
+      const pt = getImpactPoint(phaseIdx, isDesktop, camX, camY, camScale);
       vfx.spawnImpact(pt.x, pt.y, {
         intensity: win.intensity,
         accent: getPosterAccent(phaseIdx),
         isFinale: phaseIdx === 5,
         isTransition: phaseIdx === 0,
       });
-      shakeAmp = Math.max(shakeAmp, win.shake);
-      shakeTime = 0;
+      startShake(win.shake);
       timelineAudio.playShotAndImpact(win.intensity);
     };
 
-    // Smooth video scrubbing & damped camera shake loop
-    let prevTick = performance.now();
-    const tick = (now) => {
-      if (isDestroyed) return;
-      const dt = Math.min(0.05, Math.max(0.004, (now - prevTick) / 1000));
-      prevTick = now;
-
-      if (isVisible && video && !videoError && video.duration && !isNaN(video.duration)) {
-        const diff = targetVideoTime - currentVideoTime;
-        if (Math.abs(diff) > 0.002) {
-          currentVideoTime += diff * lerpFactor;
-        } else {
-          currentVideoTime = targetVideoTime;
-        }
-        if (lastProgress < 0.23) {
-          dispatchSeek(currentVideoTime);
-        }
-      }
-
-      if (wallShakeRef.current) {
-        if (shakeAmp > 0.15) {
-          shakeTime += dt * 42;
-          const sx = Math.sin(shakeTime * 1.9) * shakeAmp;
-          const sy = Math.cos(shakeTime * 2.3) * shakeAmp * 0.72;
-          const sr = Math.sin(shakeTime * 1.4) * (shakeAmp * 0.045);
-          wallShakeRef.current.style.transform = `translate3d(${sx.toFixed(2)}px, ${sy.toFixed(2)}px, 0) rotate(${sr.toFixed(2)}deg)`;
-          shakeAmp *= Math.pow(0.025, dt);
-        } else if (shakeAmp !== 0) {
-          shakeAmp = 0;
-          wallShakeRef.current.style.transform = "translate3d(0, 0, 0) rotate(0deg)";
-        }
-      }
-
-      rafId = requestAnimationFrame(tick);
-    };
-    rafId = requestAnimationFrame(tick);
+    // Initial measurement once fonts/layout settle
+    measureLayoutGeometry();
 
     // Master update driven deterministically by ScrollTrigger progress (0..1)
     const applyMasterState = (p) => {
@@ -356,47 +461,42 @@ const Timeline = () => {
       lastProgress = p;
 
       const isDesktop = window.innerWidth >= 1024;
-      const cW = canvas ? canvas.clientWidth : window.innerWidth;
-      const cH = canvas ? canvas.clientHeight : window.innerHeight;
+      const cW = cachedCanvasSize.w;
+      const cH = cachedCanvasSize.h;
 
       if (progressBarRef.current) {
         progressBarRef.current.style.transform = `scaleX(${p.toFixed(4)})`;
       }
 
       if (scrollHintRef.current) {
-        const hintAlpha = videoError ? 0 : 1 - smoothstep(0.015, 0.06, p);
+        const hintAlpha = 1 - smoothstep(0.015, 0.06, p);
         scrollHintRef.current.style.opacity = hintAlpha.toFixed(3);
       }
 
-      // Map 0.00 -> 0.195 to video 0.04s -> 3.55s
+      // Map 0.00 -> 0.195 instantaneously across 86 pre-decoded frames (zero seek lag)
       const videoNorm = smoothstep(0.0, 0.195, p);
-      targetVideoTime = 0.04 + videoNorm * (VIDEO_CLIMAX_END - 0.04);
+      currentFrameFloat = videoNorm * (INTRO_FRAME_COUNT - 1);
+      if (p < 0.22) {
+        drawIntroFrame(currentFrameFloat);
+      }
 
       const transitionOut = smoothstep(0.145, 0.21, p);
       if (videoLayerRef.current) {
-        if (videoError) {
-          videoLayerRef.current.style.opacity = "0";
-          videoLayerRef.current.style.pointerEvents = "none";
-        } else {
-          const introScale = 1.14 + smoothstep(0.0, 0.145, p) * 0.06 + transitionOut * 0.36;
-          const blurPx = transitionOut * 7.5;
-          const vidOpacity = 1 - transitionOut;
-          videoLayerRef.current.style.opacity = vidOpacity.toFixed(3);
-          videoLayerRef.current.style.transform = `scale(${introScale.toFixed(3)})`;
-          videoLayerRef.current.style.filter =
-            blurPx > 0.1 ? `blur(${blurPx.toFixed(2)}px)` : "none";
-          videoLayerRef.current.style.pointerEvents = vidOpacity > 0.05 ? "auto" : "none";
-        }
+        const introScale = 1.14 + smoothstep(0.0, 0.145, p) * 0.06 + transitionOut * 0.36;
+        const vidOpacity = 1 - transitionOut;
+        videoLayerRef.current.style.opacity = vidOpacity.toFixed(3);
+        videoLayerRef.current.style.transform = `scale(${introScale.toFixed(3)})`;
+        videoLayerRef.current.style.pointerEvents = vidOpacity > 0.05 ? "auto" : "none";
       }
 
       if (muzzleFlashRef.current) {
         const flashIn = smoothstep(0.125, 0.155, p);
         const flashOut = 1 - smoothstep(0.155, 0.205, p);
-        const flashOpacity = videoError ? 0 : Math.min(flashIn, flashOut) * 0.92;
+        const flashOpacity = Math.min(flashIn, flashOut) * 0.92;
         muzzleFlashRef.current.style.opacity = flashOpacity.toFixed(3);
       }
 
-      const wallIn = videoError ? 1 : smoothstep(0.14, 0.205, p);
+      const wallIn = smoothstep(0.14, 0.205, p);
       if (wallLayerRef.current) {
         wallLayerRef.current.style.opacity = wallIn.toFixed(3);
       }
@@ -407,19 +507,17 @@ const Timeline = () => {
       }
 
       let currentPhase = -1;
-      const projectiles = [];
-
-      // Mobile track centering MUST run before getImpactPoint so bullet lands on shifted poster
       for (let i = 0; i < SHOT_WINDOWS.length; i++) {
         if (p >= SHOT_WINDOWS[i].impact) {
           currentPhase = i;
         }
       }
 
+      let camX = 0;
+      let camY = 0;
+      let camScale = 1;
+
       if (isDesktop) {
-        let camX = 0;
-        let camY = 0;
-        let camScale = 1;
         if (currentPhase >= 0) {
           const activeWin = SHOT_WINDOWS[currentPhase];
           const pullBack = smoothstep(0.89, 0.96, p);
@@ -430,11 +528,10 @@ const Timeline = () => {
         if (wallCameraRef.current) {
           wallCameraRef.current.style.transform = `translate3d(${camX.toFixed(2)}px, ${camY.toFixed(2)}px, 0) scale(${camScale.toFixed(4)})`;
         }
-      } else if (mobileTrackRef.current && mobileViewportRef.current) {
+      } else if (mobileTrackRef.current) {
         if (wallCameraRef.current) {
           wallCameraRef.current.style.transform = "translate3d(0, 0, 0) scale(1)";
         }
-        // Center whichever poster is approaching impact or currently active
         let focusIdx = Math.max(0, currentPhase);
         for (let i = 0; i < SHOT_WINDOWS.length; i++) {
           if (p >= SHOT_WINDOWS[i].travelStart && p < SHOT_WINDOWS[i].impact) {
@@ -442,21 +539,17 @@ const Timeline = () => {
             break;
           }
         }
-        const slotEl = mobileSlotRefs.current[focusIdx];
-        if (slotEl) {
-          const vpH = mobileViewportRef.current.clientHeight;
-          const slotCenter = slotEl.offsetTop + slotEl.offsetHeight * 0.5;
-          const targetY = vpH * 0.5 - slotCenter;
-          mobileTrackRef.current.style.transform = `translate3d(0, ${targetY.toFixed(1)}px, 0)`;
-        }
+        const targetY = cachedMobileTargetsY[focusIdx] ?? 0;
+        mobileTrackRef.current.style.transform = `translate3d(0, ${targetY.toFixed(1)}px, 0)`;
       }
 
+      const projectiles = [];
       for (let i = 0; i < SHOT_WINDOWS.length; i++) {
         const win = SHOT_WINDOWS[i];
 
         if (p >= win.travelStart && p < win.impact) {
           const flightP = clamp01((p - win.travelStart) / (win.impact - win.travelStart));
-          const targetPt = getImpactPoint(i);
+          const targetPt = getImpactPoint(i, isDesktop, camX, camY, camScale);
           const originPt =
             i === 0
               ? { x: cW * 0.52, y: cH * 0.52 }
@@ -512,14 +605,19 @@ const Timeline = () => {
 
       if (goingForward && currentPhase > lastTriggeredPhase) {
         for (let idx = lastTriggeredPhase + 1; idx <= currentPhase; idx++) {
-          triggerImpact(idx);
+          triggerImpact(idx, isDesktop, camX, camY, camScale);
         }
       }
       lastTriggeredPhase = currentPhase;
 
+      // Only update React when discrete phase changes (max 6 times total)
       setActivePhase((prev) => (prev === currentPhase ? prev : currentPhase));
-      const nextFinaleGlow = p >= 0.855 ? smoothstep(0.855, 0.91, p) : 0;
-      setFinaleGlow((prev) => (Math.abs(prev - nextFinaleGlow) < 0.05 ? prev : nextFinaleGlow));
+
+      // Drive Finale ambient neon glow via direct GPU opacity (zero React re-renders!)
+      if (finaleGlowRef.current) {
+        const glowVal = p >= 0.855 ? smoothstep(0.855, 0.91, p) : 0;
+        finaleGlowRef.current.style.opacity = glowVal.toFixed(3);
+      }
 
       if (vfx) {
         vfx.setScrollProjectiles(projectiles);
@@ -529,17 +627,20 @@ const Timeline = () => {
     const st = ScrollTrigger.create({
       trigger: section,
       start: "top top",
-      end: () => (window.innerWidth >= 1024 ? "+=680%" : "+=540%"),
+      end: () => (window.innerWidth >= 1024 ? "+=580%" : "+=460%"),
       pin: true,
-      scrub: 0.6,
+      scrub: 0.32,
       anticipatePin: 1,
       invalidateOnRefresh: true,
       onToggle: (self) => {
-        isVisible = self.isActive;
+        if (self.isActive) startFramePreload();
+        if (vfx) vfx.setActive(self.isActive);
+      },
+      onRefresh: () => {
+        measureLayoutGeometry();
       },
       onUpdate: (self) => {
         if (isDestroyed) return;
-        isVisible = true;
         applyMasterState(self.progress);
       },
     });
@@ -548,29 +649,26 @@ const Timeline = () => {
 
     const refreshTimer = setTimeout(() => {
       if (!isDestroyed) {
+        measureLayoutGeometry();
         ScrollTrigger.sort();
         ScrollTrigger.refresh();
       }
-    }, 90);
+    }, 100);
 
     return () => {
       isDestroyed = true;
+      clearTimeout(preloadTimer);
       clearTimeout(refreshTimer);
-      if (rafId) cancelAnimationFrame(rafId);
-      if (watchdogTimer) clearTimeout(watchdogTimer);
+      if (resizeTimer) clearTimeout(resizeTimer);
+      if (shakeRafId) cancelAnimationFrame(shakeRafId);
       window.removeEventListener("resize", handleResize);
-      if (video) {
-        video.removeEventListener("seeked", handleSeeked);
-        video.removeEventListener("loadedmetadata", paintInitialFrame);
-        video.removeEventListener("canplay", paintInitialFrame);
-      }
       if (vfx) {
         vfx.stop();
         vfx.clear();
       }
       st.kill();
     };
-  }, [reducedMotion, videoError]);
+  }, [reducedMotion]);
 
   const schedule = HACKATHON_DETAILS.schedule;
 
@@ -595,7 +693,23 @@ const Timeline = () => {
           className={`relative w-full ${reducedMotion ? "min-h-screen py-16" : "h-full"} opacity-0`}
           style={{ willChange: "opacity" }}
         >
-          <ConcreteWallBackdrop finaleGlow={finaleGlow} />
+          <ConcreteWallBackdrop />
+
+          {/* GPU-Composited Grand Finale Neon Intensification Overlay */}
+          <div
+            ref={finaleGlowRef}
+            aria-hidden="true"
+            className="absolute inset-0 pointer-events-none opacity-0"
+            style={{
+              willChange: "opacity",
+              backgroundImage: `
+                radial-gradient(ellipse 45% 40% at 8% 15%, rgba(255, 46, 136, 0.12) 0%, transparent 70%),
+                radial-gradient(ellipse 40% 38% at 92% 24%, rgba(230, 57, 70, 0.12) 0%, transparent 70%),
+                radial-gradient(ellipse 52% 44% at 52% 82%, rgba(106, 61, 240, 0.18) 0%, transparent 72%),
+                radial-gradient(ellipse 35% 32% at 82% 86%, rgba(25, 181, 165, 0.1) 0%, transparent 70%)
+              `,
+            }}
+          />
 
           {/* Wall Shake & Camera Pan Wrapper */}
           <div
@@ -711,27 +825,22 @@ const Timeline = () => {
         </div>
 
         {/* ═══════════════════════════════════════════════════════════════
-            LAYER 2: CINEMATIC CHARACTER VIDEO INTRO (EXACT SUPPLIED VIDEO)
+            LAYER 2: INSTANT PRE-DECODED CHARACTER INTRO FRAME SCRUBBER
            ═══════════════════════════════════════════════════════════════ */}
-        {!reducedMotion && !videoError && (
+        {!reducedMotion && (
           <div
             ref={videoLayerRef}
             className="absolute inset-0 z-30 overflow-hidden bg-black"
             style={{
               transform: "scale(1.14)",
               transformOrigin: "50% 45%",
-              willChange: "transform, opacity, filter",
+              willChange: "transform, opacity",
             }}
           >
-            <video
-              ref={videoRef}
-              src="/videos/gemini_generated_video_c7bc8e4d.mp4"
-              muted
-              playsInline
-              preload="auto"
-              onError={() => setVideoError(true)}
-              className="w-full h-full object-cover"
-              style={{ objectPosition: "50% 42%" }}
+            <canvas
+              ref={introCanvasRef}
+              className="w-full h-full block"
+              aria-hidden="true"
             />
 
             {/* Subtle cinematic perimeter vignette (leaves character 100% unobstructed) */}
@@ -745,7 +854,7 @@ const Timeline = () => {
 
             {/* Fine analog film grain over opening shot */}
             <div
-              className="absolute inset-0 pointer-events-none opacity-[0.09] mix-blend-overlay"
+              className="absolute inset-0 pointer-events-none opacity-[0.08]"
               style={{
                 backgroundImage:
                   "radial-gradient(rgba(255,255,255,0.5) 0.6px, transparent 0.6px)",
@@ -755,8 +864,8 @@ const Timeline = () => {
           </div>
         )}
 
-        {/* Whisper-quiet bottom scroll cue outside scaled video layer */}
-        {!reducedMotion && !videoError && (
+        {/* Whisper-quiet bottom scroll cue outside scaled intro layer */}
+        {!reducedMotion && (
           <div
             ref={scrollHintRef}
             className="absolute bottom-6 left-1/2 -translate-x-1/2 z-40 pointer-events-none flex flex-col items-center gap-1 text-[#fff9cb]/90"
@@ -769,7 +878,7 @@ const Timeline = () => {
         )}
 
         {/* Reduced-motion accessible video banner */}
-        {reducedMotion && !videoError && (
+        {reducedMotion && (
           <div className="max-w-3xl mx-auto px-4 pt-4">
             <video
               src="/videos/gemini_generated_video_c7bc8e4d.mp4"

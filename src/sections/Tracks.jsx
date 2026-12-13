@@ -1,9 +1,11 @@
 import { useState, useRef, useEffect } from "react";
 import { HACKATHON_DETAILS } from "../constants/hackathonData";
-import { Sparkles, ArrowRight, Trophy, Radio } from "lucide-react";
+import { Sparkles, Trophy, Radio, LayoutGrid, Rotate3D } from "lucide-react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/all";
 import { useGSAP } from "@gsap/react";
+import { Domain3DCard } from "../components/ui/domain-3d-card";
+import { Domain3DOrbit } from "../components/ui/domain-3d-orbit";
 
 const previewPills = [
   { label: "AI & ML", sub: "Intelligent Systems", accent: "#05d9e8" },
@@ -12,9 +14,22 @@ const previewPills = [
   { label: "CLOUD & CYBER", sub: "Infra & Security", accent: "#6a3df0" },
 ];
 
+const filterTabs = [
+  "ALL DOMAINS",
+  "AI & ML",
+  "WEB DEVELOPMENT",
+  "APP DEVELOPMENT",
+  "CLOUD & CYBER",
+  "BLOCKCHAIN",
+  "OPEN INNOVATION",
+];
+
 // ─── Main Domains Section with 3D GTA Car Wipe Reveal ────────────────────────
-const Domains = ({ onOpenRegister }) => {
+const Domains = () => {
   const [activeFilter, setActiveFilter] = useState("ALL DOMAINS");
+  const [viewMode, setViewMode] = useState("orbit"); // "orbit" | "grid"
+  const [orbitIndex, setOrbitIndex] = useState(0);
+  const [scrollOrbitProgress, setScrollOrbitProgress] = useState(null);
 
   const sectionRef = useRef(null);
   const bgWrapRef = useRef(null);
@@ -35,6 +50,14 @@ const Domains = ({ onOpenRegister }) => {
   const pillsRef = useRef(null);
   const hudRef = useRef(null);
   const overlayTextRef = useRef(null);
+
+  const headerBlockRef = useRef(null);
+  const prizeBannerRef = useRef(null);
+  const filterBarRef = useRef(null);
+  const domainCardRefs = useRef([]);
+  const orbitStageWrapRef = useRef(null);
+  const bottomBannerRef = useRef(null);
+  const hasInteractedFilterRef = useRef(false);
 
   useGSAP(
     () => {
@@ -362,44 +385,279 @@ const Domains = ({ onOpenRegister }) => {
           );
         }
       }
+
+      // 4. Cinematic 3D Progressive Reveals for Stationary Domains Content
+      //    As the Vice Blvd car curtain clears (tlWipe >= 0.55), header, banner,
+      //    filter bar, and top domain cards flip/glide forward cleanly in 3D space.
+      const prefersReduced =
+        typeof window !== "undefined" &&
+        window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+      if (!prefersReduced) {
+        const introTargets = [
+          headerBlockRef.current,
+          prizeBannerRef.current,
+          filterBarRef.current,
+        ].filter(Boolean);
+
+        if (introTargets.length > 0) {
+          gsap.set(introTargets, {
+            opacity: 0,
+            y: 42,
+            rotateX: 20,
+            scale: 0.95,
+            transformPerspective: 1350,
+            transformOrigin: "50% 80%",
+          });
+
+          tlWipe.to(
+            introTargets,
+            {
+              opacity: 1,
+              y: 0,
+              rotateX: 0,
+              scale: 1,
+              stagger: 0.05,
+              ease: "power3.out",
+              duration: 0.34,
+              immediateRender: false,
+            },
+            0.38
+          );
+        }
+
+        // Scroll-driven 3D cylindrical rotation entrance synchronized with tlWipe
+        if (orbitStageWrapRef.current) {
+          gsap.set(orbitStageWrapRef.current, {
+            opacity: 0,
+            y: 52,
+            rotateX: 22,
+            scale: 0.94,
+            transformPerspective: 1350,
+            transformOrigin: "50% 65%",
+          });
+          tlWipe.to(
+            orbitStageWrapRef.current,
+            {
+              opacity: 1,
+              y: 0,
+              rotateX: 0,
+              scale: 1,
+              ease: "power3.out",
+              duration: 0.36,
+              immediateRender: false,
+            },
+            0.44
+          );
+        }
+
+        // Progressive 3D flip-forward & subtle Z-tilt reveal for each Domain Card:
+        // Row 1 (indices 0-2) flips in live as the car wipe clears; Row 2 (3+)
+        // flips in progressively as the user scrolls deeper into #domains.
+        const cards = domainCardRefs.current.filter(Boolean);
+        const firstRowCards = cards.slice(0, 3);
+        const lowerRowCards = cards.slice(3);
+
+        firstRowCards.forEach((cardEl, idx) => {
+          const baseTiltZ = idx % 2 === 0 ? -2.4 : 2.4;
+          gsap.set(cardEl, {
+            opacity: 0,
+            y: 64,
+            z: -120,
+            rotateX: 40,
+            rotateZ: baseTiltZ,
+            scale: 0.88,
+            transformPerspective: 1350,
+            transformOrigin: "50% 65%",
+          });
+          tlWipe.to(
+            cardEl,
+            {
+              opacity: 1,
+              y: 0,
+              z: 0,
+              rotateX: 0,
+              rotateZ: 0,
+              scale: 1,
+              ease: "power3.out",
+              duration: 0.34,
+              immediateRender: false,
+            },
+            0.6 + idx * 0.06
+          );
+        });
+
+        lowerRowCards.forEach((cardEl, idx) => {
+          const baseTiltZ = (idx + 3) % 2 === 0 ? -2.4 : 2.4;
+          gsap.fromTo(
+            cardEl,
+            {
+              opacity: 0,
+              y: 68,
+              z: -120,
+              rotateX: 38,
+              rotateZ: baseTiltZ,
+              scale: 0.88,
+              transformPerspective: 1350,
+              transformOrigin: "50% 65%",
+            },
+            {
+              opacity: 1,
+              y: 0,
+              z: 0,
+              rotateX: 0,
+              rotateZ: 0,
+              scale: 1,
+              duration: 0.72,
+              delay: (idx % 3) * 0.09,
+              ease: "power3.out",
+              scrollTrigger: {
+                trigger: cardEl,
+                start: "top 92%",
+                toggleActions: "play none none reverse",
+              },
+            }
+          );
+        });
+
+        if (bottomBannerRef.current) {
+          gsap.fromTo(
+            bottomBannerRef.current,
+            {
+              opacity: 0,
+              y: 40,
+              rotateX: 16,
+              scale: 0.96,
+              transformPerspective: 1200,
+            },
+            {
+              opacity: 1,
+              y: 0,
+              rotateX: 0,
+              scale: 1,
+              duration: 0.65,
+              ease: "power2.out",
+              scrollTrigger: {
+                trigger: bottomBannerRef.current,
+                start: "top 90%",
+                toggleActions: "play none none reverse",
+              },
+            }
+          );
+        }
+      }
     },
     { scope: sectionRef }
   );
 
-  // Recalculate downstream ScrollTriggers cleanly whenever domain filter changes height
-  useEffect(() => {
-    const raf = requestAnimationFrame(() => {
-      ScrollTrigger.sort();
-      ScrollTrigger.refresh();
-    });
-    return () => cancelAnimationFrame(raf);
-  }, [activeFilter]);
-
-  const filterTabs = [
-    "ALL DOMAINS",
-    "AI & ML",
-    "WEB DEVELOPMENT",
-    "APP DEVELOPMENT",
-    "CLOUD & CYBER",
-    "BLOCKCHAIN",
-    "OPEN INNOVATION",
-  ];
+  const allDomains = HACKATHON_DETAILS.domains || [];
 
   const filteredDomains =
     activeFilter === "ALL DOMAINS"
-      ? HACKATHON_DETAILS.domains || []
-      : (HACKATHON_DETAILS.domains || []).filter(
+      ? allDomains
+      : allDomains.filter(
           (d) =>
             (d.category && d.category.toUpperCase().includes(activeFilter)) ||
             (Array.isArray(d.tags) &&
               d.tags.some((tag) => tag.toUpperCase().includes(activeFilter)))
         );
 
+  // Smoothly animate cards on filter or view-mode change + drive 3D Orbit on scroll
+  useEffect(() => {
+    const orbitEl = orbitStageWrapRef.current;
+    let orbitST = null;
+
+    if (viewMode === "orbit" && orbitEl && allDomains.length > 1) {
+      if (hasInteractedFilterRef.current) {
+        gsap.fromTo(
+          orbitEl,
+          { opacity: 0, y: 28, rotateX: 16, scale: 0.95, transformPerspective: 1350 },
+          {
+            opacity: 1,
+            y: 0,
+            rotateX: 0,
+            scale: 1,
+            duration: 0.45,
+            ease: "power3.out",
+            clearProps: "transform,opacity",
+          }
+        );
+      }
+
+      orbitST = ScrollTrigger.create({
+        trigger: orbitEl,
+        start: "top 80%",
+        end: "bottom 20%",
+        scrub: true,
+        onUpdate: (self) => {
+          if (hasInteractedFilterRef.current && activeFilter !== "ALL DOMAINS") return;
+          const mapped = self.progress * (allDomains.length - 1);
+          setScrollOrbitProgress(mapped);
+          const rounded = Math.round(mapped);
+          setOrbitIndex((prev) => (prev === rounded ? prev : rounded));
+        },
+      });
+    }
+
+    domainCardRefs.current = domainCardRefs.current.slice(0, filteredDomains.length);
+    if (hasInteractedFilterRef.current && viewMode === "grid") {
+      const visibleCards = domainCardRefs.current.filter(Boolean);
+      if (visibleCards.length > 0) {
+        gsap.fromTo(
+          visibleCards,
+          {
+            opacity: 0,
+            y: 30,
+            rotateX: 24,
+            scale: 0.92,
+            transformPerspective: 1200,
+          },
+          {
+            opacity: 1,
+            y: 0,
+            rotateX: 0,
+            scale: 1,
+            duration: 0.45,
+            stagger: 0.06,
+            ease: "power3.out",
+            clearProps: "transform,opacity",
+          }
+        );
+      }
+    }
+
+    const raf = requestAnimationFrame(() => {
+      ScrollTrigger.sort();
+      ScrollTrigger.refresh();
+    });
+    return () => {
+      cancelAnimationFrame(raf);
+      orbitST?.kill();
+    };
+  }, [activeFilter, viewMode, filteredDomains.length, allDomains.length]);
+
+  const handleSelectFilter = (tab) => {
+    setActiveFilter(tab);
+    if (tab === "ALL DOMAINS") {
+      hasInteractedFilterRef.current = false;
+      setOrbitIndex(0);
+    } else {
+      hasInteractedFilterRef.current = true;
+      setScrollOrbitProgress(null);
+      const matchIdx = allDomains.findIndex(
+        (d) => d.category && d.category.toUpperCase().includes(tab)
+      );
+      if (matchIdx >= 0) {
+        setOrbitIndex(matchIdx);
+      }
+    }
+  };
+
   return (
     <section
       id="domains"
       ref={sectionRef}
-      className="relative py-20 md:py-24 px-6 md:px-16 z-30 overflow-hidden bg-[#0b0914]"
+      className="relative py-20 md:py-24 z-30 overflow-hidden bg-[#0b0914]"
     >
       {/* Anchor for backward compatibility */}
       <span id="tracks" className="absolute -top-20" />
@@ -867,9 +1125,9 @@ const Domains = ({ onOpenRegister }) => {
       </div>
 
       {/* ── Stationary Domains Content (lined up seamlessly right behind/after car wipe) ── */}
-      <div className="max-w-7xl mx-auto relative z-20">
+      <div className="max-w-7xl mx-auto px-6 md:px-16 relative z-20">
         {/* Section Header */}
-        <div className="text-center mb-10">
+        <div ref={headerBlockRef} className="text-center mb-10 will-change-transform">
           <div className="inline-block mb-4">
             <span className="tag !rotate-0 mb-0 text-xs md:text-sm px-4 py-1.5 uppercase font-bold inline-flex items-center gap-2 bg-[#ffd23f] text-black border-2 border-black shadow-[4px_4px_0px_#e63946]">
               <Sparkles className="w-4 h-4 text-[#e63946]" />
@@ -902,7 +1160,10 @@ const Domains = ({ onOpenRegister }) => {
         </div>
 
         {/* Unified Prize Callout Banner */}
-        <div className="max-w-4xl mx-auto mb-10 bg-[#120e1e]/85 backdrop-blur-md text-white p-5 md:p-6 rounded-2xl border-2 border-[#ffd23f]/65 shadow-[6px_6px_0px_#e63946] relative overflow-hidden">
+        <div
+          ref={prizeBannerRef}
+          className="max-w-4xl mx-auto mb-10 bg-[#120e1e]/85 backdrop-blur-md text-white p-5 md:p-6 rounded-2xl border-2 border-[#ffd23f]/65 shadow-[6px_6px_0px_#e63946] relative overflow-hidden will-change-transform"
+        >
           <div className="absolute inset-x-0 top-0 h-1 bg-gradient-to-r from-[#ffd23f] via-[#ff6b35] to-[#e63946]" />
           <div className="flex flex-col sm:flex-row items-center gap-4">
             <div className="p-3.5 bg-gradient-to-br from-[#ffd23f] to-[#ff6b35] text-black rounded-xl border-2 border-black shrink-0 shadow-[3px_3px_0px_#000]">
@@ -926,94 +1187,115 @@ const Domains = ({ onOpenRegister }) => {
           </div>
         </div>
 
-        {/* Filter Pills */}
-        <div className="flex flex-wrap items-center justify-center gap-2 md:gap-3 mb-12">
-          {filterTabs.map((tab) => (
+        {/* Filter Pills & 3D Mode Switcher */}
+        <div
+          ref={filterBarRef}
+          className="flex flex-col items-center gap-4 mb-12 will-change-transform"
+        >
+          <div className="flex flex-wrap items-center justify-center gap-2 md:gap-3">
+            {filterTabs.map((tab) => (
+              <button
+                key={tab}
+                type="button"
+                onClick={() => handleSelectFilter(tab)}
+                className={`px-3.5 py-1.5 md:px-5 md:py-2 text-xs md:text-sm font-round-bold font-black uppercase tracking-wider rounded-lg border-2 transition-all duration-200 cursor-pointer ${
+                  activeFilter === tab
+                    ? "bg-gradient-to-r from-[#ffd23f] to-[#ff8c38] text-black border-black shadow-[4px_4px_0px_#e63946] -translate-y-0.5 scale-[1.03]"
+                    : "bg-[#120e1e]/80 backdrop-blur-md text-zinc-200 border-white/20 hover:border-[#ffd23f]/60 hover:text-white hover:bg-[#1d1730]/90"
+                }`}
+              >
+                {tab}
+              </button>
+            ))}
+          </div>
+
+          {/* Interactive View Switcher (Grid vs Reference 3D Orbit Carousel) */}
+          <div
+            role="group"
+            aria-label="Domain Display Mode"
+            className="inline-flex items-center p-1 rounded-xl bg-black/70 border border-white/15 backdrop-blur-md gap-1"
+          >
             <button
-              key={tab}
-              onClick={() => setActiveFilter(tab)}
-              className={`px-3.5 py-1.5 md:px-5 md:py-2 text-xs md:text-sm font-round-bold font-black uppercase tracking-wider rounded-lg border-2 transition-all cursor-pointer ${
-                activeFilter === tab
-                  ? "bg-gradient-to-r from-[#ffd23f] to-[#ff8c38] text-black border-black shadow-[4px_4px_0px_#e63946] -translate-y-0.5"
-                  : "bg-[#120e1e]/80 backdrop-blur-md text-zinc-200 border-white/20 hover:border-[#ffd23f]/60 hover:text-white hover:bg-[#1d1730]/90"
+              type="button"
+              onClick={() => {
+                hasInteractedFilterRef.current = true;
+                setViewMode("grid");
+              }}
+              className={`px-3.5 py-1.5 rounded-lg font-mono text-[10px] sm:text-xs font-bold uppercase tracking-wider inline-flex items-center gap-1.5 transition-all cursor-pointer ${
+                viewMode === "grid"
+                  ? "bg-[#e63946] text-white shadow-[2px_2px_0px_#ffd23f]"
+                  : "text-zinc-400 hover:text-white"
               }`}
             >
-              {tab}
+              <LayoutGrid className="w-3.5 h-3.5" />
+              <span>MISSION GRID</span>
             </button>
-          ))}
-        </div>
-
-        {/* Domains Cards Grid */}
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-7">
-          {filteredDomains.map((domain) => (
-            <div
-              key={domain.id}
-              className="bg-[#120e1e]/82 backdrop-blur-md text-white p-6 md:p-7 rounded-2xl border-2 border-[#ffd23f]/35 hover:border-[#ffd23f] flex flex-col justify-between relative group hover:-translate-y-2 transition-all duration-300 shadow-[0_14px_34px_rgba(0,0,0,0.58),4px_4px_0px_#000]"
+            <button
+              type="button"
+              onClick={() => {
+                hasInteractedFilterRef.current = false;
+                setActiveFilter("ALL DOMAINS");
+                setViewMode("orbit");
+              }}
+              className={`px-3.5 py-1.5 rounded-lg font-mono text-[10px] sm:text-xs font-bold uppercase tracking-wider inline-flex items-center gap-1.5 transition-all cursor-pointer ${
+                viewMode === "orbit"
+                  ? "bg-[#e63946] text-white shadow-[2px_2px_0px_#ffd23f]"
+                  : "text-zinc-400 hover:text-white"
+              }`}
             >
-              <div>
-                {/* Top badges */}
-                <div className="flex items-center justify-between mb-4">
-                  <span className="text-[11px] px-2.5 py-1 font-black uppercase tracking-wider rounded bg-[#e63946] text-white border border-black shadow-[2px_2px_0px_#000]">
-                    {domain.number}
-                  </span>
-                  <span className="text-[10px] md:text-xs font-mono font-black bg-[#ffd23f] text-black px-2.5 py-1 rounded border border-black">
-                    ★ {domain.prize}
-                  </span>
-                </div>
-
-                <div className="mb-2">
-                  <span className="text-xs font-black uppercase tracking-widest text-[#ffd23f] flex items-center gap-1.5">
-                    <span>{domain.icon}</span>
-                    <span>{domain.badge}</span>
-                  </span>
-                  <h3 className="font-round-bold text-2xl font-black uppercase leading-tight mt-1 text-white group-hover:text-[#ffe48c] transition-colors">
-                    {domain.title}
-                  </h3>
-                </div>
-
-                <p className="text-xs md:text-sm text-zinc-300 leading-relaxed font-sans mb-4">
-                  {domain.description}
-                </p>
-
-                <div className="bg-black/45 p-3.5 rounded-xl border border-[#ffd23f]/20 mb-4">
-                  <span className="text-[10px] font-black uppercase text-[#ff8c38] tracking-wider block mb-1">
-                    DOMAIN SCOPE &amp; CHALLENGE:
-                  </span>
-                  <p className="text-xs font-semibold text-zinc-100 italic">
-                    &ldquo;{domain.challenge}&rdquo;
-                  </p>
-                </div>
-              </div>
-
-              <div>
-                {/* Tech tags */}
-                <div className="flex flex-wrap gap-1.5 mb-5">
-                  {(domain.tags || []).map((tag) => (
-                    <span
-                      key={tag}
-                      className="text-[10px] font-bold bg-white/10 text-[#ffe9b3] px-2.5 py-0.5 border border-white/15 rounded-md"
-                    >
-                      #{tag}
-                    </span>
-                  ))}
-                </div>
-
-                {/* Card CTA */}
-                <button
-                  onClick={() => onOpenRegister?.("team")}
-                  className="w-full bg-gradient-to-r from-[#e63946] to-[#ff5733] hover:from-[#d62839] hover:to-[#e63946] text-white py-3 px-4 rounded-lg border-2 border-black font-round-bold text-xs md:text-sm font-black uppercase tracking-wider flex items-center justify-center gap-2 cursor-pointer transition-transform active:translate-y-0.5 shadow-[3px_3px_0px_#000]"
-                >
-                  <span className="w-2 h-2 rounded-full bg-white animate-ping" />
-                  <span>CHOOSE THIS DOMAIN (COMING SOON)</span>
-                  <ArrowRight className="w-4 h-4" />
-                </button>
-              </div>
-            </div>
-          ))}
+              <Rotate3D className="w-3.5 h-3.5" />
+              <span>3D ORBIT</span>
+            </button>
+          </div>
         </div>
 
+        {/* Close top max-w-7xl container so 3D Orbit runs edge-to-edge cleanly without transform offset */}
+      </div>
+
+      {/* Domains Cards: Reference Full-Screen 3D Cylindrical Orbit (Default) or 3D Mission Grid */}
+      {viewMode === "orbit" ? (
+        <div
+          ref={orbitStageWrapRef}
+          className="relative z-20 w-full px-3 sm:px-8 will-change-transform"
+        >
+          <Domain3DOrbit
+            domains={allDomains}
+            activeIndex={orbitIndex}
+            scrollOrbitProgress={scrollOrbitProgress}
+            onSelectIndex={(idx) => {
+              hasInteractedFilterRef.current = true;
+              setScrollOrbitProgress(null);
+              setOrbitIndex(idx);
+              const selectedCat = allDomains[idx]?.category?.toUpperCase();
+              if (selectedCat && activeFilter !== "ALL DOMAINS") {
+                setActiveFilter(selectedCat);
+              }
+            }}
+          />
+        </div>
+      ) : (
+        <div className="max-w-7xl mx-auto px-6 md:px-16 relative z-20">
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-7">
+            {filteredDomains.map((domain, idx) => (
+              <Domain3DCard
+                key={domain.id}
+                domain={domain}
+                index={idx}
+                cardRef={(el) => {
+                  domainCardRefs.current[idx] = el;
+                }}
+              />
+            ))}
+          </div>
+        </div>
+      )}
+
+      <div className="max-w-7xl mx-auto px-6 md:px-16 relative z-20">
         {/* Single Prize Banner */}
-        <div className="mt-14 bg-[#120e1e]/88 backdrop-blur-md border-2 border-[#ffd23f]/65 p-6 md:p-8 rounded-2xl text-center shadow-[8px_8px_0px_#e63946]">
+        <div
+          ref={bottomBannerRef}
+          className="mt-14 bg-[#120e1e]/88 backdrop-blur-md border-2 border-[#ffd23f]/65 p-6 md:p-8 rounded-2xl text-center shadow-[8px_8px_0px_#e63946] will-change-transform"
+        >
           <div className="flex flex-col md:flex-row items-center justify-between gap-6">
             <div className="text-left">
               <span className="comic-badge text-xs px-3 py-1 font-black bg-[#ffd23f] text-black border border-black">

@@ -25,6 +25,7 @@ import Outro from './sections/Outro';
 import ComingSoonPopup from './components/ComingSoonPopup';
 import GtaIntroScreen from './components/GtaIntroScreen';
 import { HACKATHON_DETAILS } from './constants/hackathonData';
+import { bgmAudio } from './utils/bgmAudio';
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -34,6 +35,10 @@ const App = () => {
   const isIntroRoute = typeof window !== 'undefined' && window.location.pathname === '/intro';
   const [showIntro, setShowIntro] = useState(true);
   const lenisRef = useRef(null);
+
+  useEffect(() => {
+    bgmAudio.initAutoPlay();
+  }, []);
 
   useEffect(() => {
     ScrollTrigger.config({ ignoreMobileResize: true });
