@@ -6,13 +6,15 @@ const ComingSoon = ({ onOpenRegister }) => {
   return (
     <section className="entrance-message pointer-events-auto relative overflow-hidden">
       {/* Background Ambient Video Playback */}
-      <div className="absolute inset-0 z-0 overflow-hidden pointer-events-none select-none">
+      <div className="absolute inset-0 z-0 overflow-hidden pointer-events-none select-none flex items-center justify-center md:block">
         <video
           autoPlay
           loop
           muted
           playsInline
-          className="w-full h-full object-cover opacity-20 scale-105"
+          preload="metadata"
+          poster="/images/posters/output1-poster.webp"
+          className="w-full aspect-[16/10] sm:aspect-video md:aspect-auto md:h-full object-cover object-center opacity-35 md:opacity-20 md:scale-105"
           src="/videos/output1.mp4"
         />
         <div className="absolute inset-0 bg-gradient-to-t from-[#07060f] via-[#07060f]/75 to-[#07060f]/90" />

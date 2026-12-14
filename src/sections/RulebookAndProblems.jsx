@@ -18,13 +18,17 @@ const RulebookAndProblems = () => {
   };
 
   return (
-    <section id="rulebook" className="relative py-20 md:py-28 px-4 sm:px-6 md:px-16 z-30 overflow-hidden">
+    <section id="rulebook" className="relative py-20 md:py-28 px-4 sm:px-6 md:px-16 z-30 overflow-hidden bg-[#0b0914]">
       {/* Background GTA Artwork (Franklin & Chop) */}
-      <div className="absolute inset-0 z-0 pointer-events-none select-none overflow-hidden">
+      <div className="absolute top-0 inset-x-0 h-[62vw] min-h-[260px] max-h-[420px] md:max-h-none md:inset-0 md:h-full z-0 pointer-events-none select-none overflow-hidden">
         <img
           src="/images/rulebook-bg.jpg"
           alt="GTA Rulebook & Problems Backdrop"
-          className="w-full h-full object-cover object-[center_12%]"
+          className="w-full h-full object-cover object-[60%_14%] md:object-[center_12%]"
+        />
+        <div
+          aria-hidden="true"
+          className="md:hidden absolute inset-x-0 bottom-0 h-24 bg-gradient-to-t from-[#0b0914] to-transparent"
         />
       </div>
 

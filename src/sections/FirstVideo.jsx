@@ -15,18 +15,19 @@ const FirstVideo = () => {
   });
 
   return (
-    <section ref={containerRef} className="first-vd-wrapper relative h-dvh w-full overflow-hidden bg-black z-20">
+    <section ref={containerRef} className="first-vd-wrapper relative h-dvh w-full overflow-hidden bg-black z-20 flex items-center justify-center md:block">
       <video 
         ref={videoRef}
         muted
         playsInline
         preload="metadata"
+        poster="/images/posters/output1-poster.webp"
         src="/videos/output1.mp4"
-        className="size-full object-cover first-vd will-change-transform"
+        className="w-full aspect-[16/10] sm:aspect-video md:aspect-auto md:size-full object-cover first-vd will-change-transform"
       />
 
       {/* Deep cinematic vignette overlay */}
-      <div className="absolute inset-0 pointer-events-none bg-gradient-to-t from-black/85 via-black/40 to-black/75 z-25" />
+      <div className="absolute inset-0 pointer-events-none bg-gradient-to-t from-black/75 via-black/25 to-black/65 md:from-black/85 md:via-black/40 md:to-black/75 z-25" />
 
       {/* Top Chapter Badge */}
       <div className="absolute top-16 md:top-24 left-4 sm:left-8 md:left-14 z-30 pointer-events-none">

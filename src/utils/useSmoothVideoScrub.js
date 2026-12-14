@@ -63,11 +63,20 @@ export function useSmoothVideoScrub(videoRef, containerRef, options = {}) {
       preloadObserver = new IntersectionObserver(
         (entries) => {
           if (entries.some((e) => e.isIntersecting)) {
-            video.preload = "auto";
+            if (video.preload !== "auto") {
+              video.preload = "auto";
+              if (video.readyState === 0) {
+                try {
+                  video.load();
+                } catch {
+                  // Ignore reload errors
+                }
+              }
+            }
             preloadObserver?.disconnect();
           }
         },
-        { rootMargin: "1400px 0px" }
+        { rootMargin: "1600px 0px" }
       );
       preloadObserver.observe(container);
     } else {
@@ -195,10 +204,10 @@ export function useSmoothVideoScrub(videoRef, containerRef, options = {}) {
         }, 60)
       : null;
 
-    if (video.readyState >= 1 && video.duration) {
+    if (video.readyState >= 2 && video.duration) {
       handleLoadedMetadata();
     } else {
-      video.addEventListener("loadedmetadata", handleLoadedMetadata, { once: true });
+      video.addEventListener("loadeddata", handleLoadedMetadata, { once: true });
       video.addEventListener("canplay", handleLoadedMetadata, { once: true });
     }
 
@@ -211,7 +220,7 @@ export function useSmoothVideoScrub(videoRef, containerRef, options = {}) {
       if (rafId) cancelAnimationFrame(rafId);
       if (watchdogTimer) clearTimeout(watchdogTimer);
       video.removeEventListener("seeked", handleSeeked);
-      video.removeEventListener("loadedmetadata", handleLoadedMetadata);
+      video.removeEventListener("loadeddata", handleLoadedMetadata);
       video.removeEventListener("canplay", handleLoadedMetadata);
       st.kill();
     };

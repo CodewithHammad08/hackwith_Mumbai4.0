@@ -665,26 +665,26 @@ const Domains = () => {
       {/* ── Scrollable GTA Los Santos Sunset Muscle Car Backdrop (z-0, behind CarReveal z-40) ── */}
       <div
         ref={bgWrapRef}
-        className="absolute top-0 left-0 right-0 h-[110dvh] min-h-[680px] z-0 pointer-events-none select-none overflow-hidden"
+        className="absolute top-0 left-0 right-0 h-[58vw] min-h-[260px] max-h-[420px] md:max-h-none md:h-[110dvh] md:min-h-[680px] z-0 pointer-events-none select-none overflow-hidden"
         aria-hidden="true"
       >
         <img
           ref={bgImgRef}
           src="/images/domains-bg.jpg"
           alt=""
-          className="w-full h-full object-cover object-[50%_58%] will-change-transform"
+          className="w-full h-full object-cover object-[42%_58%] md:object-[50%_58%] will-change-transform"
           draggable="false"
         />
-        {/* Subtle golden-sunset vignette + top/bottom edge blends without blurring the car */}
+        {/* Subtle golden-sunset vignette + top/bottom edge blends without hiding the car on mobile */}
         <div
-          className="absolute inset-0"
+          className="absolute inset-0 opacity-60 md:opacity-100"
           style={{
             background:
               "linear-gradient(180deg, rgba(11,9,20,0.82) 0%, rgba(11,9,20,0.34) 24%, rgba(11,9,20,0.42) 72%, rgba(11,9,20,0.9) 100%)",
           }}
         />
         <div
-          className="absolute inset-0"
+          className="hidden md:block absolute inset-0"
           style={{
             background:
               "radial-gradient(ellipse at 54% 48%, rgba(255,170,70,0.08) 0%, rgba(11,9,20,0.52) 82%)",

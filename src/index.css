@@ -380,18 +380,18 @@ main {
 
   /* ── HERO SECTION ── */
   .hero-section {
-    @apply w-full h-dvh relative overflow-hidden;
+    @apply w-full h-dvh relative overflow-hidden bg-[#07060f];
 
     .scale-out {
-      @apply w-full h-full object-cover object-[56%_center] md:object-center md:scale-125;
+      @apply w-full h-full object-cover object-[51%_30%] md:object-center md:scale-125;
     }
 
     .title-logo {
-      @apply absolute inset-0 w-full h-full object-cover object-center md:scale-125;
+      @apply absolute inset-0 w-full h-full object-cover object-[51%_30%] md:object-center md:scale-125;
     }
 
     .trailer-logo {
-      @apply absolute bottom-5 md:-bottom-5 w-48 left-1/2 -translate-x-1/2;
+      @apply absolute bottom-6 md:-bottom-5 w-48 left-1/2 -translate-x-1/2;
     }
 
     .play-img {
@@ -408,7 +408,7 @@ main {
   }
 
   .first-vd-wrapper .first-vd {
-    @apply size-full object-cover md:[object-position:50%_center] [object-position:75%_center];
+    @apply w-full aspect-[16/10] sm:aspect-video md:aspect-auto md:size-full object-cover [object-position:60%_center] md:[object-position:50%_center];
   }
 
   .entrance-message {

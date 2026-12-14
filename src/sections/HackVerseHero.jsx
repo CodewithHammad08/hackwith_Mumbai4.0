@@ -36,22 +36,23 @@ const HackVerseHero = ({ onOpenRegister }) => {
   }, []);
 
   return (
-    <section id="hackverse-hero" className="relative z-30 w-full pt-24 pb-16 sm:pt-20 sm:pb-16 md:py-24 px-4 sm:px-6 md:px-12 lg:px-16 overflow-hidden">
+    <section id="hackverse-hero" className="relative z-30 w-full pt-24 pb-16 sm:pt-20 sm:pb-16 md:py-24 px-4 sm:px-6 md:px-12 lg:px-16 overflow-hidden bg-[#07060f] md:bg-transparent">
       
-      {/* Background Video (fully visible without dark black overlays on desktop; subtle mobile scrim for legibility) */}
-      <div className="hackverse-bg-video-wrapper absolute inset-0 size-full pointer-events-none overflow-hidden select-none z-0">
+      {/* Background Video (native 16:9 on mobile without cropping characters; full-bleed on desktop) */}
+      <div className="hackverse-bg-video-wrapper absolute top-14 inset-x-0 aspect-video sm:aspect-[16/10] md:aspect-auto md:inset-0 md:size-full pointer-events-none overflow-hidden select-none z-0">
         <video
           autoPlay
           loop
           muted
           playsInline
-          preload="metadata"
+          preload="auto"
+          poster="/images/posters/hackverse-poster.webp"
           className="w-full h-full object-cover object-center"
           src="/videos/hackverse-bg.mp4"
         />
         <div
           aria-hidden="true"
-          className="md:hidden absolute inset-0 bg-gradient-to-b from-black/60 via-black/45 to-black/75"
+          className="md:hidden absolute inset-x-0 bottom-0 h-20 bg-gradient-to-t from-[#07060f] to-transparent"
         />
       </div>
 

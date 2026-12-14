@@ -429,7 +429,7 @@ export function HeroScrub({
           src="/images/leonida-map-bg.webp"
           alt="Leonida Keys Vintage Coastal Map Table"
           draggable="false"
-          className="pointer-events-none absolute inset-0 w-full h-full object-cover object-center scale-[1.03] brightness-[0.82] contrast-[1.06] select-none"
+          className="pointer-events-none absolute inset-0 w-full h-full object-cover object-center md:scale-[1.03] brightness-[0.82] contrast-[1.06] select-none"
         />
         <div
           className="pointer-events-none absolute inset-0"
