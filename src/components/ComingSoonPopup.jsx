@@ -104,7 +104,7 @@ const ComingSoonPopup = ({ isOpen, onClose }) => {
                   HACK WITH MUMBAI 4.0
                 </h3>
                 <p className="text-pink text-xs md:text-sm font-bold uppercase tracking-wider mt-1">
-                  36-Hour National Team Hackathon • 24-25 September 2026
+                  36-Hour National Team Hackathon • 27 February 2027
                 </p>
                 <p className="text-gray-300 text-xs md:text-sm font-sans mt-2 max-w-md mx-auto">
                   Assemble your squad of <strong>2 to 4 members</strong>. Reserve your <strong>Priority Early-Bird Team Spot</strong> now to get notified first when portal opens!
@@ -276,7 +276,7 @@ const ComingSoonPopup = ({ isOpen, onClose }) => {
               {/* Event quick metrics */}
               <div className="flex items-center justify-around pt-3 border-t border-neutral-800 text-[11px] font-bold text-neutral-400">
                 <span className="flex items-center gap-1 text-yellow">
-                  <Calendar className="w-3.5 h-3.5" /> 24-25 Sept 2026
+                  <Calendar className="w-3.5 h-3.5" /> 27 February 2027
                 </span>
                 <span className="flex items-center gap-1 text-pink">
                   <Clock className="w-3.5 h-3.5" /> 36 Hours

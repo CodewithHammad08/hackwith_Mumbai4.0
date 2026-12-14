@@ -1,6 +1,6 @@
 import { useState, useEffect } from "react";
 
-const CountdownTimer = ({ targetDate = "2026-09-24T10:00:00" }) => {
+const CountdownTimer = ({ targetDate = "2027-02-27T00:00:00" }) => {
   const [timeLeft, setTimeLeft] = useState({ days: "00", hours: "00", minutes: "00", seconds: "00" });
 
   useEffect(() => {

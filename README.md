@@ -20,7 +20,7 @@ Transforming the high-octane visual identity into a national-level **Hackathon W
   - Personalized **Digital VIP Early Access Passes** with unique IDs (`#HWM4-TEAM-XXXX`).
 - **Official Rulebook & Locked Problem Statements**:
   - Downloadable official rulebook covering 5-factor judging criteria, GitHub audit, and eligibility
-  - Locked & Embargoed Problem Statements releasing at the opening ceremony on 24 Sept 2026
+  - Locked & Embargoed Problem Statements releasing at the opening ceremony on 27 February 2027
 - **Choose Any Domain (No Track Restrictions)**:
   - Participants have 100% freedom to choose ANY domain or combine multiple domains:
     - **Domain 01**: AI / ML & Agentic Systems

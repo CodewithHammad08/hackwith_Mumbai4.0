@@ -56,7 +56,7 @@ const ComingSoon = ({ onOpenRegister }) => {
             <span className="w-2 h-2 rounded-full bg-[#e63946] animate-ping" />
             <span>HACKATHON COMMENCEMENT COUNTDOWN</span>
           </div>
-          <CountdownTimer targetDate="2026-09-24T10:00:00" />
+          <CountdownTimer targetDate="2027-02-27T00:00:00" />
         </div>
 
         {/* Primary Call to Action — Redirect to Unstop */}
