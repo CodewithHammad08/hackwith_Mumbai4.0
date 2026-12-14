@@ -38,8 +38,8 @@ const HackVerseHero = ({ onOpenRegister }) => {
   return (
     <section id="hackverse-hero" className="relative z-30 w-full pt-24 pb-16 sm:pt-20 sm:pb-16 md:py-24 px-4 sm:px-6 md:px-12 lg:px-16 overflow-hidden bg-[#07060f] md:bg-transparent">
       
-      {/* Background Video (native 16:9 on mobile without cropping characters; full-bleed on desktop) */}
-      <div className="hackverse-bg-video-wrapper absolute top-14 inset-x-0 aspect-video sm:aspect-[16/10] md:aspect-auto md:inset-0 md:size-full pointer-events-none overflow-hidden select-none z-0">
+      {/* Full-section background video (consistent on mobile and desktop without mid-section cutoff) */}
+      <div className="hackverse-bg-video-wrapper absolute inset-0 size-full pointer-events-none overflow-hidden select-none z-0">
         <video
           autoPlay
           loop
@@ -47,12 +47,12 @@ const HackVerseHero = ({ onOpenRegister }) => {
           playsInline
           preload="auto"
           poster="/images/posters/hackverse-poster.webp"
-          className="w-full h-full object-cover object-center"
+          className="w-full h-full object-cover object-[44%_22%] md:object-center"
           src="/videos/hackverse-bg.mp4"
         />
         <div
           aria-hidden="true"
-          className="md:hidden absolute inset-x-0 bottom-0 h-20 bg-gradient-to-t from-[#07060f] to-transparent"
+          className="md:hidden absolute inset-0 bg-gradient-to-b from-[#07060f]/75 via-[#07060f]/60 to-[#07060f]/85"
         />
       </div>
 

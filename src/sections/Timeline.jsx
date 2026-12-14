@@ -229,30 +229,41 @@ const Timeline = () => {
       let offsetY = 0;
 
       // Desktop / landscape: exact object-cover + objectPosition: "50% 42%" parity.
-      // Mobile portrait (< 1.0 aspect): frame 16:9 shot cleanly (x: 17%..83%, y: 8%..92%)
-      // so both oversized pink guns and character remain 100% visible inside narrow screens.
+      // Mobile portrait (< 1.0 aspect): frame 16:9 shot cleanly (x: 13.5%..86.5%, y: 2%..98%)
+      // so both oversized pink guns, magazines and character remain 100% visible inside narrow screens.
       if (canvasAspect < 1.0) {
-        introCtx.fillStyle = "#06050b";
+        const bgGrad = introCtx.createRadialGradient(
+          introCW * 0.5,
+          introCH * 0.48,
+          introCW * 0.12,
+          introCW * 0.5,
+          introCH * 0.5,
+          introCH * 0.7
+        );
+        bgGrad.addColorStop(0, "#1c0e28");
+        bgGrad.addColorStop(0.55, "#0d0815");
+        bgGrad.addColorStop(1, "#06050b");
+        introCtx.fillStyle = bgGrad;
         introCtx.fillRect(0, 0, introCW, introCH);
 
-        const sx = img.naturalWidth * 0.16;
-        const sw = img.naturalWidth * 0.68;
-        const sy = img.naturalHeight * 0.085;
-        const sh = img.naturalHeight * 0.83;
+        const sx = img.naturalWidth * 0.135;
+        const sw = img.naturalWidth * 0.73;
+        const sy = img.naturalHeight * 0.02;
+        const sh = img.naturalHeight * 0.96;
         const croppedAspect = sw / sh;
 
         drawW = introCW;
-        drawH = Math.min(introCH * 0.72, introCW / croppedAspect);
+        drawH = Math.min(introCH * 0.78, introCW / croppedAspect);
         offsetX = 0;
         offsetY = (introCH - drawH) * 0.48;
 
         introCtx.drawImage(img, sx, sy, sw, sh, offsetX, offsetY, drawW, drawH);
 
-        // Soft vertical feather into dark cinema frame
-        const fadeH = Math.max(24, drawH * 0.16);
+        // Soft vertical feather into Vice City twilight backdrop
+        const fadeH = Math.max(24, drawH * 0.14);
         const topGrad = introCtx.createLinearGradient(0, offsetY, 0, offsetY + fadeH);
-        topGrad.addColorStop(0, "#06050b");
-        topGrad.addColorStop(1, "rgba(6,5,11,0)");
+        topGrad.addColorStop(0, "#0b0712");
+        topGrad.addColorStop(1, "rgba(11,7,18,0)");
         introCtx.fillStyle = topGrad;
         introCtx.fillRect(0, offsetY - 1, introCW, fadeH + 2);
 
@@ -262,8 +273,8 @@ const Timeline = () => {
           0,
           offsetY + drawH
         );
-        botGrad.addColorStop(0, "rgba(6,5,11,0)");
-        botGrad.addColorStop(1, "#06050b");
+        botGrad.addColorStop(0, "rgba(11,7,18,0)");
+        botGrad.addColorStop(1, "#0b0712");
         introCtx.fillStyle = botGrad;
         introCtx.fillRect(0, offsetY + drawH - fadeH, introCW, fadeH + 2);
       } else {

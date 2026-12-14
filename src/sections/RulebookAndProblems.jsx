@@ -18,28 +18,28 @@ const RulebookAndProblems = () => {
   };
 
   return (
-    <section id="rulebook" className="relative py-20 md:py-28 px-4 sm:px-6 md:px-16 z-30 overflow-hidden bg-[#0b0914]">
-      {/* Background GTA Artwork (Franklin & Chop) */}
-      <div className="absolute top-0 inset-x-0 h-[62vw] min-h-[260px] max-h-[420px] md:max-h-none md:inset-0 md:h-full z-0 pointer-events-none select-none overflow-hidden">
+    <section id="rulebook" className="relative pt-16 pb-20 md:py-28 px-4 sm:px-6 md:px-16 z-30 overflow-hidden bg-[#0b0914]">
+      {/* Background GTA Artwork (Franklin & Chop full-height on desktop & seamless on mobile) */}
+      <div className="absolute inset-0 h-full z-0 pointer-events-none select-none overflow-hidden">
         <img
           src="/images/rulebook-bg.jpg"
           alt="GTA Rulebook & Problems Backdrop"
-          className="w-full h-full object-cover object-[60%_14%] md:object-[center_12%]"
+          className="w-full h-full object-cover object-[66%_8%] md:object-[center_12%]"
         />
         <div
           aria-hidden="true"
-          className="md:hidden absolute inset-x-0 bottom-0 h-24 bg-gradient-to-t from-[#0b0914] to-transparent"
+          className="md:hidden absolute inset-0 bg-gradient-to-b from-[#0b0914]/15 via-[#0b0914]/65 to-[#0b0914]/95"
         />
       </div>
 
-      <div className="max-w-6xl mx-auto relative z-10">
+      <div className="max-w-6xl mx-auto relative z-10 pt-36 sm:pt-44 md:pt-0">
         
         {/* Section Header */}
-        <div className="text-center mb-12 md:mb-16">
+        <div className="text-center mb-10 md:mb-16">
           <div className="inline-block mb-2.5">
-            <span className="tag !rotate-0 mb-0 text-xs px-3.5 py-1 uppercase font-bold inline-flex items-center gap-2 bg-[#ffb0c4] text-black shadow-[3px_3px_0px_#000]">
-              <Shield className="w-4 h-4 text-[#e63946]" />
-              OFFICIAL EVENT PORTAL • BVUDET NM CAMPUS
+            <span className="tag !rotate-0 mb-0 text-[10px] sm:text-xs !tracking-[0.12em] sm:!tracking-[0.25em] px-3 sm:px-3.5 py-1 uppercase font-bold !inline-flex items-center gap-1.5 sm:gap-2 !bg-[#ffb0c4] text-black shadow-[3px_3px_0px_#000]">
+              <Shield className="w-3.5 h-3.5 sm:w-4 sm:h-4 text-[#e63946] shrink-0" />
+              <span>OFFICIAL EVENT PORTAL • BVUDET NM CAMPUS</span>
             </span>
           </div>
           <h2
