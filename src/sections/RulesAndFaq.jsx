@@ -159,7 +159,7 @@ const ComicFaqBubble = ({
           }
         }}
         className={`relative cursor-pointer select-none flex ${
-          floating ? `${layout.alignClass} ${layout.origin} ${layout.sizeClass}` : "items-center justify-center w-full min-h-[168px] sm:min-h-[188px]"
+          floating ? `${layout.alignClass} ${layout.origin} ${layout.sizeClass}` : "items-center justify-center w-full min-h-[188px] sm:min-h-[205px]"
         }`}
       >
         {/* Expandable Bubble Shell (morphs cleanly when hovered/active on desktop) */}
@@ -175,7 +175,7 @@ const ComicFaqBubble = ({
               : "0 14px 30px rgba(0,0,0,0.65)",
           }}
           className={`relative shrink-0 flex items-center justify-center overflow-hidden transition-colors duration-300 ${
-            floating ? "rounded-full" : "rounded-3xl min-h-[168px] sm:min-h-[188px] w-full"
+            floating ? "rounded-full" : "rounded-2xl sm:rounded-3xl min-h-[188px] sm:min-h-[205px] w-full"
           } ${
             isActive
               ? "bg-[#0e0c18] text-white"
@@ -220,7 +220,7 @@ const ComicFaqBubble = ({
           )}
 
           {/* Question -> Answer Smooth Morph */}
-          <div className="relative z-10 px-5 py-4 text-center flex flex-col items-center justify-center h-full w-full">
+          <div className="relative z-10 px-5 sm:px-6 py-5 text-center flex flex-col items-center justify-center h-full w-full">
             <AnimatePresence mode="wait">
               {!isActive ? (
                 <motion.div
@@ -261,7 +261,7 @@ const ComicFaqBubble = ({
                   >
                     {faq.q}
                   </span>
-                  <p className="text-[11px] xl:text-[11.5px] font-sans font-semibold text-zinc-100 leading-snug">
+                  <p className="text-[11px] sm:text-xs font-sans font-semibold text-zinc-100 leading-relaxed sm:leading-snug px-1">
                     {faq.a}
                   </p>
                 </motion.div>
@@ -504,7 +504,7 @@ const RulesAndFaq = () => {
               initial={{ opacity: 0, x: -24 }}
               whileInView={{ opacity: 1, x: 0 }}
               viewport={{ once: true }}
-              className="w-28 sm:w-36 h-auto object-contain -mr-5 sm:-mr-6 relative z-10"
+              className="w-24 xs:w-28 sm:w-36 h-auto object-contain -mr-3 sm:-mr-6 relative z-10"
             />
             <motion.img
               src="/images/rules-franklin.png"
@@ -512,7 +512,7 @@ const RulesAndFaq = () => {
               initial={{ opacity: 0, y: 24 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
-              className="w-32 sm:w-44 h-auto object-contain relative z-20 drop-shadow-[0_0_22px_rgba(255,138,61,0.35)]"
+              className="w-28 xs:w-32 sm:w-44 h-auto object-contain relative z-20 drop-shadow-[0_0_22px_rgba(255,138,61,0.35)]"
             />
             <motion.img
               src="/images/rules-michael.png"
@@ -520,7 +520,7 @@ const RulesAndFaq = () => {
               initial={{ opacity: 0, x: 24 }}
               whileInView={{ opacity: 1, x: 0 }}
               viewport={{ once: true }}
-              className="w-28 sm:w-36 h-auto object-contain -ml-5 sm:-ml-6 relative z-10"
+              className="w-24 xs:w-28 sm:w-36 h-auto object-contain -ml-3 sm:-ml-6 relative z-10"
             />
             <div className="absolute top-3 left-3 bg-[#0d0c14] border-2 border-white px-2.5 py-0.5 rounded shadow-[3px_3px_0px_#ff3d8b] -rotate-3 z-30">
               <span className="d text-lg sm:text-xl text-white tracking-wider">

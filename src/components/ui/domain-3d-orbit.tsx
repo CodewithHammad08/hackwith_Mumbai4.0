@@ -56,11 +56,14 @@ export const Domain3DOrbit: React.FC<Domain3DOrbitProps> = ({
   useEffect(() => {
     const handleResize = () => {
       const w = containerRef.current?.clientWidth || window.innerWidth;
-      const h = containerRef.current?.clientHeight || window.innerHeight * 0.72;
-      const byWidth = Math.round(w * 0.52);
+      const h = containerRef.current?.clientHeight || window.innerHeight * 0.68;
+      const isNarrow = w < 640;
+      const byWidth = isNarrow ? Math.round(w * 0.88) : Math.round(w * 0.52);
       const byHeight = Math.round(h * 0.72);
-      const cardW = Math.min(540, Math.max(265, Math.min(byWidth, byHeight)));
-      const cardH = Math.round(cardW / 1.62);
+      const cardW = isNarrow
+        ? Math.min(390, Math.max(274, byWidth))
+        : Math.min(540, Math.max(280, Math.min(byWidth, byHeight)));
+      const cardH = Math.round(cardW / (isNarrow ? 1.38 : 1.62));
       setMetrics({ cardW, cardH });
     };
     handleResize();
@@ -223,29 +226,29 @@ export const Domain3DOrbit: React.FC<Domain3DOrbitProps> = ({
   return (
     <div className="relative w-full overflow-visible">
       {/* Floating Top HUD Controls (no outer box container) */}
-      <div className="relative z-30 max-w-5xl mx-auto flex items-center justify-between px-4 sm:px-6 mb-2">
-        <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-black/45 border border-white/15 backdrop-blur-md font-mono text-[10px] sm:text-xs font-bold uppercase tracking-[0.2em] text-[#ffd23f] shadow-lg">
-          <Rotate3D className="w-4 h-4 text-[#ff3d8b]" />
-          <span>3D MISSION ORBIT // {domains[activeIndex]?.number}</span>
+      <div className="relative z-30 max-w-5xl mx-auto flex items-center justify-between px-3 sm:px-6 mb-2 gap-2">
+        <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-black/45 border border-white/15 backdrop-blur-md font-mono text-[10px] sm:text-xs font-bold uppercase tracking-[0.16em] sm:tracking-[0.2em] text-[#ffd23f] shadow-lg min-w-0">
+          <Rotate3D className="w-4 h-4 text-[#ff3d8b] shrink-0" />
+          <span className="truncate">3D ORBIT // {domains[activeIndex]?.number}</span>
         </div>
 
-        <div className="flex items-center gap-2">
+        <div className="flex items-center gap-2 shrink-0">
           <button
             type="button"
             onClick={() => handleStep(-1)}
             aria-label="Previous Domain"
-            className="p-2 sm:px-3.5 sm:py-1.5 rounded-full bg-black/45 hover:bg-[#e63946] border border-white/15 backdrop-blur-md text-white font-mono text-[10px] font-bold uppercase inline-flex items-center gap-1 cursor-pointer transition-colors shadow-lg"
+            className="min-w-[40px] min-h-[40px] px-3 sm:px-3.5 py-2 rounded-full bg-black/45 hover:bg-[#e63946] border border-white/15 backdrop-blur-md text-white font-mono text-[10px] font-bold uppercase inline-flex items-center justify-center gap-1 cursor-pointer transition-colors shadow-lg"
           >
-            <ChevronUp className="w-3.5 h-3.5" />
+            <ChevronUp className="w-4 h-4 sm:w-3.5 sm:h-3.5" />
             <span className="hidden sm:inline">PREV</span>
           </button>
           <button
             type="button"
             onClick={() => handleStep(1)}
             aria-label="Next Domain"
-            className="p-2 sm:px-3.5 sm:py-1.5 rounded-full bg-black/45 hover:bg-[#e63946] border border-white/15 backdrop-blur-md text-white font-mono text-[10px] font-bold uppercase inline-flex items-center gap-1 cursor-pointer transition-colors shadow-lg"
+            className="min-w-[40px] min-h-[40px] px-3 sm:px-3.5 py-2 rounded-full bg-black/45 hover:bg-[#e63946] border border-white/15 backdrop-blur-md text-white font-mono text-[10px] font-bold uppercase inline-flex items-center justify-center gap-1 cursor-pointer transition-colors shadow-lg"
           >
-            <ChevronDown className="w-3.5 h-3.5" />
+            <ChevronDown className="w-4 h-4 sm:w-3.5 sm:h-3.5" />
             <span className="hidden sm:inline">NEXT</span>
           </button>
         </div>
@@ -254,7 +257,7 @@ export const Domain3DOrbit: React.FC<Domain3DOrbitProps> = ({
       {/* Full-Screen Transparent 3D Stage blended directly over GTA Sunset Backdrop */}
       <div
         ref={containerRef}
-        className="relative w-full h-[64vh] min-h-[540px] sm:h-[74vh] sm:min-h-[650px] max-h-[820px] flex items-center justify-center overflow-visible select-none"
+        className="relative w-full h-[56vh] min-h-[470px] sm:h-[74vh] sm:min-h-[650px] max-h-[820px] flex items-center justify-center overflow-visible select-none touch-pan-y"
       >
         <div
           aria-hidden="true"
@@ -313,7 +316,7 @@ export const Domain3DOrbit: React.FC<Domain3DOrbitProps> = ({
                     return (
                       <div
                         key={layerIdx}
-                        className="absolute inset-0 rounded-[20px] border-2 p-6 sm:p-8 flex flex-col justify-between overflow-hidden"
+                        className="absolute inset-0 rounded-[20px] border-2 p-4 sm:p-6 md:p-8 flex flex-col justify-between overflow-hidden"
                         style={{
                           background:
                             "linear-gradient(145deg, rgba(20,15,38,0.95) 0%, rgba(10,8,20,0.97) 100%)",
@@ -349,15 +352,15 @@ export const Domain3DOrbit: React.FC<Domain3DOrbitProps> = ({
                             <span>{domain.icon}</span>
                             <span>{domain.badge}</span>
                           </span>
-                          <h3 className="font-round-bold text-xl sm:text-2xl font-black uppercase text-white leading-tight mt-1">
+                          <h3 className="font-round-bold text-lg sm:text-2xl font-black uppercase text-white leading-tight mt-0.5 sm:mt-1">
                             {domain.title}
                           </h3>
-                          <p className="text-[11px] sm:text-xs text-zinc-300 mt-2 leading-relaxed line-clamp-3">
+                          <p className="text-[11px] sm:text-xs text-zinc-300 mt-1.5 sm:mt-2 leading-snug sm:leading-relaxed line-clamp-2 sm:line-clamp-3">
                             {domain.description}
                           </p>
                         </div>
 
-                        <div className="bg-black/65 p-2.5 sm:p-3 rounded-xl border border-white/15">
+                        <div className="bg-black/65 p-2 sm:p-3 rounded-xl border border-white/15">
                           <span className="text-[9px] font-black uppercase text-[#ff8c38] tracking-wider flex items-center gap-1 mb-0.5">
                             <Sparkles className="w-3 h-3" />
                             <span>DOMAIN SCOPE &amp; CHALLENGE</span>
@@ -422,7 +425,7 @@ export const Domain3DOrbit: React.FC<Domain3DOrbitProps> = ({
               key={d.id}
               type="button"
               onClick={() => onSelectIndex?.(idx)}
-              className={`px-3 py-1 rounded-full font-mono text-[10px] font-bold uppercase tracking-wider transition-all cursor-pointer border backdrop-blur-md ${
+              className={`min-h-[36px] sm:min-h-0 px-3 py-1.5 sm:py-1 rounded-full font-mono text-[10px] font-bold uppercase tracking-wider transition-all cursor-pointer border backdrop-blur-md ${
                 isCurrent
                   ? "bg-[#ffd23f] text-black border-black shadow-[3px_3px_0px_#e63946] scale-105"
                   : "bg-black/45 text-zinc-300 border-white/15 hover:text-white hover:border-white/40"

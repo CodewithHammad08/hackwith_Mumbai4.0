@@ -51,7 +51,12 @@
 
 /* ───────────── LENIS ───────────── */
 html.lenis,
-html.lenis body {
+html.lenis html {
+  width: 100%;
+  overflow-x: clip;
+}
+
+body {
   height: auto;
 }
 
@@ -72,6 +77,11 @@ html.lenis body {
 *::before,
 *::after {
   box-sizing: border-box;
+}
+
+html {
+  width: 100%;
+  overflow-x: clip;
 }
 
 body {
@@ -383,15 +393,15 @@ main {
     @apply w-full h-dvh relative overflow-hidden;
 
     .scale-out {
-      @apply object-cover md:scale-125 h-full;
+      @apply object-cover object-center md:scale-125 h-full w-full;
     }
 
     .title-logo {
-      @apply absolute h-full md:scale-125 top-0 object-cover;
+      @apply absolute inset-x-0 w-full h-full md:scale-125 top-0 object-contain md:object-cover object-center px-2 md:px-0;
     }
 
     .trailer-logo {
-      @apply absolute -bottom-5 w-48 left-1/2 -translate-x-1/2;
+      @apply absolute bottom-4 sm:bottom-5 md:bottom-6 w-fit max-w-[92vw] left-1/2 -translate-x-1/2 z-10;
     }
 
     .play-img {
@@ -399,11 +409,11 @@ main {
     }
 
     .fake-logo-wrapper {
-      @apply absolute z-50 xs:top-[9.5rem] sm:top-[12.8rem] md:top-[8.5rem] 2xl:top-44 3xl:top-48 left-1/2 -translate-x-1/2;
+      @apply absolute z-50 top-[7rem] xs:top-[9.5rem] sm:top-[12.8rem] md:top-[8.5rem] 2xl:top-44 3xl:top-48 left-1/2 -translate-x-1/2;
     }
 
     .overlay-logo {
-      @apply size-full object-cover opacity-0 w-60 md:w-60 2xl:w-72 3xl:w-80;
+      @apply object-contain opacity-0 w-48 xs:w-60 2xl:w-72 3xl:w-80;
     }
   }
 
@@ -433,7 +443,7 @@ main {
     }
 
     .jason-1 {
-      @apply bg-yellow aspect-[16/10] w-full max-w-2xl -translate-x-5 overflow-hidden;
+      @apply bg-yellow aspect-[16/10] w-full max-w-2xl lg:-translate-x-5 overflow-hidden;
 
       img {
         @apply size-full object-cover object-center hover:scale-[0.98] transition duration-700 ease-in-out;
@@ -441,7 +451,7 @@ main {
     }
 
     .jason-2 {
-      @apply bg-yellow aspect-[4/3] w-full md:mt-24 mt-14 -translate-x-5 overflow-hidden;
+      @apply bg-yellow aspect-[4/3] w-full md:mt-24 mt-10 lg:-translate-x-5 overflow-hidden;
 
       img {
         @apply size-full object-cover object-center hover:scale-x-[0.97] hover:scale-y-[0.98] transition duration-700 ease-in-out;
@@ -449,7 +459,7 @@ main {
     }
 
     .jason-3 {
-      @apply bg-yellow aspect-[4/3] w-full md:w-[72%] -translate-x-5 overflow-hidden;
+      @apply bg-yellow aspect-[4/3] w-full md:w-[72%] lg:-translate-x-5 overflow-hidden;
 
       img {
         @apply size-full object-cover object-center hover:scale-[0.97] transition duration-700 ease-in-out;
@@ -477,7 +487,7 @@ main {
     }
 
     .lucia-1 {
-      @apply bg-yellow lg:h-[80vh] w-auto -translate-x-5;
+      @apply bg-yellow aspect-[4/3] lg:aspect-auto lg:h-[80vh] w-full lg:-translate-x-5 overflow-hidden;
 
       img {
         @apply size-full object-cover [object-position:85%_center] hover:scale-[0.98] transition duration-700 ease-in-out;
@@ -485,7 +495,7 @@ main {
     }
 
     .lucia-2 {
-      @apply bg-yellow lg:h-[60vh] lg:w-[70%] w-[80%] md:my-36 my-20 lg:-translate-x-5 translate-x-5;
+      @apply bg-yellow aspect-[4/3] lg:aspect-auto lg:h-[60vh] w-full lg:w-[70%] md:my-36 my-10 lg:-translate-x-5 overflow-hidden;
 
       img {
         @apply size-full object-cover [object-position:50%_center] hover:scale-x-[0.98] hover:scale-y-[0.98] transition duration-700 ease-in-out;
@@ -493,7 +503,7 @@ main {
     }
 
     .lucia-3 {
-      @apply bg-yellow lg:h-[90vh] md:w-[60%] -translate-x-5;
+      @apply bg-yellow aspect-[4/5] lg:aspect-auto lg:h-[90vh] w-full md:w-[60%] lg:-translate-x-5 overflow-hidden;
 
       img {
         @apply size-full object-cover [object-position:62%_center] hover:scale-x-[0.98] hover:scale-y-[0.99] transition duration-700 ease-in-out;
@@ -509,7 +519,7 @@ main {
     }
 
     .post-card-wrapper {
-      @apply xl:mx-56 md:mx-12 mx-3 xl:h-[85vh] md:h-[40vh] h-[34vh] w-full flex justify-center items-center overflow-hidden relative;
+      @apply xl:mx-56 md:mx-12 mx-3 xl:h-[85vh] md:h-[44vh] aspect-video md:aspect-auto min-h-[210px] w-full flex justify-center items-center overflow-hidden relative;
 
       video {
         @apply w-full h-full 2xl:scale-x-105 object-cover;
@@ -708,13 +718,15 @@ main {
   transition: transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.3s ease;
 }
 
-.card-lift:hover {
-  transform: translateY(-8px) rotate(-0.5deg);
-  box-shadow: 8px 16px 0px #000;
-}
+@media (hover: hover) {
+  .card-lift:hover {
+    transform: translateY(-8px) rotate(-0.5deg);
+    box-shadow: 8px 16px 0px #000;
+  }
 
-.card-lift-red:hover {
-  box-shadow: 8px 16px 0px #e63946;
+  .card-lift-red:hover {
+    box-shadow: 8px 16px 0px #e63946;
+  }
 }
 
 /* ───────────── NOISE OVERLAY ───────────── */

@@ -22,25 +22,22 @@ const SecondVideo = () => {
         playsInline
         preload="auto"
         src="/videos/output2.mp4"
-        className="size-full object-cover second-vd will-change-transform"
-        style={{ 
-          objectPosition: "15% 0%" 
-        }}
+        className="size-full object-cover [object-position:35%_15%] md:[object-position:15%_0%] second-vd will-change-transform"
       />
 
       {/* Deep cinematic vignette overlay */}
       <div className="absolute inset-0 pointer-events-none bg-gradient-to-t from-black/85 via-black/40 to-black/75 z-25" />
 
       {/* Top Chapter Badge */}
-      <div className="absolute top-16 md:top-24 right-4 sm:right-8 md:right-14 z-30 pointer-events-none text-right">
-        <div className="comic-badge text-[10px] sm:text-xs md:text-sm px-3.5 py-1.5 uppercase font-black inline-flex items-center gap-1.5 bg-[#ffd23f] text-black shadow-[3px_3px_0px_#000]">
-          <Sparkles className="w-3.5 h-3.5" />
-          STAGE 02 // ASSEMBLE THE SYNDICATE
+      <div className="absolute top-[4.6rem] sm:top-20 md:top-24 right-3 sm:right-8 md:right-14 left-3 sm:left-auto z-30 pointer-events-none text-right">
+        <div className="comic-badge text-[9px] xs:text-[10px] sm:text-xs md:text-sm px-2.5 sm:px-3.5 py-1 sm:py-1.5 uppercase font-black inline-flex items-center gap-1.5 bg-[#ffd23f] text-black shadow-[3px_3px_0px_#000] max-w-full">
+          <Sparkles className="w-3.5 h-3.5 shrink-0" />
+          <span className="truncate">STAGE 02 // ASSEMBLE THE SYNDICATE</span>
         </div>
       </div>
 
       {/* Prominent Center Hackathon Overlay */}
-      <div className="absolute inset-0 flex flex-col items-center justify-center text-center px-4 sm:px-6 z-30 pointer-events-none select-none">
+      <div className="absolute inset-0 flex flex-col items-center justify-center text-center px-4 sm:px-6 pt-16 sm:pt-0 z-30 pointer-events-none select-none">
         
         {/* Kicker Pill */}
         <div className="mb-2 sm:mb-3">

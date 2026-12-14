@@ -60,10 +60,10 @@ const TimelinePoster = memo(({
 
   const impactCornerClass =
     theme.impactPos === "top-right"
-      ? "-top-3 -right-3"
+      ? "-top-2 -right-2 sm:-top-3 sm:-right-3"
       : theme.impactPos === "top-center"
-      ? "-top-4 left-1/2 -translate-x-1/2"
-      : "-top-3 -left-3";
+      ? "-top-3 sm:-top-4 left-1/2 -translate-x-1/2"
+      : "-top-2 -left-2 sm:-top-3 sm:-left-3";
 
   const tapeClass =
     theme.tapePos === "top-right"
@@ -79,7 +79,7 @@ const TimelinePoster = memo(({
       {/* Persistent concrete bullet hole & radial cracks behind poster corner */}
       <div
         ref={crackRef}
-        className={`absolute ${impactCornerClass} w-16 h-16 md:w-20 md:h-20 z-30 pointer-events-none opacity-0`}
+        className={`absolute ${impactCornerClass} w-12 h-12 sm:w-16 sm:h-16 md:w-20 md:h-20 z-30 pointer-events-none opacity-0`}
       >
         <BulletCraterSvg accent={theme.accent} isFinale={theme.isFinale} />
       </div>

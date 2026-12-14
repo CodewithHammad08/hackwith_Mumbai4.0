@@ -36,9 +36,9 @@ const HackVerseHero = ({ onOpenRegister }) => {
   }, []);
 
   return (
-    <section id="hackverse-hero" className="relative z-30 w-full py-16 md:py-24 px-4 sm:px-6 md:px-12 lg:px-16 overflow-hidden">
+    <section id="hackverse-hero" className="relative z-30 w-full pt-24 pb-12 sm:pt-24 sm:pb-16 md:py-24 px-4 sm:px-6 md:px-12 lg:px-16 overflow-hidden">
       
-      {/* Background Video (fully visible without dark black overlays) */}
+      {/* Background Video with portrait framing & mobile readability scrims */}
       <div className="hackverse-bg-video-wrapper absolute inset-0 size-full pointer-events-none overflow-hidden select-none z-0">
         <video
           autoPlay
@@ -46,8 +46,16 @@ const HackVerseHero = ({ onOpenRegister }) => {
           muted
           playsInline
           preload="auto"
-          className="w-full h-full object-cover"
+          className="w-full h-full object-cover object-[70%_18%] md:object-center"
           src="/videos/hackverse-bg.mp4"
+        />
+        <div
+          aria-hidden="true"
+          className="absolute inset-0 bg-gradient-to-r from-[#07060f]/82 via-[#07060f]/48 to-transparent md:from-transparent md:via-transparent md:to-transparent"
+        />
+        <div
+          aria-hidden="true"
+          className="absolute inset-0 bg-gradient-to-b from-black/70 via-black/25 to-black/70 md:from-black/25 md:via-transparent md:to-black/35"
         />
       </div>
 
@@ -84,7 +92,7 @@ const HackVerseHero = ({ onOpenRegister }) => {
             </div>
 
             {/* Live Real-Time Countdown Boxed Cards */}
-            <div className="flex items-center gap-2 sm:gap-3 mb-6 flex-wrap">
+            <div className="grid grid-cols-4 sm:flex items-center gap-1.5 sm:gap-3 mb-6 w-full sm:w-auto max-w-[360px] sm:max-w-none">
               {[
                 { value: timeLeft.days, label: "DAYS" },
                 { value: timeLeft.hours, label: "HRS" },
@@ -93,12 +101,12 @@ const HackVerseHero = ({ onOpenRegister }) => {
               ].map((item) => (
                 <div
                   key={item.label}
-                  className="border-3 border-[#1a1612] bg-[#f6efe2] text-[#1a1612] px-3 py-2 sm:px-4 sm:py-2.5 min-w-[64px] sm:min-w-[74px] text-center shadow-[3px_3px_0px_#19b5a5] rounded-sm select-none"
+                  className="border-2 sm:border-3 border-[#1a1612] bg-[#f6efe2] text-[#1a1612] px-1.5 py-2 sm:px-4 sm:py-2.5 min-w-0 sm:min-w-[74px] text-center shadow-[3px_3px_0px_#19b5a5] rounded-sm select-none"
                 >
-                  <b className="d text-2xl sm:text-3xl lg:text-4xl leading-none block text-[#1a1612]">
+                  <b className="d text-xl xs:text-2xl sm:text-3xl lg:text-4xl leading-none block text-[#1a1612]">
                     {item.value}
                   </b>
-                  <small className="font-inter text-[9px] sm:text-[10px] font-bold tracking-[0.2em] text-[#6f6455] uppercase mt-1 block">
+                  <small className="font-inter text-[8px] xs:text-[9px] sm:text-[10px] font-bold tracking-[0.14em] sm:tracking-[0.2em] text-[#6f6455] uppercase mt-1 block">
                     {item.label}
                   </small>
                 </div>
@@ -106,13 +114,13 @@ const HackVerseHero = ({ onOpenRegister }) => {
             </div>
 
             {/* Action Buttons */}
-            <div className="flex items-center gap-3.5 flex-wrap">
+            <div className="flex items-center gap-3 sm:gap-3.5 flex-wrap">
               <a
                 href={HACKATHON_DETAILS.unstopUrl}
                 target="_blank"
                 rel="noopener noreferrer"
                 onClick={() => onOpenRegister?.("team")}
-                className="inline-block bg-[#f6efe2] hover:bg-white text-[#1a1612] px-6 sm:px-7 py-3 border-3 border-[#1a1612] rounded-md font-inter font-bold text-xs sm:text-sm tracking-[0.08em] uppercase shadow-[4px_4px_0px_#ff3d8b] hover:shadow-[6px_6px_0px_#ff3d8b] hover:-translate-x-0.5 hover:-translate-y-0.5 transition-all cursor-pointer select-none"
+                className="inline-flex items-center justify-center min-h-[44px] bg-[#f6efe2] hover:bg-white text-[#1a1612] px-5 sm:px-7 py-3 border-3 border-[#1a1612] rounded-md font-inter font-bold text-xs sm:text-sm tracking-[0.08em] uppercase shadow-[4px_4px_0px_#ff3d8b] hover:shadow-[6px_6px_0px_#ff3d8b] hover:-translate-x-0.5 hover:-translate-y-0.5 transition-all cursor-pointer select-none"
               >
                 REGISTER
               </a>
@@ -120,7 +128,7 @@ const HackVerseHero = ({ onOpenRegister }) => {
               <a
                 href="mailto:hackwithindia.bvdu@gmail.com?subject=Sponsorship%20Inquiry%20-%20Hack%20With%20Mumbai%204.0"
                 aria-label="Sponsor Hack With Mumbai 4.0 via HackWithIndia BVDU email"
-                className="inline-block bg-black/60 hover:bg-black/90 text-[#f6efe2] px-6 sm:px-7 py-3 border-3 border-[#1a1612] rounded-md font-inter font-bold text-xs sm:text-sm tracking-[0.08em] uppercase shadow-[4px_4px_0px_#ff3d8b] hover:shadow-[6px_6px_0px_#ff3d8b] hover:-translate-x-0.5 hover:-translate-y-0.5 transition-all cursor-pointer select-none"
+                className="inline-flex items-center justify-center min-h-[44px] bg-black/65 hover:bg-black/90 text-[#f6efe2] px-5 sm:px-7 py-3 border-3 border-[#1a1612] rounded-md font-inter font-bold text-xs sm:text-sm tracking-[0.08em] uppercase shadow-[4px_4px_0px_#ff3d8b] hover:shadow-[6px_6px_0px_#ff3d8b] hover:-translate-x-0.5 hover:-translate-y-0.5 transition-all cursor-pointer select-none"
               >
                 SPONSOR US?
               </a>

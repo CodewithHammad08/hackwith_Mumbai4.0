@@ -447,7 +447,7 @@ export function GtaPrizePortals() {
               1ST: ₹75K • 2ND: ₹50K • 3RD: ₹25K
             </p>
 
-            <div className="mt-2.5 inline-block bg-[#151226]/90 border border-white/15 px-4 py-1.5 rounded-full text-[11px] sm:text-xs font-inter text-neutral-300 backdrop-blur-sm">
+            <div className="mt-2.5 inline-block bg-[#151226]/90 border border-white/15 px-3.5 sm:px-4 py-2 sm:py-1.5 rounded-2xl sm:rounded-full text-[11px] sm:text-xs font-inter text-neutral-300 backdrop-blur-sm max-w-2xl">
               ★ <strong className="text-yellow">One Unified Grand Prize:</strong>{" "}
               No separate domain restrictions — every squad (2–4 members) contends on one national leaderboard!
             </div>
@@ -460,7 +460,7 @@ export function GtaPrizePortals() {
               transform: `rotateX(${tilt.rx}deg) rotateY(${tilt.ry}deg)`,
               transition: "transform 220ms ease-out",
             }}
-            className="grid grid-cols-1 md:grid-cols-3 gap-10 md:gap-6 lg:gap-8 items-end pt-4 md:pt-6"
+            className="grid grid-cols-1 md:grid-cols-3 gap-6 sm:gap-8 md:gap-6 lg:gap-8 items-end pt-4 md:pt-6"
           >
             {PRIZE_TIERS.map((tier, i) => {
               const isFirst = tier.id === "first"
@@ -765,21 +765,22 @@ export function GtaPrizePortals() {
       {/* Interactive GTA Portal Details Modal when Clicking Any Cylinder */}
       {selectedTier && (
         <div
-          className="fixed inset-0 z-[210] flex items-center justify-center p-4 bg-black/85 backdrop-blur-md"
+          className="fixed inset-0 z-[210] flex items-center justify-center p-3 sm:p-4 bg-black/85 backdrop-blur-md"
           onClick={() => setSelectedTier(null)}
         >
           <div
             onClick={(e) => e.stopPropagation()}
-            className="relative max-w-md w-full rounded-2xl bg-[#0e0c1a] text-white p-6 md:p-7 border-2 shadow-2xl"
+            className="relative max-w-md w-full max-h-[90dvh] overflow-y-auto overscroll-contain rounded-2xl bg-[#0e0c1a] text-white p-5 sm:p-6 md:p-7 border-2 shadow-2xl"
             style={{
               borderColor: selectedTier.theme.primary,
               boxShadow: `0 24px 70px rgba(0,0,0,0.9), 0 0 42px ${selectedTier.theme.glowRgba}`,
             }}
           >
             <button
+              type="button"
               onClick={() => setSelectedTier(null)}
               aria-label="Close portal details"
-              className="absolute top-4 right-4 p-1.5 rounded-md text-zinc-300 hover:bg-white/10 hover:text-white transition-colors cursor-pointer"
+              className="sticky top-0 ml-auto float-right w-11 h-11 flex items-center justify-center rounded-md text-zinc-300 hover:bg-white/10 hover:text-white transition-colors cursor-pointer"
             >
               <X className="w-5 h-5" />
             </button>

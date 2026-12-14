@@ -171,15 +171,16 @@ export function HeroScrub({
 
       await loadSingleFrame(0)
 
-      // Coarse keyframes first (every 12th frame) so rapid early scrolling still hits fresh keyframes
+      const isMobileViewport = typeof window !== "undefined" && window.innerWidth < 768
+      const stride = isMobileViewport ? 6 : 12
       const priorityIndices: number[] = []
       const remainingIndices: number[] = []
       for (let i = 1; i < frameCount; i++) {
-        if (i % 12 === 0) priorityIndices.push(i)
-        else remainingIndices.push(i)
+        if (i % stride === 0) priorityIndices.push(i)
+        else if (!isMobileViewport || i % 2 === 0) remainingIndices.push(i)
       }
 
-      const batchSize = 6
+      const batchSize = isMobileViewport ? 4 : 6
       const runBatches = async (indices: number[]) => {
         for (let i = 0; i < indices.length; i += batchSize) {
           if (cancelled) break
@@ -240,8 +241,9 @@ export function HeroScrub({
       const rect = box.getBoundingClientRect()
       if (rect.width === 0 || rect.height === 0) return
       const dpr = Math.min(window.devicePixelRatio || 1, 2)
-      // Size canvas to max scaled pixel dimensions (~1.72x) so Stage 3 expansion remains razor sharp
-      const targetW = Math.min(1920, Math.max(960, Math.round(rect.width * dpr * 1.45)))
+      const minW = window.innerWidth < 640 ? 480 : 960
+      // Size canvas cleanly to scaled pixel dimensions without wasting mobile RAM
+      const targetW = Math.min(1920, Math.max(minW, Math.round(rect.width * dpr * 1.45)))
       const targetH = Math.round(targetW / aspectRatio)
       if (canvas.width !== targetW || canvas.height !== targetH) {
         canvas.width = targetW
@@ -411,7 +413,7 @@ export function HeroScrub({
       ref={sectionRef}
       id="college-arena"
       aria-label="Leonida Keys — BVUDET NM Campus Arena Experience"
-      className={`relative w-full h-[270vh] sm:h-[310vh] lg:h-[340vh] z-20 ${className}`}
+      className={`relative w-full h-[185vh] sm:h-[260vh] lg:h-[340vh] z-20 ${className}`}
       style={{
         background:
           "linear-gradient(180deg, #07060f 0%, #151029 22%, #1d173d 54%, #151029 82%, #07060f 100%)",
@@ -419,7 +421,7 @@ export function HeroScrub({
     >
       {/* Sticky Full-Screen Container with Tropical Map Table Background */}
       <div
-        className="sticky top-0 h-dvh w-full overflow-hidden flex flex-col items-center justify-center pt-14 sm:pt-16 pb-4 px-4 sm:px-8"
+        className="sticky top-0 h-dvh w-full overflow-hidden flex flex-col items-center justify-center pt-20 sm:pt-16 pb-6 px-4 sm:px-8"
         ref={stickyRef}
       >
         {/* Background Map Image + Controlled Vignette so College Video Remains the Bright Highlight */}
@@ -483,15 +485,15 @@ export function HeroScrub({
 
           {/* Highlight Frame Rim & Cream Campus Live Tag */}
           <div className="pointer-events-none absolute inset-0 ring-2 ring-inset ring-black/60 rounded-[inherit]" />
-          <div className="pointer-events-none absolute top-3 right-3 sm:top-4 sm:right-4 bg-[#e63946] border-2 border-black px-2.5 py-0.5 rounded shadow-[3px_3px_0px_#000] flex items-center gap-1.5">
+          <div className="pointer-events-none absolute top-2 right-2 sm:top-4 sm:right-4 bg-[#e63946] border border-black sm:border-2 px-2 py-0.5 rounded shadow-[2px_2px_0px_#000] sm:shadow-[3px_3px_0px_#000] flex items-center gap-1.5">
             <span className="w-1.5 h-1.5 rounded-full bg-white animate-ping" />
-            <span className="font-mono text-[9px] sm:text-[10px] font-black uppercase tracking-[0.16em] text-white">
+            <span className="font-mono text-[8px] sm:text-[10px] font-black uppercase tracking-[0.12em] sm:tracking-[0.16em] text-white">
               CAMPUS DRONE FEED
             </span>
           </div>
-          <div className="pointer-events-none absolute bottom-3 left-3 sm:bottom-4 sm:left-4 bg-black/80 backdrop-blur-sm border border-[#ffd23f]/50 px-2.5 py-1 rounded-md flex items-center gap-2 shadow-lg">
+          <div className="pointer-events-none absolute bottom-2 left-2 sm:bottom-4 sm:left-4 bg-black/80 backdrop-blur-sm border border-[#ffd23f]/50 px-2 py-0.5 sm:px-2.5 sm:py-1 rounded-md flex items-center gap-1.5 sm:gap-2 shadow-lg">
             <span className="w-1.5 h-1.5 rounded-full bg-[#ffd23f] animate-pulse" />
-            <span className="font-mono text-[9px] sm:text-[10px] uppercase tracking-[0.18em] text-[#fff9cb]">
+            <span className="font-mono text-[8px] sm:text-[10px] uppercase tracking-[0.12em] sm:tracking-[0.18em] text-[#fff9cb]">
               VISIT LEONIDA • BVUDET NM
             </span>
           </div>

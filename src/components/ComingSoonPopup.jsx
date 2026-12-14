@@ -81,8 +81,9 @@ const ComingSoonPopup = ({ isOpen, onClose }) => {
             </span>
           </div>
           <button
+            type="button"
             onClick={resetAndClose}
-            className="p-1.5 hover:bg-black hover:text-white rounded-md transition-colors cursor-pointer"
+            className="w-11 h-11 flex items-center justify-center hover:bg-black hover:text-white rounded-md transition-colors cursor-pointer"
             aria-label="Close"
           >
             <X className="w-5 h-5 stroke-[3]" />
@@ -112,7 +113,7 @@ const ComingSoonPopup = ({ isOpen, onClose }) => {
               </div>
 
               {/* Team Pass Banner */}
-              <div className="p-4 rounded-xl border-2 border-black bg-[#fff9cb] text-black comic-box-sm flex items-center justify-between">
+              <div className="p-3.5 sm:p-4 rounded-xl border-2 border-black bg-[#fff9cb] text-black comic-box-sm flex flex-wrap items-center justify-between gap-2">
                 <div className="flex items-center gap-3">
                   <div className="p-2.5 rounded-lg bg-[#e63946] text-white">
                     <Users className="w-5 h-5" />
@@ -146,7 +147,7 @@ const ComingSoonPopup = ({ isOpen, onClose }) => {
                       placeholder="e.g. Cyber Titans"
                       value={formData.teamName}
                       onChange={handleInputChange}
-                      className="w-full bg-[#181525] border-2 border-neutral-700 focus:border-pink rounded-lg px-3.5 py-2 text-xs md:text-sm text-white outline-none"
+                      className="w-full bg-[#181525] border-2 border-neutral-700 focus:border-pink rounded-lg px-3.5 py-2.5 text-base md:text-sm text-white outline-none"
                     />
                   </div>
 
@@ -161,7 +162,7 @@ const ComingSoonPopup = ({ isOpen, onClose }) => {
                       placeholder="e.g. Jason Duval"
                       value={formData.leaderName}
                       onChange={handleInputChange}
-                      className="w-full bg-[#181525] border-2 border-neutral-700 focus:border-pink rounded-lg px-3.5 py-2 text-xs md:text-sm text-white outline-none"
+                      className="w-full bg-[#181525] border-2 border-neutral-700 focus:border-pink rounded-lg px-3.5 py-2.5 text-base md:text-sm text-white outline-none"
                     />
                   </div>
                 </div>
@@ -178,7 +179,7 @@ const ComingSoonPopup = ({ isOpen, onClose }) => {
                       placeholder="leader@squad.dev"
                       value={formData.email}
                       onChange={handleInputChange}
-                      className="w-full bg-[#181525] border-2 border-neutral-700 focus:border-pink rounded-lg px-3.5 py-2 text-xs md:text-sm text-white outline-none"
+                      className="w-full bg-[#181525] border-2 border-neutral-700 focus:border-pink rounded-lg px-3.5 py-2.5 text-base md:text-sm text-white outline-none"
                     />
                   </div>
 
@@ -193,7 +194,7 @@ const ComingSoonPopup = ({ isOpen, onClose }) => {
                       placeholder="+91 98765 43210"
                       value={formData.phone}
                       onChange={handleInputChange}
-                      className="w-full bg-[#181525] border-2 border-neutral-700 focus:border-pink rounded-lg px-3.5 py-2 text-xs md:text-sm text-white outline-none"
+                      className="w-full bg-[#181525] border-2 border-neutral-700 focus:border-pink rounded-lg px-3.5 py-2.5 text-base md:text-sm text-white outline-none"
                     />
                   </div>
                 </div>
@@ -210,7 +211,7 @@ const ComingSoonPopup = ({ isOpen, onClose }) => {
                       placeholder="e.g. BVUDET Navi Mumbai / Any College"
                       value={formData.college}
                       onChange={handleInputChange}
-                      className="w-full bg-[#181525] border-2 border-neutral-700 focus:border-pink rounded-lg px-3.5 py-2 text-xs md:text-sm text-white outline-none"
+                      className="w-full bg-[#181525] border-2 border-neutral-700 focus:border-pink rounded-lg px-3.5 py-2.5 text-base md:text-sm text-white outline-none"
                     />
                   </div>
 
@@ -222,7 +223,7 @@ const ComingSoonPopup = ({ isOpen, onClose }) => {
                       name="teamSize"
                       value={formData.teamSize}
                       onChange={handleInputChange}
-                      className="w-full bg-[#181525] border-2 border-neutral-700 focus:border-pink rounded-lg px-3 py-2 text-xs md:text-sm text-white outline-none"
+                      className="w-full bg-[#181525] border-2 border-neutral-700 focus:border-pink rounded-lg px-3 py-2.5 text-base md:text-sm text-white outline-none"
                     >
                       <option value="2 Members">2 Members</option>
                       <option value="3 Members">3 Members</option>
@@ -274,7 +275,7 @@ const ComingSoonPopup = ({ isOpen, onClose }) => {
               </form>
 
               {/* Event quick metrics */}
-              <div className="flex items-center justify-around pt-3 border-t border-neutral-800 text-[11px] font-bold text-neutral-400">
+              <div className="flex flex-wrap items-center justify-center sm:justify-around gap-x-4 gap-y-2 pt-3 border-t border-neutral-800 text-[11px] font-bold text-neutral-400">
                 <span className="flex items-center gap-1 text-yellow">
                   <Calendar className="w-3.5 h-3.5" /> 24-25 Sept 2026
                 </span>

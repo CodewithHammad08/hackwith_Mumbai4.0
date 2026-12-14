@@ -10,20 +10,27 @@ const Lucia = () => {
   const finalPhotoImgRef = useRef(null);
 
   useGSAP(() => {
-    gsap.to('.img-box', {
-      scrollTrigger: {
-        trigger: sectionRef.current,
-        start: 'top center',
-        end: '80% center',
-        scrub: 1.5
-      }, y: -120, duration: 1, ease: 'power1.inOut'
+    const mm = gsap.matchMedia();
+    mm.add('(min-width: 1024px)', () => {
+      gsap.to('.img-box', {
+        scrollTrigger: {
+          trigger: sectionRef.current,
+          start: 'top center',
+          end: '80% center',
+          scrub: 1.5,
+        },
+        y: -120,
+        duration: 1,
+        ease: 'power1.inOut',
+      });
     });
+    return () => mm.revert();
   }, { scope: sectionRef });
 
   return (
     <>
       <section ref={sectionRef} className="lucia-life">
-      <div className="flex flex-col gap-5 items-end img-box lg:w-1/2 ps-4 sm:ps-10 mt-10 lg:mt-96 z-10">
+      <div className="flex flex-col gap-5 items-end img-box w-full lg:w-1/2 lg:ps-10 mt-4 lg:mt-96 z-10">
         <div className="lucia-1">
           <img src="/images/lucia-1.webp" alt="Team Lead Persona" />
         </div>
@@ -32,12 +39,12 @@ const Lucia = () => {
         </div>
       </div>
 
-      <div className="lg:w-1/2 lucia-life-content z-20">
-        <div className="max-w-xl lg:ps-32 ps-10">
-          <div className="inline-block mb-4">
-            <span className="tag !rotate-0 mb-0 text-xs px-3.5 py-1.5 font-bold inline-flex items-center gap-1.5 bg-[#fff9cb] text-black shadow-[3px_3px_0px_#000]">
-              <Users className="w-3.5 h-3.5" />
-              TEAM SQUAD PASS // 2-4 MEMBERS • ORGANISED BY HACK WITH INDIA
+      <div className="w-full lg:w-1/2 lucia-life-content z-20">
+        <div className="max-w-xl lg:ps-32 ps-0 sm:ps-4">
+          <div className="inline-block mb-4 max-w-full">
+            <span className="tag !rotate-0 mb-0 text-[10px] sm:text-xs !tracking-[0.12em] sm:!tracking-[0.25em] px-3 sm:px-3.5 py-1.5 font-bold inline-flex items-center gap-1.5 bg-[#fff9cb] text-black shadow-[3px_3px_0px_#000]">
+              <Users className="w-3.5 h-3.5 shrink-0" />
+              <span>TEAM SQUAD PASS // 2-4 MEMBERS • ORGANISED BY HACK WITH INDIA</span>
             </span>
           </div>
 
@@ -49,7 +56,7 @@ const Lucia = () => {
         </div>
 
         {/* Comic Ticket Box */}
-        <div className="max-w-xl lg:ms-32 ms-10 me-10 comic-box bg-[#fff9cb] text-black p-5 my-8 rounded-lg shadow-[6px_6px_0px_#e63946]">
+        <div className="max-w-xl lg:ms-32 lg:me-10 mx-0 sm:mx-4 comic-box bg-[#fff9cb] text-black p-4 sm:p-5 my-8 rounded-lg shadow-[6px_6px_0px_#e63946]">
           <div className="flex items-center justify-between border-b-2 border-black pb-3 mb-3">
             <div>
               <span className="text-[10px] font-black uppercase text-[#e63946] tracking-wider block">
@@ -85,7 +92,7 @@ const Lucia = () => {
           <img ref={finalPhotoImgRef} src="/images/lucia-2.webp" alt="Coding Squad" />
         </div>
 
-        <p className="max-w-xl lg:ps-32 ps-10 mt-6 text-sm text-gray-300">
+        <p className="max-w-xl lg:ps-32 ps-0 sm:ps-4 mt-6 text-sm text-gray-300">
           Cross-institutional squads and multi-disciplinary teams across India are fully encouraged to participate in Hack With Mumbai 4.0.
         </p>
       </div>

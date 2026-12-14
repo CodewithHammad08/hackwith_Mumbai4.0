@@ -437,11 +437,12 @@ const SCOPED_CSS = `
 .hwm-vlg-runway {
   position: relative;
   width: 100%;
-  height: 300vh;
+  height: 100dvh;
+  overflow: hidden;
+  background: #090812;
 }
 .hwm-vlg-stage {
-  position: sticky;
-  top: 0;
+  position: relative;
   width: 100%;
   height: 100dvh;
   overflow: hidden;
@@ -579,14 +580,27 @@ const SCOPED_CSS = `
   transition: opacity 0.35s ease;
 }
 @media (max-width: 768px) {
-  .hwm-vlg-runway {
-    height: 240vh;
-  }
   .hwm-vlg-topbar {
-    padding: 64px 16px 10px;
+    padding: 70px 12px 10px;
+    gap: 8px;
   }
   .hwm-vlg-title-block {
-    bottom: 68px;
+    bottom: 84px;
+  }
+  .hwm-vlg-rule {
+    bottom: 66px;
+  }
+  .hwm-vlg-card-label {
+    font-size: 9px;
+    max-width: 150px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .hwm-vlg-bottombar {
+    flex-wrap: wrap;
+    justify-content: center;
+    padding: 10px 12px;
+    gap: 6px 12px;
   }
 }
 `;
@@ -638,6 +652,7 @@ export function VektorLabGallery({
   const blockTimersRef = useRef<number[]>([]);
   const triggerGridRevealRef = useRef<(() => void) | null>(null);
   const selectGridWinnersRef = useRef<(() => void) | null>(null);
+  const scrollProgressRef = useRef(0);
   const pitchRef = useRef(0.203);
 
   useEffect(() => {
@@ -744,7 +759,7 @@ export function VektorLabGallery({
     [playBlip]
   );
 
-  // GSAP ScrollTrigger drives the full-screen horizontal gallery progression vertically
+  // GSAP ScrollTrigger pins the stage and drives the horizontal gallery from first to last edition with zero blank gap
   useEffect(() => {
     const runway = runwayRef.current;
     if (!runway || events.length <= 1) return;
@@ -752,10 +767,18 @@ export function VektorLabGallery({
     const st = ScrollTrigger.create({
       trigger: runway,
       start: "top top",
-      end: "bottom bottom",
-      scrub: true,
+      end: () => {
+        const steps = Math.max(1, events.length - 1);
+        const perStep =
+          typeof window !== "undefined" && window.innerWidth < 768 ? 36 : 48;
+        return `+=${steps * perStep}%`;
+      },
+      pin: true,
+      scrub: 0.35,
+      anticipatePin: 1,
       invalidateOnRefresh: true,
       onUpdate: (self) => {
+        scrollProgressRef.current = self.progress;
         if (gridModeRef.current || detailOpenRef.current) return;
         const maxOffset = Math.max(0, (events.length - 1) * pitchRef.current);
         scrollTargetRef.current = self.progress * maxOffset;
@@ -763,7 +786,15 @@ export function VektorLabGallery({
       },
     });
 
-    return () => st.kill();
+    const rafRefresh = requestAnimationFrame(() => {
+      ScrollTrigger.sort();
+      ScrollTrigger.refresh();
+    });
+
+    return () => {
+      cancelAnimationFrame(rafRefresh);
+      st.kill();
+    };
   }, [events.length]);
 
   const handleToggleGrid = useCallback(() => {
@@ -1064,6 +1095,9 @@ export function VektorLabGallery({
       layout = getLayoutMetrics(W);
       pitchRef.current = layout.pitch;
       span = totalCards * layout.pitch;
+      const maxOffset = Math.max(0, (events.length - 1) * pitchRef.current);
+      scrollTargetRef.current = scrollProgressRef.current * maxOffset;
+      targetRef.current = scrollTargetRef.current + dragOffsetRef.current;
       renderer.setPixelRatio(dpr);
       renderer.setSize(W, H, false);
       rt.setSize(Math.max(1, Math.round(W * dpr)), Math.max(1, Math.round(H * dpr)));
@@ -1420,20 +1454,21 @@ export function VektorLabGallery({
               </span>
             </div>
 
-            <div className="flex items-center gap-2">
+            <div className="flex items-center gap-1.5 sm:gap-2">
               <button
                 type="button"
                 onClick={() => openDetail(activeIndex)}
-                className="hidden sm:inline-flex items-center gap-1.5 bg-[#fff9cb] hover:bg-white text-black font-round-bold text-xs font-black uppercase px-3.5 py-1.5 rounded-md border-2 border-black shadow-[3px_3px_0px_#e63946] cursor-pointer transition-transform hover:-translate-y-0.5"
+                className="inline-flex items-center gap-1.5 bg-[#fff9cb] hover:bg-white text-black font-round-bold text-[10px] sm:text-xs font-black uppercase px-2.5 sm:px-3.5 min-h-[36px] rounded-md border-2 border-black shadow-[3px_3px_0px_#e63946] cursor-pointer transition-transform hover:-translate-y-0.5"
               >
                 <Sparkles className="w-3.5 h-3.5 text-[#e63946]" />
-                <span>Inspect Edition</span>
+                <span className="sm:hidden">INSPECT</span>
+                <span className="hidden sm:inline">Inspect Edition</span>
               </button>
 
               <button
                 type="button"
                 onClick={handleToggleGrid}
-                className="inline-flex items-center gap-1.5 bg-black/75 hover:bg-black text-[#fff9cb] font-mono text-[11px] font-bold uppercase tracking-wider px-3 py-1.5 rounded-md border border-white/20 cursor-pointer transition-colors"
+                className="inline-flex items-center gap-1.5 bg-black/75 hover:bg-black text-[#fff9cb] font-mono text-[10px] sm:text-[11px] font-bold uppercase tracking-wider px-2.5 sm:px-3 min-h-[36px] rounded-md border border-white/20 cursor-pointer transition-colors"
               >
                 {gridMode ? (
                   <>
@@ -1481,7 +1516,7 @@ export function VektorLabGallery({
               type="button"
               onClick={handleToggleSfx}
               aria-pressed={sfxOn}
-              className="inline-flex items-center gap-1.5 font-mono text-[10px] sm:text-[11px] uppercase tracking-wider text-zinc-300 hover:text-white cursor-pointer"
+              className="inline-flex items-center gap-1.5 font-mono text-[10px] sm:text-[11px] uppercase tracking-wider text-zinc-300 hover:text-white cursor-pointer min-h-[36px] px-2"
             >
               {sfxOn ? (
                 <Volume2 className="w-3.5 h-3.5 text-[#ffd23f]" />
@@ -1495,7 +1530,7 @@ export function VektorLabGallery({
               {copyrightText}
             </span>
 
-            <div className="flex items-center gap-2 sm:gap-3" role="group" aria-label="Atmosphere palette">
+            <div className="flex items-center justify-center flex-wrap gap-x-2.5 gap-y-1 sm:gap-3" role="group" aria-label="Atmosphere palette">
               {PALETTES.map((p) => {
                 const isActive = palette === p.name;
                 return (
@@ -1504,7 +1539,7 @@ export function VektorLabGallery({
                     type="button"
                     onClick={() => handleSelectPalette(p)}
                     aria-pressed={isActive}
-                    className={`font-mono text-[9px] sm:text-[10px] uppercase tracking-wider cursor-pointer transition-colors ${
+                    className={`font-mono text-[9px] sm:text-[10px] uppercase tracking-wider cursor-pointer transition-colors py-1.5 px-1 ${
                       isActive
                         ? "text-[#ffd23f] font-bold"
                         : "text-zinc-400 hover:text-white"
@@ -1570,7 +1605,7 @@ export function VektorLabGallery({
                 type="button"
                 onClick={closeDetail}
                 aria-label="Close archive detail"
-                className="p-2 rounded-lg bg-white/5 hover:bg-[#e63946] text-white border border-white/15 transition-colors cursor-pointer shrink-0"
+                className="w-11 h-11 flex items-center justify-center rounded-lg bg-white/5 hover:bg-[#e63946] text-white border border-white/15 transition-colors cursor-pointer shrink-0"
               >
                 <X className="w-5 h-5" />
               </button>
@@ -1615,7 +1650,7 @@ export function VektorLabGallery({
                           triggerBlockReveal();
                         }}
                         aria-label="Previous event photo"
-                        className="absolute left-2.5 top-1/2 -translate-y-1/2 w-9 h-9 rounded-full bg-black/80 hover:bg-[#e63946] text-white border border-white/25 flex items-center justify-center cursor-pointer transition-colors"
+                        className="absolute left-2.5 top-1/2 -translate-y-1/2 w-11 h-11 rounded-full bg-black/80 hover:bg-[#e63946] text-white border border-white/25 flex items-center justify-center cursor-pointer transition-colors"
                       >
                         <ChevronLeft className="w-5 h-5" />
                       </button>
@@ -1626,7 +1661,7 @@ export function VektorLabGallery({
                           triggerBlockReveal();
                         }}
                         aria-label="Next event photo"
-                        className="absolute right-2.5 top-1/2 -translate-y-1/2 w-9 h-9 rounded-full bg-black/80 hover:bg-[#e63946] text-white border border-white/25 flex items-center justify-center cursor-pointer transition-colors"
+                        className="absolute right-2.5 top-1/2 -translate-y-1/2 w-11 h-11 rounded-full bg-black/80 hover:bg-[#e63946] text-white border border-white/25 flex items-center justify-center cursor-pointer transition-colors"
                       >
                         <ChevronRight className="w-5 h-5" />
                       </button>

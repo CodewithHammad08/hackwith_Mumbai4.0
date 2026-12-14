@@ -66,14 +66,14 @@ const PastSponsors = () => {
         {/* Centered 9-Logo GTA Comic Cards Grid */}
         <div
           ref={gridRef}
-          className="flex flex-wrap items-stretch justify-center gap-4 sm:gap-6"
+          className="flex flex-wrap items-stretch justify-center gap-3 sm:gap-6"
         >
           {HACKATHON_DETAILS.sponsors.map((sponsor) => {
             const isDark = sponsor.theme === "dark";
             return (
               <div
                 key={sponsor.id || sponsor.name}
-                className={`w-[calc(50%-0.5rem)] sm:w-[205px] md:w-[215px] comic-box border-3 border-black rounded-xl p-4 sm:p-5 flex flex-col items-center justify-between gap-3 transition-all duration-300 hover:-translate-y-1.5 shadow-[5px_5px_0px_#e63946] hover:shadow-[7px_7px_0px_#ffd23f] group ${
+                className={`w-[calc(50%-0.5rem)] sm:w-[205px] md:w-[215px] comic-box border-3 border-black rounded-xl p-3 sm:p-5 flex flex-col items-center justify-between gap-2.5 sm:gap-3 transition-all duration-300 hover:-translate-y-1.5 shadow-[4px_4px_0px_#e63946] sm:shadow-[5px_5px_0px_#e63946] hover:shadow-[7px_7px_0px_#ffd23f] group ${
                   isDark
                     ? "bg-[#131020] text-white"
                     : "bg-[#f8f7f2] text-[#14111c]"

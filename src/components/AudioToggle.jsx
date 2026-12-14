@@ -22,7 +22,7 @@ const AudioToggle = () => {
           ? "Mute Background Soundtrack (Welcome To Los Santos)"
           : "Play Background Soundtrack (Welcome To Los Santos)"
       }
-      className="flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-black/60 hover:bg-black/90 border border-neutral-700 text-xs font-bold text-gray-300 transition-colors cursor-pointer"
+      className="flex items-center justify-center gap-1.5 min-h-[36px] min-w-[36px] px-2.5 sm:px-3 py-1.5 rounded-full bg-black/60 hover:bg-black/90 border border-neutral-700 text-xs font-bold text-gray-300 transition-colors cursor-pointer"
     >
       {isPlaying ? (
         <>

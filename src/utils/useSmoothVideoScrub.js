@@ -141,11 +141,15 @@ export function useSmoothVideoScrub(videoRef, containerRef, options = {}) {
       rafId = requestAnimationFrame(tick);
     };
 
+    // Snappier pin runway on portrait mobile devices
+    const isMobileViewport = typeof window !== "undefined" && window.innerWidth < 768;
+    const effectiveEnd = isMobileViewport && end === "+=140%" ? "+=95%" : end;
+
     // GSAP ScrollTrigger creation
     const st = ScrollTrigger.create({
       trigger: container,
       start,
-      end,
+      end: effectiveEnd,
       pin,
       scrub,
       anticipatePin: 1,

@@ -6,7 +6,7 @@ const PreviousEvents = ({ onOpenRegister }) => {
   return (
     <section
       id="past-events"
-      className="relative pt-20 md:pt-28 pb-0 px-0 z-30 bg-[#090812] border-t-2 border-black"
+      className="relative pt-20 md:pt-24 pb-0 px-0 z-30 overflow-x-clip bg-[#090812] border-t-2 border-black"
     >
       {/* Subtle Ambient Crimson Radial Glow */}
       <div
@@ -15,7 +15,7 @@ const PreviousEvents = ({ onOpenRegister }) => {
       />
 
       {/* Section Header & Community Metrics (padded container, above full-bleed gallery) */}
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 md:px-12 relative z-10 pb-8 md:pb-12">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 md:px-12 relative z-10 pb-6 md:pb-8">
         <div className="text-center mb-10 md:mb-12">
           <div className="inline-block mb-3">
             <span className="tag !rotate-0 mb-0 text-xs sm:text-sm px-4 py-1.5 uppercase font-bold inline-flex items-center gap-2 bg-[#ffd23f] text-black shadow-[3px_3px_0px_#000]">

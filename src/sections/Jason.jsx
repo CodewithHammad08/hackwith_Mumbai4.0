@@ -4,17 +4,21 @@ import { Check, Sparkles } from "lucide-react";
 
 const Jason = () => {
   useGSAP(() => {
-    // 1. Preserve original signature parallax scrub on right image column
-    gsap.to('.jason .img-box', {
-      scrollTrigger: {
-        trigger: '.jason',
-        start: 'top center',
-        end: '80% center',
-        scrub: 1.5,
-      },
-      y: -180,
-      duration: 1,
-      ease: 'power1.inOut',
+    const mm = gsap.matchMedia();
+
+    // 1. Desktop-only side-by-side parallax scrub (disabled on <1024px stacked mobile so images never overlap)
+    mm.add('(min-width: 1024px)', () => {
+      gsap.to('.jason .img-box', {
+        scrollTrigger: {
+          trigger: '.jason',
+          start: 'top center',
+          end: '80% center',
+          scrub: 1.5,
+        },
+        y: -180,
+        duration: 1,
+        ease: 'power1.inOut',
+      });
     });
 
     // 2. Scroll-driven appearance animation for each image
@@ -40,6 +44,8 @@ const Jason = () => {
         }
       );
     });
+
+    return () => mm.revert();
   }, []);
 
   return (
@@ -47,10 +53,10 @@ const Jason = () => {
       <div className="max-w-xl jason-content z-20">
         
         {/* Top Tag Kicker */}
-        <div className="inline-block mb-4">
-          <span className="tag !rotate-0 mb-0 text-xs px-3.5 py-1.5 font-bold inline-flex items-center gap-1.5 bg-[#fff9cb] text-black shadow-[3px_3px_0px_#000]">
-            <Sparkles className="w-3.5 h-3.5 text-[#e63946]" />
-            NATIONAL INNOVATION MOVEMENT // HACK WITH INDIA
+        <div className="inline-block mb-4 max-w-full">
+          <span className="tag !rotate-0 mb-0 text-[10px] sm:text-xs !tracking-[0.14em] sm:!tracking-[0.25em] px-3 sm:px-3.5 py-1.5 font-bold inline-flex items-center gap-1.5 bg-[#fff9cb] text-black shadow-[3px_3px_0px_#000]">
+            <Sparkles className="w-3.5 h-3.5 text-[#e63946] shrink-0" />
+            <span>NATIONAL INNOVATION MOVEMENT // HACK WITH INDIA</span>
           </span>
         </div>
 
@@ -119,8 +125,8 @@ const Jason = () => {
         </div>
       </div>
 
-      {/* Right Column Images (Preserving layout with scroll-driven parallax and appearance) */}
-      <div className="space-y-5 mt-10 lg:mt-96 img-box z-10">
+      {/* Right Column Images (Preserving layout with desktop parallax & stacked mobile spacing) */}
+      <div className="space-y-5 mt-6 lg:mt-96 img-box z-10 w-full lg:w-auto">
         <div className="jason-1">
           <img src="/images/hwi-about-1.jpg" alt="Hack With Mumbai 2.0 Builders Community" />
         </div>

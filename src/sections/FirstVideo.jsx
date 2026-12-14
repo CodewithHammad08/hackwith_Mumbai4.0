@@ -29,15 +29,15 @@ const FirstVideo = () => {
       <div className="absolute inset-0 pointer-events-none bg-gradient-to-t from-black/85 via-black/40 to-black/75 z-25" />
 
       {/* Top Chapter Badge */}
-      <div className="absolute top-16 md:top-24 left-4 sm:left-8 md:left-14 z-30 pointer-events-none">
-        <div className="comic-badge text-[10px] sm:text-xs md:text-sm px-3.5 py-1.5 uppercase font-black inline-flex items-center gap-1.5 bg-[#e63946] text-white shadow-[3px_3px_0px_#fff9cb]">
-          <Sparkles className="w-3.5 h-3.5" />
-          STAGE 01 // ARENA COMMENCEMENT • HACK WITH INDIA
+      <div className="absolute top-[4.6rem] sm:top-20 md:top-24 left-3 sm:left-8 md:left-14 right-3 sm:right-auto z-30 pointer-events-none">
+        <div className="comic-badge text-[9px] xs:text-[10px] sm:text-xs md:text-sm px-2.5 sm:px-3.5 py-1 sm:py-1.5 uppercase font-black inline-flex items-center gap-1.5 bg-[#e63946] text-white shadow-[3px_3px_0px_#fff9cb] max-w-full">
+          <Sparkles className="w-3.5 h-3.5 shrink-0" />
+          <span className="truncate">STAGE 01 // ARENA COMMENCEMENT • HACK WITH INDIA</span>
         </div>
       </div>
 
       {/* Prominent Center Hackathon Overlay */}
-      <div className="absolute inset-0 flex flex-col items-center justify-center text-center px-4 sm:px-6 z-30 pointer-events-none select-none">
+      <div className="absolute inset-0 flex flex-col items-center justify-center text-center px-4 sm:px-6 pt-12 sm:pt-0 z-30 pointer-events-none select-none">
         
         {/* Kicker Pill */}
         <div className="mb-2 sm:mb-3">

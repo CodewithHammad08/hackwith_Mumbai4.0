@@ -190,7 +190,7 @@ const Domains = () => {
         scrollTrigger: {
           trigger: section,
           start: "top top",
-          end: "+=150%",
+          end: () => (typeof window !== "undefined" && window.innerWidth < 768 ? "+=105%" : "+=150%"),
           pin: true,
           scrub: 0.6,
           anticipatePin: 1,
@@ -657,7 +657,7 @@ const Domains = () => {
     <section
       id="domains"
       ref={sectionRef}
-      className="relative py-20 md:py-24 z-30 overflow-hidden bg-[#0b0914]"
+      className="relative pt-24 pb-16 md:py-24 z-30 overflow-hidden bg-[#0b0914]"
     >
       {/* Anchor for backward compatibility */}
       <span id="tracks" className="absolute -top-20" />
@@ -672,7 +672,7 @@ const Domains = () => {
           ref={bgImgRef}
           src="/images/domains-bg.jpg"
           alt=""
-          className="w-full h-full object-cover object-[50%_58%] will-change-transform"
+          className="w-full h-full object-cover object-[46%_55%] md:object-[50%_58%] will-change-transform"
           draggable="false"
         />
         {/* Subtle golden-sunset vignette + top/bottom edge blends without blurring the car */}
@@ -847,7 +847,7 @@ const Domains = () => {
         {/* 5. GTA Tactical HUD Chrome (Top-Left Radar + Top-Right Wanted/Cash) */}
         <div
           ref={hudRef}
-          className="absolute inset-x-4 sm:inset-x-8 top-16 sm:top-20 z-35 flex items-start justify-between pointer-events-none opacity-0"
+          className="hidden sm:flex absolute inset-x-4 sm:inset-x-8 top-20 z-35 items-start justify-between pointer-events-none opacity-0"
         >
           {/* Mini Radar (hidden on narrow phones to keep view spacious) */}
           <div className="hidden md:flex flex-col gap-1.5 bg-[#090812]/85 border-2 border-white/25 rounded-md p-2 shadow-[4px_4px_0px_#000] backdrop-blur-md">
@@ -906,7 +906,7 @@ const Domains = () => {
         {/* 6. 3D Extruded Headline & Elevated Domain Preview Cards (Zero Overlap with Car) */}
         <div
           ref={headlineRef}
-          className="absolute top-[6%] sm:top-[7%] left-0 right-0 z-30 flex flex-col items-center text-center px-4 opacity-0"
+          className="absolute top-[13%] sm:top-[11%] md:top-[7%] left-0 right-0 z-30 flex flex-col items-center text-center px-4 opacity-0"
           style={{ perspective: "900px" }}
         >
           <div className="inline-block mb-2">
@@ -941,7 +941,7 @@ const Domains = () => {
           {/* 3D Tilted GTA Weapon-Wheel Style Domain Cards */}
           <div
             ref={pillsRef}
-            className="hidden sm:grid grid-cols-4 gap-3 mt-4 max-w-3xl w-full"
+            className="hidden md:grid grid-cols-4 gap-3 mt-4 max-w-3xl w-full"
             style={{ perspective: "800px" }}
           >
             {previewPills.map((item) => (
@@ -999,9 +999,9 @@ const Domains = () => {
           ref={carRef}
           className="absolute select-none"
           style={{
-            bottom: "16%",
+            bottom: "18%",
             left: "50%",
-            width: "clamp(320px, 56vw, 760px)",
+            width: "clamp(260px, 68vw, 760px)",
           }}
         >
           {/* Ground Contact Shadow + Dynamic Neon Underglow Puddle */}
@@ -1116,7 +1116,7 @@ const Domains = () => {
           style={{ bottom: "9%", left: 0, right: 0, textAlign: "center" }}
         >
           <span
-            className="font-round-bold text-[11px] md:text-sm uppercase tracking-[0.42em] text-[#ffd23f] font-black"
+            className="font-round-bold text-[10px] sm:text-xs md:text-sm uppercase tracking-[0.2em] sm:tracking-[0.42em] text-[#ffd23f] font-black px-4 inline-block"
             style={{ textShadow: "0 0 24px #ffd23f, 2px 2px 0px #000" }}
           >
             ↓ SCROLL TO LAUNCH &amp; REVEAL DOMAINS ↓

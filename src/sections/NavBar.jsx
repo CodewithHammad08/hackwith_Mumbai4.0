@@ -82,10 +82,12 @@ const NavBar = ({ onOpenRegister }) => {
       {/* ─────────────────────────────────────────────────────────────
           MOBILE TOP FLOATING BAR (SMOOTH & ULTRA COMPACT FOR PHONES)
       ───────────────────────────────────────────────────────────── */}
-      <div className="flex md:hidden fixed top-3 left-3 right-3 z-[100] items-center justify-between bg-[rgba(10,8,22,0.85)] backdrop-blur-xl border border-white/20 rounded-full px-3 py-1.5 shadow-[0_10px_30px_rgba(0,0,0,0.8),0_0_20px_rgba(230,26,86,0.4)]">
-        <div
+      <div className="flex md:hidden fixed top-3 left-2.5 right-2.5 z-[100] items-center justify-between gap-2 bg-[rgba(10,8,22,0.88)] backdrop-blur-xl border border-white/20 rounded-full px-2.5 py-1.5 shadow-[0_10px_30px_rgba(0,0,0,0.8),0_0_20px_rgba(230,26,86,0.4)]">
+        <button
+          type="button"
           onClick={() => setMobileMenuOpen(true)}
-          className="flex items-center gap-2 cursor-pointer"
+          className="flex items-center gap-2 min-w-0 cursor-pointer text-left"
+          aria-label="Open navigation menu"
         >
           <div className="w-8 h-8 rounded-full overflow-hidden shadow-[0_0_12px_rgba(230,26,86,0.65)] flex items-center justify-center shrink-0">
             <img
@@ -94,17 +96,18 @@ const NavBar = ({ onOpenRegister }) => {
               className="w-full h-full object-cover rounded-full"
             />
           </div>
-          <span className="text-[12px] font-anton text-white uppercase tracking-wider flex items-center gap-1.5">
-            <b className="d g text-sm font-normal">HWI</b> · HWM 4.0
+          <span className="text-[11px] xs:text-[12px] font-anton text-white uppercase tracking-wider flex items-center gap-1 truncate">
+            <b className="d g text-sm font-normal">HWI</b>
+            <span className="truncate">· HWM 4.0</span>
           </span>
-        </div>
+        </button>
 
-        <div className="flex items-center gap-2">
+        <div className="flex items-center gap-1.5 shrink-0">
           <a
             href={HACKATHON_DETAILS.unstopUrl}
             target="_blank"
             rel="noopener noreferrer"
-            className="bg-[#e61a56] text-white text-[10px] font-round-bold font-black uppercase px-3 py-1.5 rounded-full flex items-center gap-1 shadow-[0_0_10px_rgba(230,26,86,0.6)]"
+            className="bg-[#e61a56] text-white text-[10px] font-round-bold font-black uppercase px-3 min-h-[36px] rounded-full flex items-center gap-1 shadow-[0_0_10px_rgba(230,26,86,0.6)]"
           >
             <span>UNSTOP</span>
             <ArrowUpRight className="w-3 h-3 stroke-[3]" />
@@ -113,8 +116,9 @@ const NavBar = ({ onOpenRegister }) => {
           <AudioToggle />
 
           <button
+            type="button"
             onClick={() => setMobileMenuOpen(true)}
-            className="p-1.5 rounded-full bg-white/10 text-white border border-white/15 cursor-pointer"
+            className="w-9 h-9 flex items-center justify-center rounded-full bg-white/10 text-white border border-white/15 cursor-pointer"
             aria-label="Open mobile menu"
           >
             <Menu className="w-4 h-4" />
@@ -357,14 +361,16 @@ const NavBar = ({ onOpenRegister }) => {
           MOBILE FULL-SCREEN GLASS DRAWER (FOR PHONES & TOUCH SCREENS)
       ───────────────────────────────────────────────────────────── */}
       {mobileMenuOpen && (
-        <div className="fixed inset-0 z-[120] md:hidden flex flex-col justify-center px-8 py-20 bg-black/85 backdrop-blur-2xl animate-in fade-in duration-300">
-          <button
-            type="button"
-            onClick={() => setMobileMenuOpen(false)}
-            className="absolute top-6 right-6 text-gray-400 hover:text-white cursor-pointer p-2"
-          >
-            <X className="w-7 h-7" />
-          </button>
+        <div className="fixed inset-0 z-[120] md:hidden overflow-y-auto overscroll-contain bg-black/90 backdrop-blur-2xl animate-in fade-in duration-300">
+          <div className="min-h-full flex flex-col justify-center px-6 pt-16 pb-10 relative">
+            <button
+              type="button"
+              onClick={() => setMobileMenuOpen(false)}
+              className="fixed top-4 right-4 z-10 w-11 h-11 flex items-center justify-center rounded-full bg-white/10 text-gray-200 hover:text-white cursor-pointer border border-white/15"
+              aria-label="Close mobile menu"
+            >
+              <X className="w-6 h-6" />
+            </button>
 
           {/* Hack With India BVUDET Navi Mumbai Official Logo & Title */}
           <div className="mb-6 pb-4 border-b border-white/10 flex flex-col items-center text-center">
@@ -409,10 +415,11 @@ const NavBar = ({ onOpenRegister }) => {
             </button>
           </div>
 
-          <div className="mt-8 text-center">
-            <p className="text-xs text-neutral-400 font-bold uppercase tracking-widest">
-              ORGANISED BY HACK WITH INDIA • BVUDET NAVI MUMBAI
-            </p>
+            <div className="mt-8 text-center">
+              <p className="text-xs text-neutral-400 font-bold uppercase tracking-widest">
+                ORGANISED BY HACK WITH INDIA • BVUDET NAVI MUMBAI
+              </p>
+            </div>
           </div>
         </div>
       )}

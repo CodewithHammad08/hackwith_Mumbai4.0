@@ -149,43 +149,61 @@ const RulebookAndProblems = () => {
           <div className="relative w-full max-w-5xl bg-[#14121f] border-3 border-black comic-box text-white rounded-xl overflow-hidden shadow-[12px_12px_0px_#e63946] max-h-[94vh] flex flex-col">
             
             {/* Header */}
-            <div className="bg-[#fff9cb] text-black px-4 sm:px-6 py-3.5 flex items-center justify-between border-b-3 border-black gap-2">
+            <div className="bg-[#fff9cb] text-black px-3 sm:px-6 py-3 flex items-center justify-between border-b-3 border-black gap-2">
               <div className="flex items-center gap-2 sm:gap-3 min-w-0">
-                <span className="bg-[#e63946] text-white px-2.5 py-0.5 text-xs font-black uppercase rounded-sm shrink-0 shadow-[2px_2px_0px_#000]">
+                <span className="bg-[#e63946] text-white px-2 sm:px-2.5 py-0.5 text-[10px] sm:text-xs font-black uppercase rounded-sm shrink-0 shadow-[2px_2px_0px_#000]">
                   OFFICIAL PDF
                 </span>
-                <h3 className="font-round-bold text-sm sm:text-base md:text-lg font-black uppercase truncate">
-                  Hack With India — Official Brochure & Rulebook
+                <h3 className="font-round-bold text-xs xs:text-sm sm:text-base md:text-lg font-black uppercase truncate">
+                  Hack With India — Official Brochure
                 </h3>
               </div>
 
-              <div className="flex items-center gap-2 shrink-0">
+              <div className="flex items-center gap-1.5 sm:gap-2 shrink-0">
                 <a
                   href={BROCHURE_URL}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="hidden sm:inline-flex items-center gap-1.5 px-3 py-1 bg-black text-white hover:bg-neutral-800 text-xs font-bold uppercase rounded transition-colors"
+                  className="hidden sm:inline-flex items-center gap-1.5 px-3 min-h-[38px] bg-black text-white hover:bg-neutral-800 text-xs font-bold uppercase rounded transition-colors"
                 >
                   <ExternalLink className="w-3.5 h-3.5" />
                   <span>Open In New Tab</span>
                 </a>
 
                 <button
+                  type="button"
                   onClick={handleDownloadRulebook}
-                  className="hidden xs:inline-flex items-center gap-1.5 px-3 py-1 bg-[#e63946] hover:bg-[#d62839] text-white text-xs font-black uppercase rounded transition-colors"
+                  className="inline-flex items-center gap-1.5 px-2.5 sm:px-3 min-h-[40px] bg-[#e63946] hover:bg-[#d62839] text-white text-[11px] sm:text-xs font-black uppercase rounded transition-colors cursor-pointer"
                 >
                   <Download className="w-3.5 h-3.5" />
-                  <span>Download</span>
+                  <span className="hidden xs:inline">Download</span>
                 </button>
 
                 <button
+                  type="button"
                   onClick={() => setIsRulebookOpen(false)}
-                  className="p-1.5 hover:bg-black hover:text-white rounded-md transition-colors cursor-pointer text-black"
+                  className="w-11 h-11 flex items-center justify-center hover:bg-black hover:text-white rounded-md transition-colors cursor-pointer text-black"
                   aria-label="Close brochure preview modal"
                 >
                   <X className="w-5 h-5 stroke-[3]" />
                 </button>
               </div>
+            </div>
+
+            {/* Mobile Native PDF Helper Bar (iOS/Android inline PDFs don't scroll inside iframes reliably) */}
+            <div className="sm:hidden bg-[#1a1728] px-3 py-2 border-b border-white/10 flex items-center justify-between gap-2 text-[11px]">
+              <span className="text-zinc-300 font-sans truncate">
+                Best viewed natively on mobile:
+              </span>
+              <a
+                href={BROCHURE_URL}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-1 px-3 min-h-[36px] bg-[#fff9cb] text-black font-black uppercase rounded shrink-0"
+              >
+                <ExternalLink className="w-3 h-3" />
+                <span>Open PDF</span>
+              </a>
             </div>
 
             {/* Interactive PDF Viewer Container */}

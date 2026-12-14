@@ -223,23 +223,67 @@ const Timeline = () => {
 
       const imgAspect = img.naturalWidth / img.naturalHeight;
       const canvasAspect = introCW / introCH;
-      let drawW = introCW;
-      let drawH = introCH;
-      let offsetX = 0;
-      let offsetY = 0;
+      const isPortraitPhone = introCW < 768 && canvasAspect < 0.95;
 
-      // Exact object-cover + objectPosition: "50% 42%" parity
-      if (imgAspect > canvasAspect) {
-        drawH = introCH;
-        drawW = introCH * imgAspect;
-        offsetX = (introCW - drawW) * 0.5;
+      if (isPortraitPhone && imgAspect > canvasAspect) {
+        // Portrait mobile: keep both dual pistols & full character inside frame with feathered ambient top/bottom fill
+        introCtx.fillStyle = "#09070d";
+        introCtx.fillRect(0, 0, introCW, introCH);
+
+        const bgW = introCH * imgAspect;
+        const bgX = (introCW - bgW) * 0.5;
+        introCtx.save();
+        introCtx.globalAlpha = 0.28;
+        introCtx.drawImage(img, bgX, 0, bgW, introCH);
+        introCtx.restore();
+
+        const ambientWash = introCtx.createLinearGradient(0, 0, 0, introCH);
+        ambientWash.addColorStop(0, "rgba(9, 7, 13, 0.85)");
+        ambientWash.addColorStop(0.32, "rgba(9, 7, 13, 0.52)");
+        ambientWash.addColorStop(0.68, "rgba(9, 7, 13, 0.52)");
+        ambientWash.addColorStop(1, "rgba(9, 7, 13, 0.92)");
+        introCtx.fillStyle = ambientWash;
+        introCtx.fillRect(0, 0, introCW, introCH);
+
+        const drawW = introCW * 1.08;
+        const drawH = drawW / imgAspect;
+        const offsetX = (introCW - drawW) * 0.5;
+        const offsetY = (introCH - drawH) * 0.44;
+        introCtx.drawImage(img, offsetX, offsetY, drawW, drawH);
+
+        // Feather top & bottom borders so portrait band melts organically into backdrop
+        const seamH = Math.min(72, drawH * 0.22);
+        const topFeather = introCtx.createLinearGradient(0, offsetY, 0, offsetY + seamH);
+        topFeather.addColorStop(0, "rgba(9, 7, 13, 0.96)");
+        topFeather.addColorStop(1, "rgba(9, 7, 13, 0)");
+        introCtx.fillStyle = topFeather;
+        introCtx.fillRect(0, Math.max(0, offsetY - 2), introCW, seamH + 4);
+
+        const bottomEdge = offsetY + drawH;
+        const bottomFeather = introCtx.createLinearGradient(0, bottomEdge - seamH, 0, bottomEdge);
+        bottomFeather.addColorStop(0, "rgba(9, 7, 13, 0)");
+        bottomFeather.addColorStop(1, "rgba(9, 7, 13, 0.96)");
+        introCtx.fillStyle = bottomFeather;
+        introCtx.fillRect(0, bottomEdge - seamH, introCW, seamH + 4);
       } else {
-        drawW = introCW;
-        drawH = introCW / imgAspect;
-        offsetY = (introCH - drawH) * 0.42;
-      }
+        // Desktop / Landscape: exact object-cover + objectPosition: "50% 42%" parity
+        let drawW = introCW;
+        let drawH = introCH;
+        let offsetX = 0;
+        let offsetY = 0;
 
-      introCtx.drawImage(img, offsetX, offsetY, drawW, drawH);
+        if (imgAspect > canvasAspect) {
+          drawH = introCH;
+          drawW = introCH * imgAspect;
+          offsetX = (introCW - drawW) * 0.5;
+        } else {
+          drawW = introCW;
+          drawH = introCW / imgAspect;
+          offsetY = (introCH - drawH) * 0.42;
+        }
+
+        introCtx.drawImage(img, offsetX, offsetY, drawW, drawH);
+      }
       drawnFrameIdx = rounded;
     };
 
@@ -281,7 +325,7 @@ const Timeline = () => {
       const queue = [...keyOrder, ...fillOrder];
 
       let cursor = 0;
-      const CONCURRENCY = 6;
+      const CONCURRENCY = typeof window !== "undefined" && window.innerWidth < 768 ? 4 : 6;
       const worker = async () => {
         while (!isDestroyed && cursor < queue.length) {
           const nextIdx = queue[cursor++];
@@ -482,7 +526,8 @@ const Timeline = () => {
 
       const transitionOut = smoothstep(0.145, 0.21, p);
       if (videoLayerRef.current) {
-        const introScale = 1.14 + smoothstep(0.0, 0.145, p) * 0.06 + transitionOut * 0.36;
+        const baseScale = isDesktop ? 1.14 : 1.0;
+        const introScale = baseScale + smoothstep(0.0, 0.145, p) * 0.06 + transitionOut * 0.34;
         const vidOpacity = 1 - transitionOut;
         videoLayerRef.current.style.opacity = vidOpacity.toFixed(3);
         videoLayerRef.current.style.transform = `scale(${introScale.toFixed(3)})`;
@@ -627,7 +672,7 @@ const Timeline = () => {
     const st = ScrollTrigger.create({
       trigger: section,
       start: "top top",
-      end: () => (window.innerWidth >= 1024 ? "+=580%" : "+=460%"),
+      end: () => (window.innerWidth >= 1024 ? "+=580%" : "+=300%"),
       pin: true,
       scrub: 0.32,
       anticipatePin: 1,
@@ -720,7 +765,7 @@ const Timeline = () => {
             {/* Compact Stenciled Wall Header — clears top floating NavBar */}
             <header
               ref={wallHeaderRef}
-              className="relative z-20 pt-16 sm:pt-18 md:pt-20 pb-2 px-4 text-center opacity-0 shrink-0"
+              className="relative z-20 pt-20 sm:pt-20 md:pt-22 pb-2 px-4 text-center opacity-0 shrink-0"
             >
               <div className="inline-flex items-center gap-2 font-mono text-[10px] sm:text-[11px] font-bold uppercase tracking-[0.28em] text-[#ffb0c4]/85 mb-1">
                 <span className="inline-block w-2 h-2 bg-[#e63946] shadow-[0_0_8px_#e63946]" />
@@ -786,12 +831,12 @@ const Timeline = () => {
                       className="w-full max-w-[400px] mx-auto transition-transform duration-500 ease-out"
                       style={{ willChange: "transform" }}
                     >
-                      <div className="flex flex-col gap-16 py-24">
+                      <div className="flex flex-col gap-10 py-14 sm:gap-16 sm:py-24">
                         {schedule.map((item, idx) => (
                           <div
                             key={item.time}
                             ref={(el) => (mobileSlotRefs.current[idx] = el)}
-                            className="w-full px-1"
+                            className="w-full px-3 sm:px-1"
                           >
                             <TimelinePoster
                               item={item}
@@ -811,7 +856,7 @@ const Timeline = () => {
             </div>
 
             {/* Subtle Wall Footer Status Strip */}
-            <div className="relative z-20 px-4 sm:px-8 pb-3.5 flex items-center justify-between text-[10px] font-mono uppercase tracking-[0.2em] text-neutral-400 shrink-0 pr-28">
+            <div className="relative z-20 px-4 sm:px-8 pb-3.5 flex items-center justify-between text-[9px] sm:text-[10px] font-mono uppercase tracking-[0.16em] sm:tracking-[0.2em] text-neutral-400 shrink-0 pr-32">
               <span>
                 {activePhase >= 0
                   ? `${schedule[activePhase]?.phase} // ${schedule[activePhase]?.time}`
@@ -832,7 +877,7 @@ const Timeline = () => {
             ref={videoLayerRef}
             className="absolute inset-0 z-30 overflow-hidden bg-black"
             style={{
-              transform: "scale(1.14)",
+              transform: "scale(1)",
               transformOrigin: "50% 45%",
               willChange: "transform, opacity",
             }}
@@ -868,7 +913,7 @@ const Timeline = () => {
         {!reducedMotion && (
           <div
             ref={scrollHintRef}
-            className="absolute bottom-6 left-1/2 -translate-x-1/2 z-40 pointer-events-none flex flex-col items-center gap-1 text-[#fff9cb]/90"
+            className="absolute bottom-14 sm:bottom-6 left-1/2 -translate-x-1/2 z-40 pointer-events-none flex flex-col items-center gap-1 text-[#fff9cb]/90"
           >
             <span className="font-mono text-[10px] uppercase tracking-[0.34em] drop-shadow-[0_2px_8px_rgba(0,0,0,0.95)]">
               SCROLL TO FIRE
@@ -923,7 +968,7 @@ const Timeline = () => {
               type="button"
               onClick={handleToggleSound}
               aria-label={soundEnabled ? "Mute bullet impact audio" : "Unmute bullet impact audio"}
-              className="absolute bottom-3.5 right-4 sm:bottom-4 sm:right-6 z-[60] flex items-center gap-1.5 px-3 py-1.5 bg-black/75 hover:bg-black border border-white/15 text-[10px] font-mono uppercase tracking-[0.18em] text-neutral-300 hover:text-white transition-colors cursor-pointer"
+              className="absolute bottom-3 right-3 sm:bottom-4 sm:right-6 z-[60] flex items-center gap-1.5 min-h-[40px] px-3.5 py-2 bg-black/80 hover:bg-black border border-white/15 text-[10px] font-mono uppercase tracking-[0.18em] text-neutral-300 hover:text-white transition-colors cursor-pointer"
             >
               {soundEnabled ? (
                 <>

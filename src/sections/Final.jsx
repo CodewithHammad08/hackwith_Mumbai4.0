@@ -21,7 +21,7 @@ const Final = () => {
         playsInline
         preload="auto"
         src="/videos/output3.mp4"
-        className="size-full object-cover will-change-transform"
+        className="size-full object-cover object-[50%_24%] md:object-center will-change-transform"
       />
     </section>
   );
