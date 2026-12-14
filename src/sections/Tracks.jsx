@@ -29,7 +29,7 @@ const Domains = () => {
   const [activeFilter, setActiveFilter] = useState("ALL DOMAINS");
   const [viewMode, setViewMode] = useState("orbit"); // "orbit" | "grid"
   const [orbitIndex, setOrbitIndex] = useState(0);
-  const [scrollOrbitProgress, setScrollOrbitProgress] = useState(null);
+  const orbitControllerRef = useRef(null);
 
   const sectionRef = useRef(null);
   const bgWrapRef = useRef(null);
@@ -83,7 +83,7 @@ const Domains = () => {
         transformOrigin: "50% 75%",
       });
       gsap.set(curtain, { xPercent: 0, autoAlpha: 1, transformPerspective: 1400 });
-      if (stripe) gsap.set(stripe, { backgroundPositionX: "0px" });
+      if (stripe) gsap.set(stripe, { xPercent: 0 });
       if (nitroRef.current) gsap.set(nitroRef.current, { opacity: 0, scaleX: 0.2 });
       if (headlightRef.current) gsap.set(headlightRef.current, { opacity: 0.45 });
       if (brakeLightRef.current) gsap.set(brakeLightRef.current, { opacity: 0.85, scale: 1.15 });
@@ -148,7 +148,7 @@ const Domains = () => {
       if (stripe) {
         tlEnter.to(
           stripe,
-          { backgroundPositionX: "-900px", ease: "power2.out", duration: 1 },
+          { xPercent: -18, ease: "power2.out", duration: 1 },
           0
         );
       }
@@ -310,7 +310,7 @@ const Domains = () => {
         tlWipe.to(
           stripe,
           {
-            backgroundPositionX: "-3400px",
+            xPercent: -68,
             ease: "power2.in",
             duration: 0.76,
             immediateRender: false,
@@ -592,7 +592,7 @@ const Domains = () => {
         onUpdate: (self) => {
           if (hasInteractedFilterRef.current && activeFilter !== "ALL DOMAINS") return;
           const mapped = self.progress * (allDomains.length - 1);
-          setScrollOrbitProgress(mapped);
+          orbitControllerRef.current?.setScrollProgress(mapped);
           const rounded = Math.round(mapped);
           setOrbitIndex((prev) => (prev === rounded ? prev : rounded));
         },
@@ -643,7 +643,7 @@ const Domains = () => {
       setOrbitIndex(0);
     } else {
       hasInteractedFilterRef.current = true;
-      setScrollOrbitProgress(null);
+      orbitControllerRef.current?.setScrollProgress(null);
       const matchIdx = allDomains.findIndex(
         (d) => d.category && d.category.toUpperCase().includes(tab)
       );
@@ -830,10 +830,10 @@ const Domains = () => {
             {/* Cyan Left/Right Curb Reflections */}
             <div className="absolute top-[10%] left-0 right-0 h-[3px] bg-[#05d9e8]/55 blur-[1px]" />
 
-            {/* Scrolling Center Highway Yellow Dashes */}
+            {/* Scrolling Center Highway Yellow Dashes (GPU transform) */}
             <div
               ref={stripeRef}
-              className="absolute top-[34%] left-0 right-0 h-[8px]"
+              className="absolute top-[34%] left-0 w-[260%] h-[8px] will-change-transform"
               style={{
                 backgroundImage:
                   "repeating-linear-gradient(to right, #ffd23f 0px, #ffd23f 85px, transparent 85px, transparent 190px)",
@@ -883,7 +883,7 @@ const Domains = () => {
 
           {/* Right HUD: Wanted Stars + Cash + Vice FM */}
           <div className="ml-auto flex flex-col items-end gap-1.5 text-right">
-            <div className="flex items-center gap-1 bg-black/70 border border-white/20 px-2.5 py-1 rounded backdrop-blur-md">
+            <div className="flex items-center gap-1 bg-black/80 md:bg-black/70 border border-white/20 px-2.5 py-1 rounded md:backdrop-blur-md">
               {[...Array(5)].map((_, idx) => (
                 <span
                   key={idx}
@@ -1127,7 +1127,7 @@ const Domains = () => {
       {/* ── Stationary Domains Content (lined up seamlessly right behind/after car wipe) ── */}
       <div className="max-w-7xl mx-auto px-6 md:px-16 relative z-20">
         {/* Section Header */}
-        <div ref={headerBlockRef} className="text-center mb-10 will-change-transform">
+        <div ref={headerBlockRef} className="text-center mb-10">
           <div className="inline-block mb-4">
             <span className="tag !rotate-0 mb-0 text-xs md:text-sm px-4 py-1.5 uppercase font-bold inline-flex items-center gap-2 bg-[#ffd23f] text-black border-2 border-black shadow-[4px_4px_0px_#e63946]">
               <Sparkles className="w-4 h-4 text-[#e63946]" />
@@ -1162,7 +1162,7 @@ const Domains = () => {
         {/* Unified Prize Callout Banner */}
         <div
           ref={prizeBannerRef}
-          className="max-w-4xl mx-auto mb-10 bg-[#120e1e]/85 backdrop-blur-md text-white p-5 md:p-6 rounded-2xl border-2 border-[#ffd23f]/65 shadow-[6px_6px_0px_#e63946] relative overflow-hidden will-change-transform"
+          className="max-w-4xl mx-auto mb-10 bg-[#120e1e]/95 md:bg-[#120e1e]/85 md:backdrop-blur-md text-white p-5 md:p-6 rounded-2xl border-2 border-[#ffd23f]/65 shadow-[6px_6px_0px_#e63946] relative overflow-hidden"
         >
           <div className="absolute inset-x-0 top-0 h-1 bg-gradient-to-r from-[#ffd23f] via-[#ff6b35] to-[#e63946]" />
           <div className="flex flex-col sm:flex-row items-center gap-4">
@@ -1190,7 +1190,7 @@ const Domains = () => {
         {/* Filter Pills & 3D Mode Switcher */}
         <div
           ref={filterBarRef}
-          className="flex flex-col items-center gap-4 mb-12 will-change-transform"
+          className="flex flex-col items-center gap-4 mb-12"
         >
           <div className="flex flex-wrap items-center justify-center gap-2 md:gap-3">
             {filterTabs.map((tab) => (
@@ -1256,15 +1256,15 @@ const Domains = () => {
       {viewMode === "orbit" ? (
         <div
           ref={orbitStageWrapRef}
-          className="relative z-20 w-full px-3 sm:px-8 will-change-transform"
+          className="relative z-20 w-full px-3 sm:px-8"
         >
           <Domain3DOrbit
             domains={allDomains}
             activeIndex={orbitIndex}
-            scrollOrbitProgress={scrollOrbitProgress}
+            controllerRef={orbitControllerRef}
             onSelectIndex={(idx) => {
               hasInteractedFilterRef.current = true;
-              setScrollOrbitProgress(null);
+              orbitControllerRef.current?.setScrollProgress(null);
               setOrbitIndex(idx);
               const selectedCat = allDomains[idx]?.category?.toUpperCase();
               if (selectedCat && activeFilter !== "ALL DOMAINS") {

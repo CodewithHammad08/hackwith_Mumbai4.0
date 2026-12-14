@@ -48,15 +48,31 @@ export function useSmoothVideoScrub(videoRef, containerRef, options = {}) {
     const lerpFactor = isLowEnd ? 0.35 : 0.22;
     const minSeekDelta = isLowEnd ? 0.025 : 0.015;
 
-    // Configure video attributes for optimal scrubbing
+    // Configure video attributes for optimal scrubbing without saturating initial mobile network
     video.pause();
     video.muted = true;
     video.defaultMuted = true;
     video.playsInline = true;
-    video.preload = "auto";
+    video.preload = "metadata";
     video.style.transform = "translate3d(0, 0, 0)";
     video.style.willChange = "transform";
     video.style.backfaceVisibility = "hidden";
+
+    let preloadObserver = null;
+    if (typeof IntersectionObserver !== "undefined") {
+      preloadObserver = new IntersectionObserver(
+        (entries) => {
+          if (entries.some((e) => e.isIntersecting)) {
+            video.preload = "auto";
+            preloadObserver?.disconnect();
+          }
+        },
+        { rootMargin: "1400px 0px" }
+      );
+      preloadObserver.observe(container);
+    } else {
+      video.preload = "auto";
+    }
 
     const unlockDecoder = () => {
       if (isDestroyed) return;
@@ -190,6 +206,7 @@ export function useSmoothVideoScrub(videoRef, containerRef, options = {}) {
 
     return () => {
       isDestroyed = true;
+      preloadObserver?.disconnect();
       if (refreshId) clearTimeout(refreshId);
       if (rafId) cancelAnimationFrame(rafId);
       if (watchdogTimer) clearTimeout(watchdogTimer);

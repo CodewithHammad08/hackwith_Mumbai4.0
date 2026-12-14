@@ -179,7 +179,7 @@ export function HeroScrub({
         else remainingIndices.push(i)
       }
 
-      const batchSize = 6
+      const batchSize = window.innerWidth < 768 ? 3 : 6
       const runBatches = async (indices: number[]) => {
         for (let i = 0; i < indices.length; i += batchSize) {
           if (cancelled) break
@@ -239,9 +239,11 @@ export function HeroScrub({
     const syncCanvasSize = () => {
       const rect = box.getBoundingClientRect()
       if (rect.width === 0 || rect.height === 0) return
-      const dpr = Math.min(window.devicePixelRatio || 1, 2)
-      // Size canvas to max scaled pixel dimensions (~1.72x) so Stage 3 expansion remains razor sharp
-      const targetW = Math.min(1920, Math.max(960, Math.round(rect.width * dpr * 1.45)))
+      const isMobile = window.innerWidth < 768
+      const dpr = Math.min(window.devicePixelRatio || 1, isMobile ? 1.25 : 2)
+      const targetW = isMobile
+        ? Math.min(1280, Math.max(540, Math.round(rect.width * dpr * 1.2)))
+        : Math.min(1920, Math.max(960, Math.round(rect.width * dpr * 1.45)))
       const targetH = Math.round(targetW / aspectRatio)
       if (canvas.width !== targetW || canvas.height !== targetH) {
         canvas.width = targetW

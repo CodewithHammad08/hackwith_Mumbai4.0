@@ -383,15 +383,15 @@ main {
     @apply w-full h-dvh relative overflow-hidden;
 
     .scale-out {
-      @apply object-cover md:scale-125 h-full;
+      @apply w-full h-full object-cover object-[56%_center] md:object-center md:scale-125;
     }
 
     .title-logo {
-      @apply absolute h-full md:scale-125 top-0 object-cover;
+      @apply absolute inset-0 w-full h-full object-cover object-center md:scale-125;
     }
 
     .trailer-logo {
-      @apply absolute -bottom-5 w-48 left-1/2 -translate-x-1/2;
+      @apply absolute bottom-5 md:-bottom-5 w-48 left-1/2 -translate-x-1/2;
     }
 
     .play-img {
@@ -399,11 +399,11 @@ main {
     }
 
     .fake-logo-wrapper {
-      @apply absolute z-50 xs:top-[9.5rem] sm:top-[12.8rem] md:top-[8.5rem] 2xl:top-44 3xl:top-48 left-1/2 -translate-x-1/2;
+      @apply absolute z-50 top-[8.5rem] xs:top-[9.5rem] sm:top-[12.8rem] md:top-[8.5rem] 2xl:top-44 3xl:top-48 left-1/2 -translate-x-1/2;
     }
 
     .overlay-logo {
-      @apply size-full object-cover opacity-0 w-60 md:w-60 2xl:w-72 3xl:w-80;
+      @apply object-cover opacity-0 w-56 xs:w-60 md:w-60 2xl:w-72 3xl:w-80;
     }
   }
 
@@ -433,7 +433,7 @@ main {
     }
 
     .jason-1 {
-      @apply bg-yellow aspect-[16/10] w-full max-w-2xl -translate-x-5 overflow-hidden;
+      @apply bg-yellow aspect-[16/10] w-full max-w-2xl md:-translate-x-5 overflow-hidden;
 
       img {
         @apply size-full object-cover object-center hover:scale-[0.98] transition duration-700 ease-in-out;
@@ -441,7 +441,7 @@ main {
     }
 
     .jason-2 {
-      @apply bg-yellow aspect-[4/3] w-full md:mt-24 mt-14 -translate-x-5 overflow-hidden;
+      @apply bg-yellow aspect-[4/3] w-full md:mt-24 mt-14 md:-translate-x-5 overflow-hidden;
 
       img {
         @apply size-full object-cover object-center hover:scale-x-[0.97] hover:scale-y-[0.98] transition duration-700 ease-in-out;
@@ -449,7 +449,7 @@ main {
     }
 
     .jason-3 {
-      @apply bg-yellow aspect-[4/3] w-full md:w-[72%] -translate-x-5 overflow-hidden;
+      @apply bg-yellow aspect-[4/3] w-full md:w-[72%] md:-translate-x-5 overflow-hidden;
 
       img {
         @apply size-full object-cover object-center hover:scale-[0.97] transition duration-700 ease-in-out;
@@ -477,7 +477,7 @@ main {
     }
 
     .lucia-1 {
-      @apply bg-yellow lg:h-[80vh] w-auto -translate-x-5;
+      @apply bg-yellow h-[52vh] sm:h-[65vh] lg:h-[80vh] w-full md:w-auto md:-translate-x-5;
 
       img {
         @apply size-full object-cover [object-position:85%_center] hover:scale-[0.98] transition duration-700 ease-in-out;
@@ -485,7 +485,7 @@ main {
     }
 
     .lucia-2 {
-      @apply bg-yellow lg:h-[60vh] lg:w-[70%] w-[80%] md:my-36 my-20 lg:-translate-x-5 translate-x-5;
+      @apply bg-yellow h-[46vh] sm:h-[54vh] lg:h-[60vh] lg:w-[70%] w-full md:w-[80%] md:my-36 my-12 md:translate-x-5 lg:-translate-x-5;
 
       img {
         @apply size-full object-cover [object-position:50%_center] hover:scale-x-[0.98] hover:scale-y-[0.98] transition duration-700 ease-in-out;
@@ -493,7 +493,7 @@ main {
     }
 
     .lucia-3 {
-      @apply bg-yellow lg:h-[90vh] md:w-[60%] -translate-x-5;
+      @apply bg-yellow h-[52vh] sm:h-[65vh] lg:h-[90vh] w-full md:w-[60%] md:-translate-x-5;
 
       img {
         @apply size-full object-cover [object-position:62%_center] hover:scale-x-[0.98] hover:scale-y-[0.99] transition duration-700 ease-in-out;

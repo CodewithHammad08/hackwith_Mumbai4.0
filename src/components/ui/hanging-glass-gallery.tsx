@@ -215,13 +215,14 @@ export default function HangingGlassGallery({
     const canvas = canvasRef.current
     if (!root || !canvas) return
     const reduce = window.matchMedia("(prefers-reduced-motion: reduce)")
+    const isNarrow = window.innerWidth < 768
     let gl: THREE.WebGLRenderer
     try {
-      gl = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true, powerPreference: "high-performance" })
+      gl = new THREE.WebGLRenderer({ canvas, antialias: !isNarrow, alpha: true, powerPreference: "high-performance" })
     } catch {
       return
     }
-    gl.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2))
+    gl.setPixelRatio(Math.min(window.devicePixelRatio || 1, isNarrow ? 1.25 : 2))
     gl.outputColorSpace = THREE.SRGBColorSpace
     gl.setClearColor(0x000000, 0)
     gl.toneMapping = THREE.ACESFilmicToneMapping

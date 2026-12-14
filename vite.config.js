@@ -13,4 +13,16 @@ export default defineConfig({
       '@': path.resolve(__dirname, './src'),
     },
   },
+  build: {
+    rollupOptions: {
+      output: {
+        manualChunks: {
+          'vendor-react': ['react', 'react-dom', 'react-responsive'],
+          'vendor-gsap': ['gsap', '@gsap/react', 'lenis'],
+          'vendor-three': ['three'],
+          'vendor-motion': ['framer-motion', 'lucide-react'],
+        },
+      },
+    },
+  },
 })

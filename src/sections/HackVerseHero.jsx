@@ -36,18 +36,22 @@ const HackVerseHero = ({ onOpenRegister }) => {
   }, []);
 
   return (
-    <section id="hackverse-hero" className="relative z-30 w-full py-16 md:py-24 px-4 sm:px-6 md:px-12 lg:px-16 overflow-hidden">
+    <section id="hackverse-hero" className="relative z-30 w-full pt-24 pb-16 sm:pt-20 sm:pb-16 md:py-24 px-4 sm:px-6 md:px-12 lg:px-16 overflow-hidden">
       
-      {/* Background Video (fully visible without dark black overlays) */}
+      {/* Background Video (fully visible without dark black overlays on desktop; subtle mobile scrim for legibility) */}
       <div className="hackverse-bg-video-wrapper absolute inset-0 size-full pointer-events-none overflow-hidden select-none z-0">
         <video
           autoPlay
           loop
           muted
           playsInline
-          preload="auto"
-          className="w-full h-full object-cover"
+          preload="metadata"
+          className="w-full h-full object-cover object-center"
           src="/videos/hackverse-bg.mp4"
+        />
+        <div
+          aria-hidden="true"
+          className="md:hidden absolute inset-0 bg-gradient-to-b from-black/60 via-black/45 to-black/75"
         />
       </div>
 
@@ -84,7 +88,7 @@ const HackVerseHero = ({ onOpenRegister }) => {
             </div>
 
             {/* Live Real-Time Countdown Boxed Cards */}
-            <div className="flex items-center gap-2 sm:gap-3 mb-6 flex-wrap">
+            <div className="grid grid-cols-4 gap-2 w-full max-w-[330px] sm:w-auto sm:max-w-none sm:flex sm:items-center sm:gap-3 mb-6">
               {[
                 { value: timeLeft.days, label: "DAYS" },
                 { value: timeLeft.hours, label: "HRS" },
@@ -93,7 +97,7 @@ const HackVerseHero = ({ onOpenRegister }) => {
               ].map((item) => (
                 <div
                   key={item.label}
-                  className="border-3 border-[#1a1612] bg-[#f6efe2] text-[#1a1612] px-3 py-2 sm:px-4 sm:py-2.5 min-w-[64px] sm:min-w-[74px] text-center shadow-[3px_3px_0px_#19b5a5] rounded-sm select-none"
+                  className="border-3 border-[#1a1612] bg-[#f6efe2] text-[#1a1612] px-2 py-2 sm:px-4 sm:py-2.5 sm:min-w-[74px] text-center shadow-[3px_3px_0px_#19b5a5] rounded-sm select-none"
                 >
                   <b className="d text-2xl sm:text-3xl lg:text-4xl leading-none block text-[#1a1612]">
                     {item.value}

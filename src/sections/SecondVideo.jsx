@@ -20,7 +20,7 @@ const SecondVideo = () => {
         ref={videoRef}
         muted
         playsInline
-        preload="auto"
+        preload="metadata"
         src="/videos/output2.mp4"
         className="size-full object-cover second-vd will-change-transform"
         style={{ 

@@ -228,18 +228,56 @@ const Timeline = () => {
       let offsetX = 0;
       let offsetY = 0;
 
-      // Exact object-cover + objectPosition: "50% 42%" parity
-      if (imgAspect > canvasAspect) {
-        drawH = introCH;
-        drawW = introCH * imgAspect;
-        offsetX = (introCW - drawW) * 0.5;
-      } else {
-        drawW = introCW;
-        drawH = introCW / imgAspect;
-        offsetY = (introCH - drawH) * 0.42;
-      }
+      // Desktop / landscape: exact object-cover + objectPosition: "50% 42%" parity.
+      // Mobile portrait (< 1.0 aspect): frame 16:9 shot cleanly (x: 17%..83%, y: 8%..92%)
+      // so both oversized pink guns and character remain 100% visible inside narrow screens.
+      if (canvasAspect < 1.0) {
+        introCtx.fillStyle = "#06050b";
+        introCtx.fillRect(0, 0, introCW, introCH);
 
-      introCtx.drawImage(img, offsetX, offsetY, drawW, drawH);
+        const sx = img.naturalWidth * 0.16;
+        const sw = img.naturalWidth * 0.68;
+        const sy = img.naturalHeight * 0.085;
+        const sh = img.naturalHeight * 0.83;
+        const croppedAspect = sw / sh;
+
+        drawW = introCW;
+        drawH = Math.min(introCH * 0.72, introCW / croppedAspect);
+        offsetX = 0;
+        offsetY = (introCH - drawH) * 0.48;
+
+        introCtx.drawImage(img, sx, sy, sw, sh, offsetX, offsetY, drawW, drawH);
+
+        // Soft vertical feather into dark cinema frame
+        const fadeH = Math.max(24, drawH * 0.16);
+        const topGrad = introCtx.createLinearGradient(0, offsetY, 0, offsetY + fadeH);
+        topGrad.addColorStop(0, "#06050b");
+        topGrad.addColorStop(1, "rgba(6,5,11,0)");
+        introCtx.fillStyle = topGrad;
+        introCtx.fillRect(0, offsetY - 1, introCW, fadeH + 2);
+
+        const botGrad = introCtx.createLinearGradient(
+          0,
+          offsetY + drawH - fadeH,
+          0,
+          offsetY + drawH
+        );
+        botGrad.addColorStop(0, "rgba(6,5,11,0)");
+        botGrad.addColorStop(1, "#06050b");
+        introCtx.fillStyle = botGrad;
+        introCtx.fillRect(0, offsetY + drawH - fadeH, introCW, fadeH + 2);
+      } else {
+        if (imgAspect > canvasAspect) {
+          drawH = introCH;
+          drawW = introCH * imgAspect;
+          offsetX = (introCW - drawW) * 0.5;
+        } else {
+          drawW = introCW;
+          drawH = introCW / imgAspect;
+          offsetY = (introCH - drawH) * 0.42;
+        }
+        introCtx.drawImage(img, offsetX, offsetY, drawW, drawH);
+      }
       drawnFrameIdx = rounded;
     };
 
@@ -281,7 +319,7 @@ const Timeline = () => {
       const queue = [...keyOrder, ...fillOrder];
 
       let cursor = 0;
-      const CONCURRENCY = 6;
+      const CONCURRENCY = window.innerWidth < 768 ? 3 : 6;
       const worker = async () => {
         while (!isDestroyed && cursor < queue.length) {
           const nextIdx = queue[cursor++];
@@ -298,8 +336,21 @@ const Timeline = () => {
       drawIntroFrame(0, true);
     });
 
-    // Trigger background preloading well before the user reaches #timeline
-    const preloadTimer = setTimeout(startFramePreload, 450);
+    // Preload timeline frames smoothly once user approaches #timeline (avoids starving Hero on mobile)
+    let preloadObserver = null;
+    if (typeof IntersectionObserver !== "undefined") {
+      preloadObserver = new IntersectionObserver(
+        (entries) => {
+          if (entries.some((e) => e.isIntersecting)) {
+            startFramePreload();
+            preloadObserver?.disconnect();
+          }
+        },
+        { rootMargin: "1800px 0px" }
+      );
+      preloadObserver.observe(section);
+    }
+    const preloadTimer = setTimeout(startFramePreload, 3200);
 
     // ─── Initialize On-Demand Canvas VFX Engine ───
     let vfx = null;
@@ -482,7 +533,10 @@ const Timeline = () => {
 
       const transitionOut = smoothstep(0.145, 0.21, p);
       if (videoLayerRef.current) {
-        const introScale = 1.14 + smoothstep(0.0, 0.145, p) * 0.06 + transitionOut * 0.36;
+        const isPortrait = introCH > introCW;
+        const baseScale = isPortrait ? 1.0 : 1.14;
+        const introScale =
+          baseScale + smoothstep(0.0, 0.145, p) * 0.06 + transitionOut * 0.36;
         const vidOpacity = 1 - transitionOut;
         videoLayerRef.current.style.opacity = vidOpacity.toFixed(3);
         videoLayerRef.current.style.transform = `scale(${introScale.toFixed(3)})`;
@@ -657,6 +711,7 @@ const Timeline = () => {
 
     return () => {
       isDestroyed = true;
+      preloadObserver?.disconnect();
       clearTimeout(preloadTimer);
       clearTimeout(refreshTimer);
       if (resizeTimer) clearTimeout(resizeTimer);

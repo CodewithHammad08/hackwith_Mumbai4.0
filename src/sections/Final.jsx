@@ -19,7 +19,7 @@ const Final = () => {
         ref={videoRef}
         muted
         playsInline
-        preload="auto"
+        preload="metadata"
         src="/videos/output3.mp4"
         className="size-full object-cover will-change-transform"
       />
