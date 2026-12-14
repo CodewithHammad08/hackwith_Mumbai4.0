@@ -61,7 +61,7 @@ const FirstVideo = () => {
           <MapPin className="w-4 h-4 text-[#e63946] inline shrink-0" />
           <span>BVUDET NM CAMPUS, NAVI MUMBAI</span>
           <span className="text-white/60">•</span>
-          <span>24–25 SEPTEMBER 2026</span>
+          <span>27 FEBRUARY 2027</span>
         </p>
       </div>
     </section>
