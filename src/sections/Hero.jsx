@@ -74,21 +74,42 @@ const Hero = () => {
 
   return (
     <section id="hero" className="hero-section">
+      {/* Mobile ambient Miami sky/dock backdrop so letterboxed framing never hits raw black bars */}
+      <div
+        aria-hidden="true"
+        className="md:hidden fade-out pointer-events-none absolute inset-0 overflow-hidden"
+      >
+        <img
+          src="/images/hero-bg.webp"
+          alt=""
+          className="size-full object-cover object-[47%_30%] scale-125 blur-2xl opacity-75"
+        />
+        <div className="absolute inset-0 bg-gradient-to-b from-[#07060f]/55 via-transparent to-[#07060f]/80" />
+      </div>
+
       {/* 1. Base Cover Layer — 100% visible at rest (Scroll 0) */}
-      <div className="size-full absolute inset-0 hero-base-cover pointer-events-none overflow-hidden">
+      <div className="w-full h-[76dvh] sm:h-[80dvh] md:h-full md:size-full absolute top-1/2 -translate-y-1/2 md:translate-y-0 md:inset-0 hero-base-cover pointer-events-none overflow-hidden">
         <img src="/images/hero-bg.webp" alt="background" className="size-full object-cover scale-out" />
         <img src="/images/hero-text.webp" alt="hero-logo" className="title-logo fade-out" />
-        
-        {/* Hackathon Registration teaser badge */}
-        <div className="trailer-logo fade-out text-center">
-          <div className="comic-badge text-xs px-3 py-1 font-black cursor-pointer shadow-[4px_4px_0px_#000]">
-            ⚡ HACK WITH MUMBAI 4.0 ⚡
-          </div>
+        <div
+          aria-hidden="true"
+          className="md:hidden pointer-events-none absolute inset-x-0 top-0 h-16 bg-gradient-to-b from-[#456484]/75 via-[#456484]/25 to-transparent"
+        />
+        <div
+          aria-hidden="true"
+          className="md:hidden pointer-events-none absolute inset-x-0 bottom-0 h-20 bg-gradient-to-t from-[#120d18]/85 via-[#120d18]/30 to-transparent"
+        />
+      </div>
+
+      {/* Hackathon Registration teaser badge */}
+      <div className="trailer-logo fade-out text-center z-20 pointer-events-none">
+        <div className="comic-badge text-xs px-3 py-1 font-black cursor-pointer shadow-[4px_4px_0px_#000]">
+          ⚡ HACK WITH MUMBAI 4.0 ⚡
         </div>
       </div>
 
       {/* 2. Scroll-driven GTA Mask Cutout Layer */}
-      <div className="size-full mask-wrapper pointer-events-none">
+      <div className="w-full h-[76dvh] sm:h-[80dvh] md:h-full md:size-full absolute top-1/2 -translate-y-1/2 md:translate-y-0 md:inset-0 mask-wrapper pointer-events-none">
         <img src="/images/hero-bg.webp" alt="background" className="size-full object-cover scale-out" />
       </div>
 

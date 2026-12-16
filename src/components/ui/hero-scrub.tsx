@@ -180,7 +180,7 @@ export function HeroScrub({
         else if (!isMobileViewport || i % 2 === 0) remainingIndices.push(i)
       }
 
-      const batchSize = isMobileViewport ? 4 : 6
+      const batchSize = isMobileViewport ? 3 : 6
       const runBatches = async (indices: number[]) => {
         for (let i = 0; i < indices.length; i += batchSize) {
           if (cancelled) break
@@ -240,10 +240,11 @@ export function HeroScrub({
     const syncCanvasSize = () => {
       const rect = box.getBoundingClientRect()
       if (rect.width === 0 || rect.height === 0) return
-      const dpr = Math.min(window.devicePixelRatio || 1, 2)
-      const minW = window.innerWidth < 640 ? 480 : 960
-      // Size canvas cleanly to scaled pixel dimensions without wasting mobile RAM
-      const targetW = Math.min(1920, Math.max(minW, Math.round(rect.width * dpr * 1.45)))
+      const isMobile = window.innerWidth < 768
+      const dpr = Math.min(window.devicePixelRatio || 1, isMobile ? 1.25 : 2)
+      const targetW = isMobile
+        ? Math.min(1280, Math.max(540, Math.round(rect.width * dpr * 1.2)))
+        : Math.min(1920, Math.max(960, Math.round(rect.width * dpr * 1.45)))
       const targetH = Math.round(targetW / aspectRatio)
       if (canvas.width !== targetW || canvas.height !== targetH) {
         canvas.width = targetW
@@ -429,7 +430,7 @@ export function HeroScrub({
           src="/images/leonida-map-bg.webp"
           alt="Leonida Keys Vintage Coastal Map Table"
           draggable="false"
-          className="pointer-events-none absolute inset-0 w-full h-full object-cover object-center scale-[1.03] brightness-[0.82] contrast-[1.06] select-none"
+          className="pointer-events-none absolute inset-0 w-full h-full object-cover object-center md:scale-[1.03] brightness-[0.82] contrast-[1.06] select-none"
         />
         <div
           className="pointer-events-none absolute inset-0"

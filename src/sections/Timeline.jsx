@@ -223,55 +223,61 @@ const Timeline = () => {
 
       const imgAspect = img.naturalWidth / img.naturalHeight;
       const canvasAspect = introCW / introCH;
-      const isPortraitPhone = introCW < 768 && canvasAspect < 0.95;
+      let drawW = introCW;
+      let drawH = introCH;
+      let offsetX = 0;
+      let offsetY = 0;
 
-      if (isPortraitPhone && imgAspect > canvasAspect) {
-        // Portrait mobile: keep both dual pistols & full character inside frame with feathered ambient top/bottom fill
-        introCtx.fillStyle = "#09070d";
+      // Desktop / landscape: exact object-cover + objectPosition: "50% 42%" parity.
+      // Mobile portrait (< 1.0 aspect): frame 16:9 shot cleanly (x: 13.5%..86.5%, y: 2%..98%)
+      // so both oversized pink guns, magazines and character remain 100% visible inside narrow screens.
+      if (canvasAspect < 1.0) {
+        const bgGrad = introCtx.createRadialGradient(
+          introCW * 0.5,
+          introCH * 0.48,
+          introCW * 0.12,
+          introCW * 0.5,
+          introCH * 0.5,
+          introCH * 0.7
+        );
+        bgGrad.addColorStop(0, "#1c0e28");
+        bgGrad.addColorStop(0.55, "#0d0815");
+        bgGrad.addColorStop(1, "#06050b");
+        introCtx.fillStyle = bgGrad;
         introCtx.fillRect(0, 0, introCW, introCH);
 
-        const bgW = introCH * imgAspect;
-        const bgX = (introCW - bgW) * 0.5;
-        introCtx.save();
-        introCtx.globalAlpha = 0.28;
-        introCtx.drawImage(img, bgX, 0, bgW, introCH);
-        introCtx.restore();
+        const sx = img.naturalWidth * 0.135;
+        const sw = img.naturalWidth * 0.73;
+        const sy = img.naturalHeight * 0.02;
+        const sh = img.naturalHeight * 0.96;
+        const croppedAspect = sw / sh;
 
-        const ambientWash = introCtx.createLinearGradient(0, 0, 0, introCH);
-        ambientWash.addColorStop(0, "rgba(9, 7, 13, 0.85)");
-        ambientWash.addColorStop(0.32, "rgba(9, 7, 13, 0.52)");
-        ambientWash.addColorStop(0.68, "rgba(9, 7, 13, 0.52)");
-        ambientWash.addColorStop(1, "rgba(9, 7, 13, 0.92)");
-        introCtx.fillStyle = ambientWash;
-        introCtx.fillRect(0, 0, introCW, introCH);
+        drawW = introCW;
+        drawH = Math.min(introCH * 0.78, introCW / croppedAspect);
+        offsetX = 0;
+        offsetY = (introCH - drawH) * 0.48;
 
-        const drawW = introCW * 1.08;
-        const drawH = drawW / imgAspect;
-        const offsetX = (introCW - drawW) * 0.5;
-        const offsetY = (introCH - drawH) * 0.44;
-        introCtx.drawImage(img, offsetX, offsetY, drawW, drawH);
+        introCtx.drawImage(img, sx, sy, sw, sh, offsetX, offsetY, drawW, drawH);
 
-        // Feather top & bottom borders so portrait band melts organically into backdrop
-        const seamH = Math.min(72, drawH * 0.22);
-        const topFeather = introCtx.createLinearGradient(0, offsetY, 0, offsetY + seamH);
-        topFeather.addColorStop(0, "rgba(9, 7, 13, 0.96)");
-        topFeather.addColorStop(1, "rgba(9, 7, 13, 0)");
-        introCtx.fillStyle = topFeather;
-        introCtx.fillRect(0, Math.max(0, offsetY - 2), introCW, seamH + 4);
+        // Soft vertical feather into Vice City twilight backdrop
+        const fadeH = Math.max(24, drawH * 0.14);
+        const topGrad = introCtx.createLinearGradient(0, offsetY, 0, offsetY + fadeH);
+        topGrad.addColorStop(0, "#0b0712");
+        topGrad.addColorStop(1, "rgba(11,7,18,0)");
+        introCtx.fillStyle = topGrad;
+        introCtx.fillRect(0, offsetY - 1, introCW, fadeH + 2);
 
-        const bottomEdge = offsetY + drawH;
-        const bottomFeather = introCtx.createLinearGradient(0, bottomEdge - seamH, 0, bottomEdge);
-        bottomFeather.addColorStop(0, "rgba(9, 7, 13, 0)");
-        bottomFeather.addColorStop(1, "rgba(9, 7, 13, 0.96)");
-        introCtx.fillStyle = bottomFeather;
-        introCtx.fillRect(0, bottomEdge - seamH, introCW, seamH + 4);
+        const botGrad = introCtx.createLinearGradient(
+          0,
+          offsetY + drawH - fadeH,
+          0,
+          offsetY + drawH
+        );
+        botGrad.addColorStop(0, "rgba(11,7,18,0)");
+        botGrad.addColorStop(1, "#0b0712");
+        introCtx.fillStyle = botGrad;
+        introCtx.fillRect(0, offsetY + drawH - fadeH, introCW, fadeH + 2);
       } else {
-        // Desktop / Landscape: exact object-cover + objectPosition: "50% 42%" parity
-        let drawW = introCW;
-        let drawH = introCH;
-        let offsetX = 0;
-        let offsetY = 0;
-
         if (imgAspect > canvasAspect) {
           drawH = introCH;
           drawW = introCH * imgAspect;
@@ -281,7 +287,6 @@ const Timeline = () => {
           drawH = introCW / imgAspect;
           offsetY = (introCH - drawH) * 0.42;
         }
-
         introCtx.drawImage(img, offsetX, offsetY, drawW, drawH);
       }
       drawnFrameIdx = rounded;
@@ -325,7 +330,7 @@ const Timeline = () => {
       const queue = [...keyOrder, ...fillOrder];
 
       let cursor = 0;
-      const CONCURRENCY = typeof window !== "undefined" && window.innerWidth < 768 ? 4 : 6;
+      const CONCURRENCY = typeof window !== "undefined" && window.innerWidth < 768 ? 3 : 6;
       const worker = async () => {
         while (!isDestroyed && cursor < queue.length) {
           const nextIdx = queue[cursor++];
@@ -342,8 +347,21 @@ const Timeline = () => {
       drawIntroFrame(0, true);
     });
 
-    // Trigger background preloading well before the user reaches #timeline
-    const preloadTimer = setTimeout(startFramePreload, 450);
+    // Preload timeline frames smoothly once user approaches #timeline (avoids starving Hero on mobile)
+    let preloadObserver = null;
+    if (typeof IntersectionObserver !== "undefined") {
+      preloadObserver = new IntersectionObserver(
+        (entries) => {
+          if (entries.some((e) => e.isIntersecting)) {
+            startFramePreload();
+            preloadObserver?.disconnect();
+          }
+        },
+        { rootMargin: "1800px 0px" }
+      );
+      preloadObserver.observe(section);
+    }
+    const preloadTimer = setTimeout(startFramePreload, 3200);
 
     // ─── Initialize On-Demand Canvas VFX Engine ───
     let vfx = null;
@@ -526,8 +544,10 @@ const Timeline = () => {
 
       const transitionOut = smoothstep(0.145, 0.21, p);
       if (videoLayerRef.current) {
-        const baseScale = isDesktop ? 1.14 : 1.0;
-        const introScale = baseScale + smoothstep(0.0, 0.145, p) * 0.06 + transitionOut * 0.34;
+        const isPortrait = introCH > introCW;
+        const baseScale = isPortrait ? 1.0 : 1.14;
+        const introScale =
+          baseScale + smoothstep(0.0, 0.145, p) * 0.06 + transitionOut * 0.36;
         const vidOpacity = 1 - transitionOut;
         videoLayerRef.current.style.opacity = vidOpacity.toFixed(3);
         videoLayerRef.current.style.transform = `scale(${introScale.toFixed(3)})`;
@@ -702,6 +722,7 @@ const Timeline = () => {
 
     return () => {
       isDestroyed = true;
+      preloadObserver?.disconnect();
       clearTimeout(preloadTimer);
       clearTimeout(refreshTimer);
       if (resizeTimer) clearTimeout(resizeTimer);
@@ -863,7 +884,7 @@ const Timeline = () => {
                   : "READY // SCROLL TO ADVANCE"}
               </span>
               <span className="hidden sm:inline text-neutral-500">
-                24–25 SEPT 2026 • BVUDET NAVI MUMBAI
+                27 FEBRUARY 2027 • BVUDET NAVI MUMBAI
               </span>
             </div>
           </div>

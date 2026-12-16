@@ -390,18 +390,18 @@ main {
 
   /* ── HERO SECTION ── */
   .hero-section {
-    @apply w-full h-dvh relative overflow-hidden;
+    @apply w-full h-dvh relative overflow-hidden bg-[#07060f];
 
     .scale-out {
-      @apply object-cover object-center md:scale-125 h-full w-full;
+      @apply w-full h-full object-cover object-[47%_30%] md:object-center md:scale-125;
     }
 
     .title-logo {
-      @apply absolute inset-x-0 w-full h-full md:scale-125 top-0 object-contain md:object-cover object-center px-2 md:px-0;
+      @apply absolute inset-0 w-full h-full object-cover object-[47%_30%] md:object-center md:scale-125;
     }
 
     .trailer-logo {
-      @apply absolute bottom-4 sm:bottom-5 md:bottom-6 w-fit max-w-[92vw] left-1/2 -translate-x-1/2 z-10;
+      @apply absolute bottom-6 xs:bottom-8 md:bottom-6 w-fit max-w-[92vw] left-1/2 -translate-x-1/2 z-10;
     }
 
     .play-img {
@@ -409,16 +409,16 @@ main {
     }
 
     .fake-logo-wrapper {
-      @apply absolute z-50 top-[7rem] xs:top-[9.5rem] sm:top-[12.8rem] md:top-[8.5rem] 2xl:top-44 3xl:top-48 left-1/2 -translate-x-1/2;
+      @apply absolute z-50 top-[8rem] xs:top-[9.5rem] sm:top-[12.8rem] md:top-[8.5rem] 2xl:top-44 3xl:top-48 left-1/2 -translate-x-1/2;
     }
 
     .overlay-logo {
-      @apply object-contain opacity-0 w-48 xs:w-60 2xl:w-72 3xl:w-80;
+      @apply object-contain opacity-0 w-52 xs:w-60 2xl:w-72 3xl:w-80;
     }
   }
 
   .first-vd-wrapper .first-vd {
-    @apply size-full object-cover md:[object-position:50%_center] [object-position:75%_center];
+    @apply size-full object-cover md:[object-position:50%_center];
   }
 
   .entrance-message {
@@ -487,15 +487,15 @@ main {
     }
 
     .lucia-1 {
-      @apply bg-yellow aspect-[4/3] lg:aspect-auto lg:h-[80vh] w-full lg:-translate-x-5 overflow-hidden;
+      @apply bg-yellow aspect-[16/10] sm:aspect-video lg:aspect-auto lg:h-[80vh] w-full lg:-translate-x-5 overflow-hidden;
 
       img {
-        @apply size-full object-cover [object-position:85%_center] hover:scale-[0.98] transition duration-700 ease-in-out;
+        @apply size-full object-cover [object-position:62%_center] md:[object-position:85%_center] hover:scale-[0.98] transition duration-700 ease-in-out;
       }
     }
 
     .lucia-2 {
-      @apply bg-yellow aspect-[4/3] lg:aspect-auto lg:h-[60vh] w-full lg:w-[70%] md:my-36 my-10 lg:-translate-x-5 overflow-hidden;
+      @apply bg-yellow aspect-[4/3] sm:aspect-[16/10] lg:aspect-auto lg:h-[60vh] lg:w-[70%] w-full md:my-36 my-10 lg:-translate-x-5 overflow-hidden;
 
       img {
         @apply size-full object-cover [object-position:50%_center] hover:scale-x-[0.98] hover:scale-y-[0.98] transition duration-700 ease-in-out;
@@ -503,7 +503,7 @@ main {
     }
 
     .lucia-3 {
-      @apply bg-yellow aspect-[4/5] lg:aspect-auto lg:h-[90vh] w-full md:w-[60%] lg:-translate-x-5 overflow-hidden;
+      @apply bg-yellow aspect-[4/3] sm:aspect-[16/10] lg:aspect-auto lg:h-[90vh] w-full md:w-[60%] lg:-translate-x-5 overflow-hidden;
 
       img {
         @apply size-full object-cover [object-position:62%_center] hover:scale-x-[0.98] hover:scale-y-[0.99] transition duration-700 ease-in-out;

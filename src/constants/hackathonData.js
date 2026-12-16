@@ -3,15 +3,15 @@ export const UNSTOP_REGISTRATION_URL = "https://unstop.com";
 export const HACKATHON_DETAILS = {
   title: "HACK WITH MUMBAI 4.0",
   tagline: "36-HOUR NATIONAL LEVEL HACKATHON",
-  subTagline: "24-25 SEPTEMBER 2026 • BVUDET NM CAMPUS, NAVI MUMBAI",
+  subTagline: "27 FEBRUARY 2027 • BVUDET NM CAMPUS, NAVI MUMBAI",
   organizer: "HACK WITH INDIA",
-  dates: "24-25 SEPTEMBER 2026",
+  dates: "27 FEBRUARY 2027",
   duration: "36 HOURS NON-STOP",
   venue: "BVUDET NM CAMPUS, NAVI MUMBAI",
   venueShort: "BVUDET NM CAMPUS",
   venueFull: "Bharati Vidyapeeth Department of Engineering & Technology, Navi Mumbai",
   unstopUrl: UNSTOP_REGISTRATION_URL,
-  targetDate: new Date(Date.now() + 1000 * 60 * 60 * 24 * 42).toISOString(),
+  targetDate: "2027-02-27T00:00:00",
   prizePool: "₹1,50,000+",
   pricing: {
     team: {

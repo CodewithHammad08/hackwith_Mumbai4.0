@@ -35,7 +35,7 @@ export const OrganizerCard: React.FC<OrganizerCardProps> = ({
           "--org-accent": organizer.accentColor,
         } as React.CSSProperties
       }
-      className="group relative flex flex-col justify-between rounded-2xl bg-[#0b0a13] border border-white/10 p-5 sm:p-6 overflow-hidden transition-all duration-300 hover:-translate-y-1.5 hover:border-[var(--org-accent)] hover:shadow-[0_18px_45px_-12px_rgba(0,0,0,0.9),0_0_24px_-6px_var(--org-accent)]"
+      className="group relative flex flex-col justify-between rounded-2xl bg-[#0b0a13] border border-white/10 p-4 sm:p-6 overflow-hidden transition-[transform,border-color,box-shadow] duration-300 [@media(hover:hover)]:hover:-translate-y-1.5 [@media(hover:hover)]:hover:border-[var(--org-accent)] [@media(hover:hover)]:hover:shadow-[0_18px_45px_-12px_rgba(0,0,0,0.9),0_0_24px_-6px_var(--org-accent)]"
     >
       {/* Subtle Top Scanline & Ambient Gradient */}
       <div
@@ -72,15 +72,15 @@ export const OrganizerCard: React.FC<OrganizerCardProps> = ({
       />
 
       {/* Dossier Header Bar */}
-      <div className="relative z-10 flex items-center justify-between gap-2 pb-4 border-b border-white/10">
-        <span className="inline-flex items-center gap-1.5 font-mono text-[10px] font-bold tracking-[0.2em] uppercase text-zinc-300">
+      <div className="relative z-10 flex flex-wrap items-center justify-between gap-x-2 gap-y-1 pb-3 sm:pb-4 border-b border-white/10">
+        <span className="inline-flex items-center gap-1.5 font-mono text-[10px] font-bold tracking-[0.18em] sm:tracking-[0.2em] uppercase text-zinc-300">
           <span
-            className="w-1.5 h-1.5 rounded-full animate-pulse"
+            className="w-1.5 h-1.5 rounded-full md:animate-pulse shrink-0"
             style={{ backgroundColor: organizer.accentColor }}
           />
           {organizer.accreditedLabel}
         </span>
-        <span className="font-mono text-[10px] font-bold tracking-[0.16em] uppercase text-zinc-500 group-hover:text-[#fff9cb] transition-colors">
+        <span className="font-mono text-[10px] font-bold tracking-[0.16em] uppercase text-zinc-400 sm:text-zinc-500 group-hover:text-[#fff9cb] transition-colors">
           {organizer.code}
         </span>
       </div>
@@ -144,7 +144,7 @@ export const OrganizerCard: React.FC<OrganizerCardProps> = ({
         </span>
 
         {/* Bio */}
-        <p className="font-inter text-xs text-zinc-400 leading-relaxed mt-3 line-clamp-3">
+        <p className="font-inter text-xs text-zinc-400 leading-relaxed mt-3">
           {organizer.bio}
         </p>
       </div>

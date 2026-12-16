@@ -48,15 +48,40 @@ export function useSmoothVideoScrub(videoRef, containerRef, options = {}) {
     const lerpFactor = isLowEnd ? 0.35 : 0.22;
     const minSeekDelta = isLowEnd ? 0.025 : 0.015;
 
-    // Configure video attributes for optimal scrubbing
+    // Configure video attributes for optimal scrubbing without saturating initial mobile network
     video.pause();
     video.muted = true;
     video.defaultMuted = true;
     video.playsInline = true;
-    video.preload = "auto";
+    video.preload = "metadata";
     video.style.transform = "translate3d(0, 0, 0)";
     video.style.willChange = "transform";
     video.style.backfaceVisibility = "hidden";
+
+    let preloadObserver = null;
+    if (typeof IntersectionObserver !== "undefined") {
+      preloadObserver = new IntersectionObserver(
+        (entries) => {
+          if (entries.some((e) => e.isIntersecting)) {
+            if (video.preload !== "auto") {
+              video.preload = "auto";
+              if (video.readyState === 0) {
+                try {
+                  video.load();
+                } catch {
+                  // Ignore reload errors
+                }
+              }
+            }
+            preloadObserver?.disconnect();
+          }
+        },
+        { rootMargin: "1600px 0px" }
+      );
+      preloadObserver.observe(container);
+    } else {
+      video.preload = "auto";
+    }
 
     const unlockDecoder = () => {
       if (isDestroyed) return;
@@ -183,10 +208,10 @@ export function useSmoothVideoScrub(videoRef, containerRef, options = {}) {
         }, 60)
       : null;
 
-    if (video.readyState >= 1 && video.duration) {
+    if (video.readyState >= 2 && video.duration) {
       handleLoadedMetadata();
     } else {
-      video.addEventListener("loadedmetadata", handleLoadedMetadata, { once: true });
+      video.addEventListener("loadeddata", handleLoadedMetadata, { once: true });
       video.addEventListener("canplay", handleLoadedMetadata, { once: true });
     }
 
@@ -194,11 +219,12 @@ export function useSmoothVideoScrub(videoRef, containerRef, options = {}) {
 
     return () => {
       isDestroyed = true;
+      preloadObserver?.disconnect();
       if (refreshId) clearTimeout(refreshId);
       if (rafId) cancelAnimationFrame(rafId);
       if (watchdogTimer) clearTimeout(watchdogTimer);
       video.removeEventListener("seeked", handleSeeked);
-      video.removeEventListener("loadedmetadata", handleLoadedMetadata);
+      video.removeEventListener("loadeddata", handleLoadedMetadata);
       video.removeEventListener("canplay", handleLoadedMetadata);
       st.kill();
     };

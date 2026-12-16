@@ -12,7 +12,9 @@ const ComingSoon = ({ onOpenRegister }) => {
           loop
           muted
           playsInline
-          className="w-full h-full object-cover opacity-20 scale-105"
+          preload="metadata"
+          poster="/images/posters/output1-poster.webp"
+          className="size-full object-cover object-[66%_center] md:object-center opacity-30 md:opacity-20 md:scale-105"
           src="/videos/output1.mp4"
         />
         <div className="absolute inset-0 bg-gradient-to-t from-[#07060f] via-[#07060f]/75 to-[#07060f]/90" />
@@ -54,7 +56,7 @@ const ComingSoon = ({ onOpenRegister }) => {
             <span className="w-2 h-2 rounded-full bg-[#e63946] animate-ping" />
             <span>HACKATHON COMMENCEMENT COUNTDOWN</span>
           </div>
-          <CountdownTimer targetDate="2026-09-24T10:00:00" />
+          <CountdownTimer targetDate="2027-02-27T00:00:00" />
         </div>
 
         {/* Primary Call to Action — Redirect to Unstop */}

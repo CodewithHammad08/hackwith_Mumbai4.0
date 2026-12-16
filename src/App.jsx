@@ -123,9 +123,17 @@ const App = () => {
     setShowIntro(false);
   };
 
+  const lastRegisterClickRef = useRef(0);
+
   const handleOpenRegister = (tier = 'team') => {
+    const now = Date.now();
+    if (now - lastRegisterClickRef.current < 450) return;
+    lastRegisterClickRef.current = now;
     // Direct redirect to Unstop hackathon registration website
-    window.open(HACKATHON_DETAILS.unstopUrl, '_blank', 'noopener,noreferrer');
+    const opened = window.open(HACKATHON_DETAILS.unstopUrl, '_blank', 'noopener,noreferrer');
+    if (!opened) {
+      window.location.assign(HACKATHON_DETAILS.unstopUrl);
+    }
     setSelectedTier(tier);
   };
 

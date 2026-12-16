@@ -1,4 +1,5 @@
-import { useState, useRef } from "react";
+import { useState, useRef, useEffect } from "react";
+import { createPortal } from "react-dom";
 import { ArrowUpRight, Lock, Unlock, X, Menu } from "lucide-react";
 import AudioToggle from "../components/AudioToggle";
 import { HACKATHON_DETAILS } from "../constants/hackathonData";
@@ -8,6 +9,38 @@ const NavBar = ({ onOpenRegister }) => {
   const [isPinned, setIsPinned] = useState(false);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const timeoutRef = useRef(null);
+  const wasMobileOpenRef = useRef(false);
+
+  // Lock background Lenis/document scroll & support Escape when mobile drawer is open
+  useEffect(() => {
+    if (typeof window === "undefined") return;
+    const lenis = window.lenis;
+
+    if (mobileMenuOpen) {
+      wasMobileOpenRef.current = true;
+      lenis?.stop?.();
+      document.body.style.overflow = "hidden";
+    } else if (wasMobileOpenRef.current) {
+      wasMobileOpenRef.current = false;
+      document.body.style.overflow = "";
+      lenis?.start?.();
+    }
+
+    const onKeyDown = (e) => {
+      if (e.key === "Escape" && mobileMenuOpen) {
+        setMobileMenuOpen(false);
+      }
+    };
+    window.addEventListener("keydown", onKeyDown);
+
+    return () => {
+      window.removeEventListener("keydown", onKeyDown);
+      if (wasMobileOpenRef.current) {
+        document.body.style.overflow = "";
+        lenis?.start?.();
+      }
+    };
+  }, [mobileMenuOpen]);
 
   const handleMouseEnter = () => {
     if (typeof window !== "undefined" && window.innerWidth < 768) return;
@@ -32,24 +65,45 @@ const NavBar = ({ onOpenRegister }) => {
     setIsNavOpen(true);
   };
 
-  // Smooth scroll using Lenis
+  // Smooth scroll using Lenis (ensure Lenis & body overflow are unlocked before scrolling)
   const handleLinkClick = (e, href) => {
-    if (e) e.preventDefault();
+    if (e) {
+      e.preventDefault();
+      e.stopPropagation();
+    }
     if (!isPinned) setIsNavOpen(false);
     setMobileMenuOpen(false);
 
+    if (typeof document !== "undefined") {
+      document.body.style.overflow = "";
+    }
+    if (typeof window !== "undefined") {
+      window.lenis?.start?.();
+    }
+
     if (href && href.startsWith("#")) {
-      const targetEl = document.querySelector(href);
-      if (targetEl) {
+      const scrollToTarget = () => {
+        const targetEl = document.querySelector(href);
+        if (!targetEl) return;
+
         if (typeof window !== "undefined" && window.lenis) {
+          window.lenis.start?.();
           window.lenis.scrollTo(targetEl, {
             offset: -85,
-            duration: 1.45,
+            duration: 1.35,
             easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
           });
         } else {
           targetEl.scrollIntoView({ behavior: "smooth" });
         }
+      };
+
+      if (typeof window !== "undefined" && window.requestAnimationFrame) {
+        window.requestAnimationFrame(() => {
+          window.requestAnimationFrame(scrollToTarget);
+        });
+      } else {
+        scrollToTarget();
       }
     }
   };
@@ -78,16 +132,16 @@ const NavBar = ({ onOpenRegister }) => {
   ];
 
   return (
-    <>
+    <div id="site-navbar">
       {/* ─────────────────────────────────────────────────────────────
           MOBILE TOP FLOATING BAR (SMOOTH & ULTRA COMPACT FOR PHONES)
       ───────────────────────────────────────────────────────────── */}
-      <div className="flex md:hidden fixed top-3 left-2.5 right-2.5 z-[100] items-center justify-between gap-2 bg-[rgba(10,8,22,0.88)] backdrop-blur-xl border border-white/20 rounded-full px-2.5 py-1.5 shadow-[0_10px_30px_rgba(0,0,0,0.8),0_0_20px_rgba(230,26,86,0.4)]">
+      <div className="flex md:hidden fixed top-3 left-2.5 right-2.5 z-[110] items-center justify-between gap-1.5 bg-[rgba(10,8,22,0.9)] backdrop-blur-md border border-white/20 rounded-full px-2.5 py-1.5 shadow-[0_10px_30px_rgba(0,0,0,0.8),0_0_20px_rgba(230,26,86,0.4)]">
         <button
           type="button"
-          onClick={() => setMobileMenuOpen(true)}
-          className="flex items-center gap-2 min-w-0 cursor-pointer text-left"
-          aria-label="Open navigation menu"
+          onClick={() => setMobileMenuOpen((prev) => !prev)}
+          aria-label="Toggle navigation menu"
+          className="flex items-center gap-2 cursor-pointer min-w-0 touch-manipulation text-left"
         >
           <div className="w-8 h-8 rounded-full overflow-hidden shadow-[0_0_12px_rgba(230,26,86,0.65)] flex items-center justify-center shrink-0">
             <img
@@ -96,32 +150,32 @@ const NavBar = ({ onOpenRegister }) => {
               className="w-full h-full object-cover rounded-full"
             />
           </div>
-          <span className="text-[11px] xs:text-[12px] font-anton text-white uppercase tracking-wider flex items-center gap-1 truncate">
-            <b className="d g text-sm font-normal">HWI</b>
-            <span className="truncate">· HWM 4.0</span>
+          <span className="text-[11px] xs:text-[12px] font-anton text-white uppercase tracking-wider flex items-center gap-1 whitespace-nowrap truncate">
+            <b className="d g text-sm font-normal">HWI</b> · HWM 4.0
           </span>
         </button>
 
         <div className="flex items-center gap-1.5 shrink-0">
-          <a
-            href={HACKATHON_DETAILS.unstopUrl}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="bg-[#e61a56] text-white text-[10px] font-round-bold font-black uppercase px-3 min-h-[36px] rounded-full flex items-center gap-1 shadow-[0_0_10px_rgba(230,26,86,0.6)]"
+          <button
+            type="button"
+            onClick={() => onOpenRegister?.("team")}
+            className="bg-[#e61a56] active:bg-[#d4154d] text-white text-[10px] font-round-bold font-black uppercase px-2.5 xs:px-3 min-h-[36px] py-1.5 rounded-full flex items-center gap-1 shadow-[0_0_10px_rgba(230,26,86,0.6)] cursor-pointer touch-manipulation"
           >
             <span>UNSTOP</span>
             <ArrowUpRight className="w-3 h-3 stroke-[3]" />
-          </a>
+          </button>
 
           <AudioToggle />
 
           <button
             type="button"
-            onClick={() => setMobileMenuOpen(true)}
-            className="w-9 h-9 flex items-center justify-center rounded-full bg-white/10 text-white border border-white/15 cursor-pointer"
-            aria-label="Open mobile menu"
+            onClick={() => setMobileMenuOpen((prev) => !prev)}
+            aria-expanded={mobileMenuOpen}
+            aria-controls="mobile-nav-drawer"
+            className="min-w-[38px] min-h-[38px] p-2 rounded-full bg-white/10 active:bg-white/25 text-white border border-white/15 flex items-center justify-center cursor-pointer touch-manipulation"
+            aria-label={mobileMenuOpen ? "Close mobile menu" : "Open mobile menu"}
           >
-            <Menu className="w-4 h-4" />
+            {mobileMenuOpen ? <X className="w-4 h-4" /> : <Menu className="w-4 h-4" />}
           </button>
         </div>
       </div>
@@ -359,71 +413,81 @@ const NavBar = ({ onOpenRegister }) => {
 
       {/* ─────────────────────────────────────────────────────────────
           MOBILE FULL-SCREEN GLASS DRAWER (FOR PHONES & TOUCH SCREENS)
+          Portaled to document.body so GSAP pin-spacers inside <main> can never break DOM reconciliation.
       ───────────────────────────────────────────────────────────── */}
-      {mobileMenuOpen && (
-        <div className="fixed inset-0 z-[120] md:hidden overflow-y-auto overscroll-contain bg-black/90 backdrop-blur-2xl animate-in fade-in duration-300">
-          <div className="min-h-full flex flex-col justify-center px-6 pt-16 pb-10 relative">
+      {mobileMenuOpen &&
+        typeof document !== "undefined" &&
+        createPortal(
+          <div
+            id="mobile-nav-drawer"
+            role="dialog"
+            aria-modal="true"
+            aria-label="Mobile navigation menu"
+            className="fixed inset-0 z-[150] md:hidden overflow-y-auto overscroll-contain bg-[#07060d]/96 backdrop-blur-xl px-6 pt-16 pb-10"
+          >
             <button
               type="button"
               onClick={() => setMobileMenuOpen(false)}
-              className="fixed top-4 right-4 z-10 w-11 h-11 flex items-center justify-center rounded-full bg-white/10 text-gray-200 hover:text-white cursor-pointer border border-white/15"
               aria-label="Close mobile menu"
+              className="fixed top-4 right-4 z-[160] min-w-[44px] min-h-[44px] flex items-center justify-center rounded-full bg-white/10 active:bg-white/25 border border-white/20 text-white cursor-pointer touch-manipulation"
             >
               <X className="w-6 h-6" />
             </button>
 
-          {/* Hack With India BVUDET Navi Mumbai Official Logo & Title */}
-          <div className="mb-6 pb-4 border-b border-white/10 flex flex-col items-center text-center">
-            <div className="w-20 h-20 rounded-full overflow-hidden shadow-[0_0_25px_rgba(230,26,86,0.7)] mb-3 flex items-center justify-center">
-              <img
-                src="/images/hackwithindia-bvudet-logo.png"
-                alt="Hack With India - BVUDET Navi Mumbai"
-                className="w-full h-full object-cover rounded-full"
-              />
+            <div className="min-h-full flex flex-col justify-center max-w-sm mx-auto py-4">
+              {/* Hack With India BVUDET Navi Mumbai Official Logo & Title */}
+              <div className="mb-5 pb-4 border-b border-white/10 flex flex-col items-center text-center">
+                <div className="w-16 h-16 sm:w-20 sm:h-20 rounded-full overflow-hidden shadow-[0_0_25px_rgba(230,26,86,0.7)] mb-3 flex items-center justify-center">
+                  <img
+                    src="/images/hackwithindia-bvudet-logo.png"
+                    alt="Hack With India - BVUDET Navi Mumbai"
+                    className="w-full h-full object-cover rounded-full"
+                  />
+                </div>
+                <span className="text-sm font-round-bold font-black uppercase tracking-wider text-white">
+                  HACK WITH INDIA
+                </span>
+                <span className="text-[11px] uppercase tracking-widest text-[#ff2a6d] font-black mt-1">
+                  BVUDET NAVI MUMBAI • HACK WITH MUMBAI 4.0
+                </span>
+              </div>
+
+              <nav aria-label="Mobile Navigation Links" className="space-y-2 mb-6 text-center">
+                {[...leftLinks, ...rightLinks].map((l) => (
+                  <a
+                    key={l.label}
+                    href={l.href}
+                    onClick={(e) => handleLinkClick(e, l.href)}
+                    className="block text-xl sm:text-2xl font-round-bold font-black text-white active:text-pink hover:text-pink uppercase py-2.5 border-b border-white/10 transition-colors text-center touch-manipulation"
+                  >
+                    {l.label}
+                  </a>
+                ))}
+              </nav>
+
+              <div className="space-y-3">
+                <button
+                  type="button"
+                  onClick={() => {
+                    setMobileMenuOpen(false);
+                    onOpenRegister?.("team");
+                  }}
+                  className="w-full bg-[#e61a56] hover:bg-[#d4154d] text-white font-round-bold font-black text-sm uppercase tracking-wider py-3.5 rounded-full text-center cursor-pointer shadow-[0_0_20px_rgba(230,26,86,0.6)] border border-white/20 touch-manipulation"
+                >
+                  REGISTER SQUAD ON UNSTOP ↗
+                </button>
+              </div>
+
+              <div className="mt-6 text-center">
+                <p className="text-[11px] text-neutral-400 font-bold uppercase tracking-widest">
+                  ORGANISED BY HACK WITH INDIA • BVUDET NAVI MUMBAI
+                </p>
+              </div>
             </div>
-            <span className="text-sm font-round-bold font-black uppercase tracking-wider text-white">
-              HACK WITH INDIA
-            </span>
-            <span className="text-xs uppercase tracking-widest text-[#ff2a6d] font-black mt-1">
-              BVUDET NAVI MUMBAI • HACK WITH MUMBAI 4.0
-            </span>
-          </div>
-
-          <div className="space-y-3 mb-8 text-center">
-            {[...leftLinks, ...rightLinks].map((l) => (
-              <a
-                key={l.label}
-                href={l.href}
-                onClick={(e) => handleLinkClick(e, l.href)}
-                className="block text-2xl font-round-bold font-black text-white hover:text-pink uppercase py-2 border-b border-white/5 transition-colors text-center"
-              >
-                {l.label}
-              </a>
-            ))}
-          </div>
-
-          <div className="space-y-3">
-            <button
-              type="button"
-              onClick={() => {
-                setMobileMenuOpen(false);
-                onOpenRegister?.("team");
-              }}
-              className="w-full bg-[#e61a56] hover:bg-[#d4154d] text-white font-round-bold font-black text-sm uppercase tracking-wider py-3.5 rounded-full text-center cursor-pointer shadow-[0_0_20px_rgba(230,26,86,0.6)] border border-white/20"
-            >
-              REGISTER SQUAD ON UNSTOP ↗
-            </button>
-          </div>
-
-            <div className="mt-8 text-center">
-              <p className="text-xs text-neutral-400 font-bold uppercase tracking-widest">
-                ORGANISED BY HACK WITH INDIA • BVUDET NAVI MUMBAI
-              </p>
-            </div>
-          </div>
-        </div>
-      )}
-    </>
+          </div>,
+          document.body
+        )}
+    </div>
   );
 };
 

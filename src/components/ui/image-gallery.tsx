@@ -829,7 +829,7 @@ export function VektorLabGallery({
 
     let W = Math.max(1, stage.clientWidth);
     let H = Math.max(1, stage.clientHeight);
-    let dpr = Math.min(window.devicePixelRatio || 1, 2);
+    let dpr = Math.min(window.devicePixelRatio || 1, W < 768 ? 1.25 : 2);
 
     let layout = getLayoutMetrics(W);
     pitchRef.current = layout.pitch;
@@ -839,7 +839,7 @@ export function VektorLabGallery({
     try {
       renderer = new THREE.WebGLRenderer({
         canvas,
-        antialias: true,
+        antialias: W >= 768,
         alpha: false,
         powerPreference: "high-performance",
       });
@@ -1091,7 +1091,7 @@ export function VektorLabGallery({
     const handleResize = () => {
       W = Math.max(1, stage.clientWidth);
       H = Math.max(1, stage.clientHeight);
-      dpr = Math.min(window.devicePixelRatio || 1, 2);
+      dpr = Math.min(window.devicePixelRatio || 1, W < 768 ? 1.25 : 2);
       layout = getLayoutMetrics(W);
       pitchRef.current = layout.pitch;
       span = totalCards * layout.pitch;

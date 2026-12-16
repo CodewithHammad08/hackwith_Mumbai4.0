@@ -2,11 +2,17 @@ import React, { useEffect, useRef, useState } from "react";
 import { ChevronDown, ChevronUp, Rotate3D, Sparkles } from "lucide-react";
 import type { DomainItem } from "./domain-3d-card";
 
+export interface Domain3DOrbitController {
+  setScrollProgress: (val: number | null) => void;
+}
+
 export interface Domain3DOrbitProps {
   domains: DomainItem[];
   activeIndex: number;
   /** Optional continuous progress (0 .. domains.length - 1) driven by GSAP ScrollTrigger */
   scrollOrbitProgress?: number | null;
+  /** Zero-rerender imperative controller ref for scroll-driven orbit ticks */
+  controllerRef?: React.MutableRefObject<Domain3DOrbitController | null>;
   onSelectIndex?: (index: number) => void;
 }
 
@@ -21,50 +27,79 @@ export const Domain3DOrbit: React.FC<Domain3DOrbitProps> = ({
   domains,
   activeIndex,
   scrollOrbitProgress = null,
+  controllerRef,
   onSelectIndex,
 }) => {
   const cardCount = domains.length;
   const containerRef = useRef<HTMLDivElement | null>(null);
   const cardsRefs = useRef<(HTMLDivElement | null)[]>([]);
   const frameId = useRef<number>(0);
+  const isVisibleRef = useRef<boolean>(true);
+  const scheduleLoopRef = useRef<(() => void) | null>(null);
+  const hasScrollControlRef = useRef<boolean>(false);
 
   const progress = useRef<number>(activeIndex);
   const targetProgress = useRef<number>(activeIndex);
   const mouse = useRef({ x: 0, y: 0, targetX: 0, targetY: 0 });
   const touchStartY = useRef<number | null>(null);
 
-  const [metrics, setMetrics] = useState({ cardW: 450, cardH: 282 });
+  const [metrics, setMetrics] = useState({ cardW: 450, cardH: 282, isMobile: false });
 
-  // Sync continuous scroll-driven progress when active
+  // Imperative zero-rerender controller for ScrollTrigger updates
+  useEffect(() => {
+    if (!controllerRef) return;
+    controllerRef.current = {
+      setScrollProgress: (val: number | null) => {
+        if (val !== null && Number.isFinite(val)) {
+          hasScrollControlRef.current = true;
+          targetProgress.current = val;
+          scheduleLoopRef.current?.();
+        } else {
+          hasScrollControlRef.current = false;
+        }
+      },
+    };
+    return () => {
+      controllerRef.current = null;
+    };
+  }, [controllerRef]);
+
+  // Sync continuous scroll-driven progress when active via prop
   useEffect(() => {
     if (scrollOrbitProgress !== null && Number.isFinite(scrollOrbitProgress)) {
+      hasScrollControlRef.current = true;
       targetProgress.current = scrollOrbitProgress;
+      scheduleLoopRef.current?.();
+    } else {
+      hasScrollControlRef.current = false;
     }
   }, [scrollOrbitProgress]);
 
   // Snap smoothly along shortest path when activeIndex is chosen via button/filter/pill
   useEffect(() => {
-    if (cardCount === 0 || scrollOrbitProgress !== null) return;
+    if (cardCount === 0 || scrollOrbitProgress !== null || hasScrollControlRef.current) return;
     const currentWrapped =
       ((targetProgress.current % cardCount) + cardCount) % cardCount;
     let delta = activeIndex - currentWrapped;
     if (delta > cardCount / 2) delta -= cardCount;
     if (delta < -cardCount / 2) delta += cardCount;
     targetProgress.current += delta;
+    scheduleLoopRef.current?.();
   }, [activeIndex, cardCount, scrollOrbitProgress]);
 
   useEffect(() => {
     const handleResize = () => {
       const w = containerRef.current?.clientWidth || window.innerWidth;
-      const h = containerRef.current?.clientHeight || window.innerHeight * 0.68;
+      const h = containerRef.current?.clientHeight || window.innerHeight * 0.7;
+      const isMobile = window.innerWidth < 768;
       const isNarrow = w < 640;
-      const byWidth = isNarrow ? Math.round(w * 0.88) : Math.round(w * 0.52);
+      const byWidth = Math.round(w * (isNarrow ? 0.88 : isMobile ? 0.8 : 0.52));
       const byHeight = Math.round(h * 0.72);
       const cardW = isNarrow
         ? Math.min(390, Math.max(274, byWidth))
         : Math.min(540, Math.max(280, Math.min(byWidth, byHeight)));
       const cardH = Math.round(cardW / (isNarrow ? 1.38 : 1.62));
-      setMetrics({ cardW, cardH });
+      setMetrics({ cardW, cardH, isMobile });
     };
     handleResize();
     window.addEventListener("resize", handleResize);
@@ -75,17 +110,20 @@ export const Domain3DOrbit: React.FC<Domain3DOrbitProps> = ({
     const el = containerRef.current;
     if (!el) return;
 
-    const onMouseMove = (e: MouseEvent) => {
+    const onPointerMove = (e: PointerEvent) => {
+      if (e.pointerType === "touch") return;
       const rect = el.getBoundingClientRect();
       const rx = ((e.clientX - rect.left) / rect.width - 0.5) * 2;
       const ry = ((e.clientY - rect.top) / rect.height - 0.5) * 2;
       mouse.current.targetX = Math.max(-1, Math.min(1, rx));
       mouse.current.targetY = Math.max(-1, Math.min(1, ry));
+      scheduleLoopRef.current?.();
     };
 
-    const onMouseLeave = () => {
+    const onPointerLeave = () => {
       mouse.current.targetX = 0;
       mouse.current.targetY = 0;
+      scheduleLoopRef.current?.();
     };
 
     const onTouchStart = (e: TouchEvent) => {
@@ -97,33 +135,41 @@ export const Domain3DOrbit: React.FC<Domain3DOrbitProps> = ({
       const dy = e.changedTouches[0].clientY - touchStartY.current;
       touchStartY.current = null;
       if (Math.abs(dy) > 28 && onSelectIndex && cardCount > 0) {
+        hasScrollControlRef.current = false;
         const dir = dy < 0 ? 1 : -1;
         onSelectIndex((activeIndex + dir + cardCount) % cardCount);
       }
     };
 
-    el.addEventListener("mousemove", onMouseMove);
-    el.addEventListener("mouseleave", onMouseLeave);
+    el.addEventListener("pointermove", onPointerMove);
+    el.addEventListener("pointerleave", onPointerLeave);
     el.addEventListener("touchstart", onTouchStart, { passive: true });
     el.addEventListener("touchend", onTouchEnd, { passive: true });
 
     return () => {
-      el.removeEventListener("mousemove", onMouseMove);
-      el.removeEventListener("mouseleave", onMouseLeave);
+      el.removeEventListener("pointermove", onPointerMove);
+      el.removeEventListener("pointerleave", onPointerLeave);
       el.removeEventListener("touchstart", onTouchStart);
       el.removeEventListener("touchend", onTouchEnd);
     };
   }, [activeIndex, cardCount, onSelectIndex]);
 
   useEffect(() => {
-    const renderLoop = () => {
-      progress.current += (targetProgress.current - progress.current) * 0.12;
-      mouse.current.x += (mouse.current.targetX - mouse.current.x) * 0.08;
-      mouse.current.y += (mouse.current.targetY - mouse.current.y) * 0.08;
+    const el = containerRef.current;
+    let isCancelled = false;
+
+    const renderFrame = () => {
+      const diffP = targetProgress.current - progress.current;
+      const diffMX = mouse.current.targetX - mouse.current.x;
+      const diffMY = mouse.current.targetY - mouse.current.y;
+
+      progress.current += Math.abs(diffP) < 0.0004 ? diffP : diffP * (metrics.isMobile ? 0.18 : 0.12);
+      mouse.current.x += Math.abs(diffMX) < 0.0004 ? diffMX : diffMX * 0.08;
+      mouse.current.y += Math.abs(diffMY) < 0.0004 ? diffMY : diffMY * 0.08;
 
       const cardEls = cardsRefs.current;
       const h = containerRef.current?.clientHeight || 580;
-      const { cardH } = metrics;
+      const { cardH, isMobile } = metrics;
       const virtualActiveIndex = progress.current;
 
       for (let i = 0; i < cardCount; i++) {
@@ -197,7 +243,7 @@ export const Domain3DOrbit: React.FC<Domain3DOrbitProps> = ({
             : Math.max(0, 1 - (absOffset - 1.65) / 1.05);
 
         const localCardRotation = -sign * rot;
-        const centerFactor = Math.max(0, 1 - absOffset);
+        const centerFactor = isMobile ? 0 : Math.max(0, 1 - absOffset);
         const activeTiltX = -mouse.current.y * 12 * centerFactor;
         const activeTiltY = mouse.current.x * 15 * centerFactor;
 
@@ -206,20 +252,66 @@ export const Domain3DOrbit: React.FC<Domain3DOrbitProps> = ({
 
         card.style.opacity = fade.toFixed(3);
         card.style.zIndex = Math.round(z + 400).toString();
-        card.style.transform = `translateY(${y.toFixed(2)}px) translateZ(${z.toFixed(2)}px) rotateX(${totalRotX.toFixed(2)}deg) rotateY(${totalRotY.toFixed(2)}deg) rotateZ(-2.5deg)`;
+        card.style.transform = `translate3d(0, ${y.toFixed(2)}px, ${z.toFixed(2)}px) rotateX(${totalRotX.toFixed(2)}deg) rotateY(${totalRotY.toFixed(2)}deg) rotateZ(-2.5deg)`;
       }
 
-      frameId.current = requestAnimationFrame(renderLoop);
+      const settled =
+        Math.abs(targetProgress.current - progress.current) < 0.0005 &&
+        Math.abs(mouse.current.targetX - mouse.current.x) < 0.0005 &&
+        Math.abs(mouse.current.targetY - mouse.current.y) < 0.0005;
+
+      if (!settled && isVisibleRef.current && !isCancelled) {
+        frameId.current = requestAnimationFrame(renderFrame);
+      } else {
+        frameId.current = 0;
+      }
     };
 
-    frameId.current = requestAnimationFrame(renderLoop);
-    return () => cancelAnimationFrame(frameId.current);
+    const scheduleLoop = () => {
+      if (isCancelled || !isVisibleRef.current || frameId.current !== 0) return;
+      frameId.current = requestAnimationFrame(renderFrame);
+    };
+    scheduleLoopRef.current = scheduleLoop;
+
+    let io: IntersectionObserver | null = null;
+    if (el && typeof IntersectionObserver !== "undefined") {
+      io = new IntersectionObserver(
+        ([entry]) => {
+          isVisibleRef.current = entry.isIntersecting;
+          if (entry.isIntersecting) {
+            scheduleLoop();
+          } else if (frameId.current) {
+            cancelAnimationFrame(frameId.current);
+            frameId.current = 0;
+          }
+        },
+        { rootMargin: "200px 0px" }
+      );
+      io.observe(el);
+    }
+
+    // Paint initial frame synchronously, then sleep until interaction/scroll
+    renderFrame();
+
+    return () => {
+      isCancelled = true;
+      scheduleLoopRef.current = null;
+      io?.disconnect();
+      if (frameId.current) {
+        cancelAnimationFrame(frameId.current);
+        frameId.current = 0;
+      }
+    };
   }, [metrics, cardCount]);
 
-  const thicknessLayers = [-1.6, -0.8, 0, 0.8, 1.6];
+  // On mobile, skip intermediate 3D thickness layers so GPU handles 2 planes per card instead of 5
+  const thicknessLayers = metrics.isMobile
+    ? [-1.6, 1.6]
+    : [-1.6, -0.8, 0, 0.8, 1.6];
 
   const handleStep = (dir: number) => {
     if (!onSelectIndex || cardCount === 0) return;
+    hasScrollControlRef.current = false;
     onSelectIndex((activeIndex + dir + cardCount) % cardCount);
   };
 
@@ -227,9 +319,9 @@ export const Domain3DOrbit: React.FC<Domain3DOrbitProps> = ({
     <div className="relative w-full overflow-visible">
       {/* Floating Top HUD Controls (no outer box container) */}
       <div className="relative z-30 max-w-5xl mx-auto flex items-center justify-between px-3 sm:px-6 mb-2 gap-2">
-        <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-black/45 border border-white/15 backdrop-blur-md font-mono text-[10px] sm:text-xs font-bold uppercase tracking-[0.16em] sm:tracking-[0.2em] text-[#ffd23f] shadow-lg min-w-0">
+        <div className="inline-flex items-center gap-2 px-3 sm:px-3.5 py-1.5 rounded-full bg-black/75 md:bg-black/45 border border-white/15 md:backdrop-blur-md font-mono text-[10px] sm:text-xs font-bold uppercase tracking-[0.16em] sm:tracking-[0.2em] text-[#ffd23f] shadow-lg min-w-0">
           <Rotate3D className="w-4 h-4 text-[#ff3d8b] shrink-0" />
-          <span className="truncate">3D ORBIT // {domains[activeIndex]?.number}</span>
+          <span className="truncate">3D MISSION ORBIT // {domains[activeIndex]?.number}</span>
         </div>
 
         <div className="flex items-center gap-2 shrink-0">
@@ -237,7 +329,7 @@ export const Domain3DOrbit: React.FC<Domain3DOrbitProps> = ({
             type="button"
             onClick={() => handleStep(-1)}
             aria-label="Previous Domain"
-            className="min-w-[40px] min-h-[40px] px-3 sm:px-3.5 py-2 rounded-full bg-black/45 hover:bg-[#e63946] border border-white/15 backdrop-blur-md text-white font-mono text-[10px] font-bold uppercase inline-flex items-center justify-center gap-1 cursor-pointer transition-colors shadow-lg"
+            className="min-w-[40px] min-h-[40px] px-3 sm:px-3.5 py-2 rounded-full bg-black/75 md:bg-black/45 hover:bg-[#e63946] border border-white/15 md:backdrop-blur-md text-white font-mono text-[10px] font-bold uppercase inline-flex items-center justify-center gap-1 cursor-pointer transition-colors shadow-lg touch-manipulation"
           >
             <ChevronUp className="w-4 h-4 sm:w-3.5 sm:h-3.5" />
             <span className="hidden sm:inline">PREV</span>
@@ -246,7 +338,7 @@ export const Domain3DOrbit: React.FC<Domain3DOrbitProps> = ({
             type="button"
             onClick={() => handleStep(1)}
             aria-label="Next Domain"
-            className="min-w-[40px] min-h-[40px] px-3 sm:px-3.5 py-2 rounded-full bg-black/45 hover:bg-[#e63946] border border-white/15 backdrop-blur-md text-white font-mono text-[10px] font-bold uppercase inline-flex items-center justify-center gap-1 cursor-pointer transition-colors shadow-lg"
+            className="min-w-[40px] min-h-[40px] px-3 sm:px-3.5 py-2 rounded-full bg-black/75 md:bg-black/45 hover:bg-[#e63946] border border-white/15 md:backdrop-blur-md text-white font-mono text-[10px] font-bold uppercase inline-flex items-center justify-center gap-1 cursor-pointer transition-colors shadow-lg touch-manipulation"
           >
             <ChevronDown className="w-4 h-4 sm:w-3.5 sm:h-3.5" />
             <span className="hidden sm:inline">NEXT</span>
@@ -425,10 +517,10 @@ export const Domain3DOrbit: React.FC<Domain3DOrbitProps> = ({
               key={d.id}
               type="button"
               onClick={() => onSelectIndex?.(idx)}
-              className={`min-h-[36px] sm:min-h-0 px-3 py-1.5 sm:py-1 rounded-full font-mono text-[10px] font-bold uppercase tracking-wider transition-all cursor-pointer border backdrop-blur-md ${
+              className={`min-h-[36px] sm:min-h-0 px-3 py-1.5 sm:py-1 rounded-full font-mono text-[10px] font-bold uppercase tracking-wider transition-all cursor-pointer border md:backdrop-blur-md touch-manipulation ${
                 isCurrent
                   ? "bg-[#ffd23f] text-black border-black shadow-[3px_3px_0px_#e63946] scale-105"
-                  : "bg-black/45 text-zinc-300 border-white/15 hover:text-white hover:border-white/40"
+                  : "bg-black/75 md:bg-black/45 text-zinc-300 border-white/15 hover:text-white hover:border-white/40"
               }`}
             >
               {d.number.replace("DOMAIN ", "D")} • {d.category}

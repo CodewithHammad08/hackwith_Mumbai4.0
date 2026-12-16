@@ -46,7 +46,7 @@ const RegisterModal = ({ isOpen, onClose }) => {
         teamSize: formData.teamSize,
         track: formData.track,
         college: formData.college || "National Tech Institute",
-        date: "24-25 September 2026",
+        date: "27 February 2027",
         issuedAt: new Date().toLocaleDateString(),
       });
       setIsSubmitting(false);
@@ -473,7 +473,7 @@ const RegisterModal = ({ isOpen, onClose }) => {
 
                 <div className="pt-3 border-t-2 border-dashed border-black/40 flex items-center justify-between text-[11px] font-bold">
                   <div>
-                    <span>Event Date: <strong>24-25 September 2026</strong></span>
+                    <span>Event Date: <strong>27 February 2027</strong></span>
                     <br />
                     <span>Duration: <strong>36 Hours Non-Stop</strong></span>
                   </div>
