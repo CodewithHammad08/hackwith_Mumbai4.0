@@ -60,10 +60,10 @@ const TimelinePoster = memo(({
 
   const impactCornerClass =
     theme.impactPos === "top-right"
-      ? "-top-3 -right-3"
+      ? "-top-7 -right-3 md:-top-8 md:-right-4"
       : theme.impactPos === "top-center"
-      ? "-top-4 left-1/2 -translate-x-1/2"
-      : "-top-3 -left-3";
+      ? "-top-8 left-1/2 -translate-x-1/2 md:-top-9"
+      : "-top-7 -left-3 md:-top-8 md:-left-4";
 
   const tapeClass =
     theme.tapePos === "top-right"
@@ -79,7 +79,7 @@ const TimelinePoster = memo(({
       {/* Persistent concrete bullet hole & radial cracks behind poster corner */}
       <div
         ref={crackRef}
-        className={`absolute ${impactCornerClass} w-16 h-16 md:w-20 md:h-20 z-30 pointer-events-none opacity-0`}
+        className={`absolute ${impactCornerClass} w-14 h-14 md:w-16 md:h-16 z-30 pointer-events-none opacity-0`}
       >
         <BulletCraterSvg accent={theme.accent} isFinale={theme.isFinale} />
       </div>
@@ -136,7 +136,7 @@ const TimelinePoster = memo(({
               ? "0 22px 46px -10px rgba(0,0,0,0.95), 0 0 28px rgba(255,46,136,0.28), inset 0 0 26px rgba(0,0,0,0.55)"
               : "0 18px 34px -8px rgba(0,0,0,0.9), 0 4px 10px rgba(0,0,0,0.75), inset 0 0 22px rgba(0,0,0,0.42)",
           }}
-          className="relative overflow-hidden px-4 py-3 sm:px-5 sm:py-3.5"
+          className="relative overflow-hidden px-4 pt-4 pb-3 sm:px-5 sm:pt-4.5 sm:pb-3.5"
         >
           {/* Printed ink halftone & paper texture overlay */}
           <div

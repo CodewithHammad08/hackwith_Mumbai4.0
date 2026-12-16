@@ -180,6 +180,9 @@ const Timeline = () => {
     const introCtx = introCanvas
       ? introCanvas.getContext("2d", { alpha: false, desynchronized: true })
       : null;
+    const fgCanvas =
+      typeof document !== "undefined" ? document.createElement("canvas") : null;
+    const fgCtx = fgCanvas ? fgCanvas.getContext("2d") : null;
     let introCW = 0;
     let introCH = 0;
     let currentFrameFloat = 0;
@@ -229,54 +232,79 @@ const Timeline = () => {
       let offsetY = 0;
 
       // Desktop / landscape: exact object-cover + objectPosition: "50% 42%" parity.
-      // Mobile portrait (< 1.0 aspect): frame 16:9 shot cleanly (x: 13.5%..86.5%, y: 2%..98%)
-      // so both oversized pink guns, magazines and character remain 100% visible inside narrow screens.
+      // Mobile portrait (< 1.0 aspect): strip baked-in black letterbox bars (y: 7.2%..92.8%),
+      // softly extend full-bleed atmospheric sky/road behind, and keep CJ + both oversized pink
+      // guns crisp and 100% visible across narrow portrait viewports.
       if (canvasAspect < 1.0) {
-        const bgGrad = introCtx.createRadialGradient(
-          introCW * 0.5,
-          introCH * 0.48,
-          introCW * 0.12,
-          introCW * 0.5,
-          introCH * 0.5,
-          introCH * 0.7
-        );
-        bgGrad.addColorStop(0, "#1c0e28");
-        bgGrad.addColorStop(0.55, "#0d0815");
-        bgGrad.addColorStop(1, "#06050b");
-        introCtx.fillStyle = bgGrad;
-        introCtx.fillRect(0, 0, introCW, introCH);
-
-        const sx = img.naturalWidth * 0.135;
-        const sw = img.naturalWidth * 0.73;
-        const sy = img.naturalHeight * 0.02;
-        const sh = img.naturalHeight * 0.96;
+        const sy = img.naturalHeight * 0.072;
+        const sh = img.naturalHeight * 0.856;
+        const frameRatio = rounded / Math.max(1, INTRO_FRAME_COUNT - 1);
+        const swPct = 0.58 + 0.1 * frameRatio;
+        const sx = img.naturalWidth * ((1 - swPct) * 0.5);
+        const sw = img.naturalWidth * swPct;
         const croppedAspect = sw / sh;
 
         drawW = introCW;
-        drawH = Math.min(introCH * 0.78, introCW / croppedAspect);
+        drawH = Math.min(introCH * 0.72, introCW / croppedAspect);
         offsetX = 0;
-        offsetY = (introCH - drawH) * 0.48;
+        offsetY = (introCH - drawH) * 0.47;
 
-        introCtx.drawImage(img, sx, sy, sw, sh, offsetX, offsetY, drawW, drawH);
+        introCtx.fillStyle = "#09060f";
+        introCtx.fillRect(0, 0, introCW, introCH);
 
-        // Soft vertical feather into Vice City twilight backdrop
-        const fadeH = Math.max(24, drawH * 0.14);
-        const topGrad = introCtx.createLinearGradient(0, offsetY, 0, offsetY + fadeH);
-        topGrad.addColorStop(0, "#0b0712");
-        topGrad.addColorStop(1, "rgba(11,7,18,0)");
-        introCtx.fillStyle = topGrad;
-        introCtx.fillRect(0, offsetY - 1, introCW, fadeH + 2);
+        // 1) Color-matched Miami dusk sky-to-asphalt backdrop behind feathered shot (zero pixel smear or box edges)
+        const backdropGrad = introCtx.createLinearGradient(0, 0, 0, introCH);
+        const fireTint = Math.max(0, (frameRatio - 0.55) / 0.45);
+        const topSky = fireTint > 0.05 ? `rgba(${Math.round(48 + 90 * fireTint)}, ${Math.round(42 + 40 * fireTint)}, 38, 1)` : "#252420";
+        backdropGrad.addColorStop(0, "#09060e");
+        backdropGrad.addColorStop(0.22, topSky);
+        backdropGrad.addColorStop(0.55, "#19131d");
+        backdropGrad.addColorStop(0.82, "#100b16");
+        backdropGrad.addColorStop(1, "#07050b");
+        introCtx.fillStyle = backdropGrad;
+        introCtx.fillRect(0, 0, introCW, introCH);
 
-        const botGrad = introCtx.createLinearGradient(
-          0,
-          offsetY + drawH - fadeH,
-          0,
-          offsetY + drawH
+        // Soft warm ambient glow behind the action area
+        const ambGlow = introCtx.createRadialGradient(
+          introCW * 0.5,
+          offsetY + drawH * 0.48,
+          drawW * 0.08,
+          introCW * 0.5,
+          offsetY + drawH * 0.5,
+          drawW * 0.85
         );
-        botGrad.addColorStop(0, "rgba(11,7,18,0)");
-        botGrad.addColorStop(1, "#0b0712");
-        introCtx.fillStyle = botGrad;
-        introCtx.fillRect(0, offsetY + drawH - fadeH, introCW, fadeH + 2);
+        ambGlow.addColorStop(0, fireTint > 0.05 ? `rgba(255, 165, 85, ${(0.28 * fireTint).toFixed(2)})` : "rgba(180, 155, 110, 0.14)");
+        ambGlow.addColorStop(0.6, "rgba(180, 45, 115, 0.09)");
+        ambGlow.addColorStop(1, "rgba(7, 5, 11, 0)");
+        introCtx.fillStyle = ambGlow;
+        introCtx.fillRect(0, 0, introCW, introCH);
+
+        // 2) Crisp center character & dual pink guns, smoothly feathered into the backdrop
+        if (fgCanvas && fgCtx) {
+          const curDpr = introCW > 0 ? introCanvas.width / introCW : 1;
+          const fw = Math.max(1, Math.round(drawW * curDpr));
+          const fh = Math.max(1, Math.round(drawH * curDpr));
+          if (fgCanvas.width !== fw || fgCanvas.height !== fh) {
+            fgCanvas.width = fw;
+            fgCanvas.height = fh;
+          }
+          fgCtx.globalCompositeOperation = "source-over";
+          fgCtx.clearRect(0, 0, fw, fh);
+          fgCtx.drawImage(img, sx, sy, sw, sh, 0, 0, fw, fh);
+          fgCtx.globalCompositeOperation = "destination-in";
+          const maskGrad = fgCtx.createLinearGradient(0, 0, 0, fh);
+          maskGrad.addColorStop(0, "rgba(0,0,0,0)");
+          maskGrad.addColorStop(0.18, "rgba(0,0,0,1)");
+          maskGrad.addColorStop(0.82, "rgba(0,0,0,1)");
+          maskGrad.addColorStop(1, "rgba(0,0,0,0)");
+          fgCtx.fillStyle = maskGrad;
+          fgCtx.fillRect(0, 0, fw, fh);
+          fgCtx.globalCompositeOperation = "source-over";
+
+          introCtx.drawImage(fgCanvas, offsetX, offsetY, drawW, drawH);
+        } else {
+          introCtx.drawImage(img, sx, sy, sw, sh, offsetX, offsetY, drawW, drawH);
+        }
       } else {
         if (imgAspect > canvasAspect) {
           drawH = introCH;

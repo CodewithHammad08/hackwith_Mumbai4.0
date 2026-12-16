@@ -665,26 +665,26 @@ const Domains = () => {
       {/* ── Scrollable GTA Los Santos Sunset Muscle Car Backdrop (z-0, behind CarReveal z-40) ── */}
       <div
         ref={bgWrapRef}
-        className="absolute top-0 left-0 right-0 h-[66dvh] min-h-[460px] md:h-[110dvh] md:min-h-[680px] z-0 pointer-events-none select-none overflow-hidden"
+        className="absolute top-0 left-0 right-0 h-[110dvh] min-h-[680px] z-0 pointer-events-none select-none overflow-hidden"
         aria-hidden="true"
       >
         <img
           ref={bgImgRef}
           src="/images/domains-bg.jpg"
           alt=""
-          className="w-full h-full object-cover object-[38%_55%] md:object-[50%_58%] will-change-transform"
+          className="w-full h-full object-cover object-[38%_58%] md:object-[50%_58%] will-change-transform"
           draggable="false"
         />
-        {/* Subtle golden-sunset vignette + top/bottom edge blends without hiding the car on mobile */}
+        {/* Subtle golden-sunset vignette + top/bottom edge blends without blurring the car */}
         <div
-          className="absolute inset-0 opacity-60 md:opacity-100"
+          className="absolute inset-0"
           style={{
             background:
               "linear-gradient(180deg, rgba(11,9,20,0.82) 0%, rgba(11,9,20,0.34) 24%, rgba(11,9,20,0.42) 72%, rgba(11,9,20,0.9) 100%)",
           }}
         />
         <div
-          className="hidden md:block absolute inset-0"
+          className="absolute inset-0"
           style={{
             background:
               "radial-gradient(ellipse at 54% 48%, rgba(255,170,70,0.08) 0%, rgba(11,9,20,0.52) 82%)",
@@ -906,7 +906,7 @@ const Domains = () => {
         {/* 6. 3D Extruded Headline & Elevated Domain Preview Cards (Zero Overlap with Car or Mobile HUD) */}
         <div
           ref={headlineRef}
-          className="absolute top-[18%] sm:top-[7%] left-0 right-0 z-30 flex flex-col items-center text-center px-4 opacity-0"
+          className="absolute top-[17%] sm:top-[7%] left-0 right-0 z-30 flex flex-col items-center text-center px-4 opacity-0"
           style={{ perspective: "900px" }}
         >
           <div className="inline-block mb-2">
