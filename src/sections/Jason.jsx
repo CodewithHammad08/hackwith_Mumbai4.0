@@ -125,8 +125,8 @@ const Jason = () => {
         </div>
       </div>
 
-      {/* Right Column Images (Preserving layout with desktop parallax & stacked mobile spacing) */}
-      <div className="space-y-5 mt-6 lg:mt-96 img-box z-10 w-full lg:w-auto">
+      {/* Right Column Images (Preserving desktop layout; balanced mobile spacing with zero overlap) */}
+      <div className="space-y-6 lg:space-y-5 mt-0 lg:mt-96 img-box z-10 w-full lg:w-auto">
         <div className="jason-1">
           <img src="/images/hwi-about-1.jpg" alt="Hack With Mumbai 2.0 Builders Community" />
         </div>

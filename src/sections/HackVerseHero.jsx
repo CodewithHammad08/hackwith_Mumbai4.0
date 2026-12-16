@@ -36,9 +36,12 @@ const HackVerseHero = ({ onOpenRegister }) => {
   }, []);
 
   return (
-    <section id="hackverse-hero" className="relative z-30 w-full pt-24 pb-16 sm:pt-20 sm:pb-16 md:py-24 px-4 sm:px-6 md:px-12 lg:px-16 overflow-hidden bg-[#07060f] md:bg-transparent">
+    <section
+      id="hackverse-hero"
+      className="relative z-30 w-full min-h-[100svh] md:min-h-0 flex flex-col justify-center md:block pt-24 pb-10 sm:pt-24 sm:pb-14 md:py-24 px-4 sm:px-6 md:px-12 lg:px-16 overflow-hidden bg-[#07060f] md:bg-transparent"
+    >
       
-      {/* Full-section background video with mobile portrait framing, poster & readability scrim */}
+      {/* Existing 16:9 background video — responsive portrait object-position & subtle overscan scale remove baked-in letterbox edges without changing desktop */}
       <div className="hackverse-bg-video-wrapper absolute inset-0 size-full pointer-events-none overflow-hidden select-none z-0">
         <video
           autoPlay
@@ -47,20 +50,20 @@ const HackVerseHero = ({ onOpenRegister }) => {
           playsInline
           preload="auto"
           poster="/images/posters/hackverse-poster.webp"
-          className="w-full h-full object-cover object-[44%_22%] md:object-center"
+          className="w-full h-full object-cover origin-center scale-[1.16] min-[430px]:scale-[1.12] sm:scale-[1.10] lg:scale-100 object-[58%_22%] min-[390px]:object-[56%_22%] min-[430px]:object-[54%_22%] sm:object-[52%_24%] md:object-[54%_24%] lg:object-center will-change-transform"
           src="/videos/hackverse-bg.mp4"
         />
         <div
           aria-hidden="true"
-          className="md:hidden absolute inset-0 bg-gradient-to-r from-[#07060f]/82 via-[#07060f]/52 to-transparent"
+          className="md:hidden absolute inset-0 bg-gradient-to-r from-[#07060f]/82 via-[#07060f]/45 to-[#07060f]/15"
         />
         <div
           aria-hidden="true"
-          className="md:hidden absolute inset-0 bg-gradient-to-b from-[#07060f]/75 via-[#07060f]/45 to-[#07060f]/85"
+          className="md:hidden absolute inset-0 bg-gradient-to-b from-[#07060f]/75 via-[#07060f]/25 to-[#07060f]/82"
         />
       </div>
 
-      <div className="max-w-6xl mx-auto relative z-10">
+      <div className="max-w-6xl mx-auto w-full relative z-10">
         
         {/* Hero Content: Typography, Countdown & Actions */}
         <div className="max-w-3xl flex flex-col items-start text-left">
