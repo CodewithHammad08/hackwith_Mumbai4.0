@@ -1,7 +1,9 @@
-import { useState, useEffect } from "react";
+import { useState, useEffect, useRef } from "react";
 import { HACKATHON_DETAILS } from "../constants/hackathonData";
 
 const HackVerseHero = ({ onOpenRegister }) => {
+  const mainVideoRef = useRef(null);
+  const ambientVideoRef = useRef(null);
   // Live real-time countdown timer matching screenshot values
   const [timeLeft, setTimeLeft] = useState({
     days: "80",
@@ -35,31 +37,83 @@ const HackVerseHero = ({ onOpenRegister }) => {
     return () => clearInterval(timer);
   }, []);
 
+  // Keep mobile ambient blurred backdrop synced with foreground 16:9 video scene cuts
+  useEffect(() => {
+    const fg = mainVideoRef.current;
+    const bg = ambientVideoRef.current;
+    if (!fg || !bg || typeof window === "undefined") return;
+
+    const syncClock = () => {
+      if (window.innerWidth >= 768) return;
+      if (
+        bg.readyState >= 1 &&
+        fg.readyState >= 1 &&
+        Math.abs(bg.currentTime - fg.currentTime) > 0.35
+      ) {
+        bg.currentTime = fg.currentTime;
+      }
+      if (!fg.paused && bg.paused) {
+        bg.play().catch(() => {});
+      }
+    };
+
+    const syncInterval = setInterval(syncClock, 1000);
+    fg.addEventListener("loadeddata", syncClock);
+    fg.addEventListener("play", syncClock);
+    return () => {
+      clearInterval(syncInterval);
+      fg.removeEventListener("loadeddata", syncClock);
+      fg.removeEventListener("play", syncClock);
+    };
+  }, []);
+
   return (
     <section
       id="hackverse-hero"
       className="relative z-30 w-full min-h-[100svh] md:min-h-0 flex flex-col justify-center md:block pt-24 pb-10 sm:pt-24 sm:pb-14 md:py-24 px-4 sm:px-6 md:px-12 lg:px-16 overflow-hidden bg-[#07060f] md:bg-transparent"
     >
       
-      {/* Existing 16:9 background video — responsive portrait object-position & subtle overscan scale remove baked-in letterbox edges without changing desktop */}
+      {/* Dual-layer responsive video backdrop: mobile renders COMPLETE uncropped 16:9 video (object-contain) over blurred cover ambience; desktop stays unchanged */}
       <div className="hackverse-bg-video-wrapper absolute inset-0 size-full pointer-events-none overflow-hidden select-none z-0">
+        {/* Layer 1 (Mobile Only): Enlarged, blurred & darkened ambient backdrop of the same 16:9 video */}
         <video
+          ref={ambientVideoRef}
           autoPlay
           loop
           muted
           playsInline
           preload="auto"
+          aria-hidden="true"
           poster="/images/posters/hackverse-poster.webp"
-          className="w-full h-full object-cover origin-center scale-[1.16] min-[430px]:scale-[1.12] sm:scale-[1.10] lg:scale-100 object-[58%_22%] min-[390px]:object-[56%_22%] min-[430px]:object-[54%_22%] sm:object-[52%_24%] md:object-[54%_24%] lg:object-center will-change-transform"
+          className="md:hidden absolute inset-0 w-full h-full object-cover object-center scale-125 blur-2xl brightness-[0.42] contrast-110 opacity-85"
           src="/videos/hackverse-bg.mp4"
         />
+
+        {/* Ambient radial/vertical base darkening over blurred background before sharp foreground video */}
         <div
           aria-hidden="true"
-          className="md:hidden absolute inset-0 bg-gradient-to-r from-[#07060f]/82 via-[#07060f]/45 to-[#07060f]/15"
+          className="md:hidden absolute inset-0 bg-gradient-to-b from-[#07060f]/78 via-[#07060f]/28 to-[#07060f]/88"
         />
+
+        {/* Layer 2: Complete uncropped 16:9 video on mobile (object-contain, w-full centered); original full-bleed object-cover on desktop */}
+        <div className="absolute inset-0 flex items-center justify-center md:block">
+          <video
+            ref={mainVideoRef}
+            autoPlay
+            loop
+            muted
+            playsInline
+            preload="auto"
+            poster="/images/posters/hackverse-poster.webp"
+            className="w-full aspect-video md:aspect-auto md:h-full object-contain md:object-cover object-center max-md:[mask-image:linear-gradient(to_bottom,transparent_0%,black_9%,black_91%,transparent_100%)] max-md:[-webkit-mask-image:linear-gradient(to_bottom,transparent_0%,black_9%,black_91%,transparent_100%)]"
+            src="/videos/hackverse-bg.mp4"
+          />
+        </div>
+
+        {/* Layer 3 (Mobile Only): Subtle readability gradient above video & behind hero typography */}
         <div
           aria-hidden="true"
-          className="md:hidden absolute inset-0 bg-gradient-to-b from-[#07060f]/75 via-[#07060f]/25 to-[#07060f]/82"
+          className="md:hidden absolute inset-0 bg-gradient-to-b from-[#07060f]/70 via-[#07060f]/22 to-[#07060f]/80"
         />
       </div>
 
