@@ -406,7 +406,7 @@ export function GtaPrizePortals() {
         ref={arenaRef}
         onMouseMove={handleArenaMouseMove}
         onMouseLeave={handleArenaMouseLeave}
-        className="md:sticky md:top-0 md:min-h-dvh w-full py-16 md:py-12 px-4 sm:px-6 md:px-12 overflow-hidden flex flex-col justify-center"
+        className="md:sticky md:top-0 md:min-h-dvh w-full pt-24 pb-16 md:py-12 px-4 sm:px-6 md:px-12 overflow-hidden flex flex-col justify-center"
         style={{
           background:
             "radial-gradient(ellipse 85% 65% at 50% 58%, #14122a 0%, #090814 52%, #05040a 100%)",

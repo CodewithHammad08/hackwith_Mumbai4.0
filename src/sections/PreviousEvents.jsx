@@ -6,11 +6,11 @@ const PreviousEvents = ({ onOpenRegister }) => {
   return (
     <section
       id="past-events"
-      className="relative pt-20 md:pt-24 pb-0 px-0 z-30 overflow-x-clip bg-[#090812] border-t-2 border-black"
+      className="relative pt-24 md:pt-24 pb-0 px-0 z-30 overflow-x-clip bg-[#090812] border-t-2 border-black"
     >
       {/* Subtle Ambient Crimson Radial Glow */}
       <div
-        className="pointer-events-none absolute top-0 left-1/2 -translate-x-1/2 w-[720px] h-[520px] bg-[radial-gradient(circle,rgba(230,57,70,0.14)_0%,transparent_70%)]"
+        className="pointer-events-none absolute top-0 left-1/2 -translate-x-1/2 w-full max-w-[720px] h-[520px] bg-[radial-gradient(circle,rgba(230,57,70,0.14)_0%,transparent_70%)]"
         aria-hidden="true"
       />
 

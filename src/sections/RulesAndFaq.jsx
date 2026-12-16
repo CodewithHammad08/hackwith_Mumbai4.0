@@ -307,7 +307,7 @@ const RulesAndFaq = () => {
   return (
     <section
       id="rules"
-      className="relative py-16 md:py-24 z-30 overflow-hidden bg-[#07060b]"
+      className="relative pt-24 pb-16 md:py-24 z-30 overflow-hidden bg-[#07060b]"
     >
       {/* Subtle Ambient Orange-Pink-Purple Atmospheric Glows on Black Backdrop */}
       <div className="pointer-events-none absolute inset-0 z-0 overflow-hidden" aria-hidden="true">

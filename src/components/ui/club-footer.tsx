@@ -65,11 +65,11 @@ export const ClubFooter: React.FC<ClubFooterProps> = ({ onOpenRegister }) => {
       {/* Subtle Ambient GTA Crimson + Cyan Radial Lighting */}
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute -top-24 left-1/2 -translate-x-1/2 w-[900px] h-[420px] bg-[radial-gradient(ellipse_at_center,rgba(230,57,70,0.14)_0%,rgba(255,61,139,0.06)_40%,transparent_72%)]"
+        className="pointer-events-none absolute -top-24 left-1/2 -translate-x-1/2 w-full max-w-[900px] h-[420px] bg-[radial-gradient(ellipse_at_center,rgba(230,57,70,0.14)_0%,rgba(255,61,139,0.06)_40%,transparent_72%)]"
       />
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute bottom-0 right-0 w-[520px] h-[360px] bg-[radial-gradient(circle_at_bottom_right,rgba(5,217,232,0.07)_0%,transparent_65%)]"
+        className="pointer-events-none absolute bottom-0 right-0 w-full max-w-[520px] h-[360px] bg-[radial-gradient(circle_at_bottom_right,rgba(5,217,232,0.07)_0%,transparent_65%)]"
       />
 
       {/* ─────────────────────────────────────────────────────────────
@@ -78,7 +78,7 @@ export const ClubFooter: React.FC<ClubFooterProps> = ({ onOpenRegister }) => {
       <section
         id="organizers"
         aria-label="Chapter Organizers and Core Leadership"
-        className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 md:px-12 pt-16 sm:pt-24 pb-16 sm:pb-20"
+        className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 md:px-12 pt-24 sm:pt-24 pb-16 sm:pb-20"
       >
         <motion.div
           initial={{ opacity: 0, y: 24 }}
