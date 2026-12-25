@@ -171,9 +171,9 @@ export const OrganizerCard: React.FC<OrganizerCardProps> = ({
                   href={telHref}
                   aria-label={`Call ${organizer.name} at ${organizer.phone}`}
                   title={`Call ${organizer.phone}`}
-                  className="w-9 h-9 rounded-full bg-white/[0.04] hover:bg-[#05d9e8]/20 border border-white/15 hover:border-[#05d9e8]/60 text-zinc-300 hover:text-white flex items-center justify-center transition-colors"
+                  className="w-11 h-11 rounded-full bg-white/[0.04] hover:bg-[#05d9e8]/20 border border-white/15 hover:border-[#05d9e8]/60 text-zinc-300 hover:text-white flex items-center justify-center transition-colors shrink-0"
                 >
-                  <Phone className="w-3.5 h-3.5" />
+                  <Phone className="w-4 h-4" />
                 </a>
               )}
             </div>
@@ -182,7 +182,7 @@ export const OrganizerCard: React.FC<OrganizerCardProps> = ({
               <div className="flex items-center justify-center flex-wrap gap-x-1.5 font-mono text-[11px] tracking-wider text-zinc-400">
                 <a
                   href={telHref}
-                  className="hover:text-[#fff9cb] transition-colors"
+                  className="hover:text-[#fff9cb] transition-colors py-1"
                 >
                   {organizer.phone}
                 </a>
@@ -191,7 +191,7 @@ export const OrganizerCard: React.FC<OrganizerCardProps> = ({
                     <span className="text-zinc-600">/</span>
                     <a
                       href={altTelHref}
-                      className="hover:text-[#fff9cb] transition-colors"
+                      className="hover:text-[#fff9cb] transition-colors py-1"
                     >
                       {organizer.altPhone}
                     </a>

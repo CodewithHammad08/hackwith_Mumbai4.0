@@ -17,42 +17,59 @@ const Hero = () => {
     gsap.set('.overlay-logo', { opacity: 0, scale: 1 });
     gsap.set('.hwi-reveal-logo', { opacity: 0, scale: 0.72 });
 
-    // 2. Signature scroll-driven GTA zoom animation timeline
-    const tl = gsap.timeline({
-      scrollTrigger: {
-        trigger: '.hero-section',
-        start: 'top top',
-        scrub: 1.5,
-        end: '+=165%',
-        pin: true,
+    // 2. Signature scroll-driven GTA zoom animation timeline (snappier pin on mobile)
+    const mm = gsap.matchMedia();
+    mm.add(
+      {
+        isMobile: '(max-width: 767px)',
+        isDesktop: '(min-width: 768px)',
+      },
+      (context) => {
+        const { isMobile } = context.conditions;
+
+        const tl = gsap.timeline({
+          scrollTrigger: {
+            trigger: '.hero-section',
+            start: 'top top',
+            scrub: isMobile ? 0.9 : 1.5,
+            end: isMobile ? '+=110%' : '+=165%',
+            pin: true,
+          },
+        });
+
+        tl
+          // Step 1: Smoothly fade out title logo and teaser badge while subtly scaling the background
+          .to('.fade-out', { opacity: 0, duration: 0.5, ease: 'power1.inOut' })
+          .to('.scale-out', { scale: 1.06, duration: 1, ease: 'power1.inOut' }, '<')
+
+          // Step 2: Seamlessly crossfade into the masked GTA cutout layer
+          .to('.hero-base-cover', { opacity: 0, duration: 0.4, ease: 'power1.inOut' }, '<+=0.2')
+          .to('.mask-wrapper', { opacity: 1, duration: 0.4, ease: 'power1.inOut' }, '<')
+
+          // Step 3: Camera zooms through the text cutout down to the GTA logo silhouette
+          .to(
+            '.mask-wrapper',
+            {
+              maskSize,
+              maskPosition: maskPos,
+              duration: 1.0,
+              ease: 'power1.inOut',
+            },
+            '<+=0.1'
+          )
+
+          // Step 4: Reveal the GTA overlay logo after mask zoom finishes
+          .to('.mask-wrapper', { opacity: 0, duration: 0.3 })
+          .to('.overlay-logo', { opacity: 1, duration: 0.3, ease: 'power1.inOut' }, '<')
+
+          // Step 5: Morph/change from the GTA logo into the Hack With India logo and hold briefly
+          .to('.overlay-logo', { opacity: 0, scale: 0.85, duration: 0.45, ease: 'power2.inOut' })
+          .to('.hwi-reveal-logo', { opacity: 1, scale: 1, duration: 0.5, ease: 'back.out(1.4)' }, '<+=0.15')
+          .to({}, { duration: 0.35 });
       }
-    });
+    );
 
-    tl
-      // Step 1: Smoothly fade out title logo and teaser badge while subtly scaling the background
-      .to('.fade-out', { opacity: 0, duration: 0.5, ease: 'power1.inOut' })
-      .to('.scale-out', { scale: 1.06, duration: 1, ease: 'power1.inOut' }, '<')
-      
-      // Step 2: Seamlessly crossfade into the masked GTA cutout layer
-      .to('.hero-base-cover', { opacity: 0, duration: 0.4, ease: 'power1.inOut' }, '<+=0.2')
-      .to('.mask-wrapper', { opacity: 1, duration: 0.4, ease: 'power1.inOut' }, '<')
-
-      // Step 3: Camera zooms through the text cutout down to the GTA logo silhouette
-      .to('.mask-wrapper', { 
-        maskSize, 
-        maskPosition: maskPos, 
-        duration: 1.0, 
-        ease: 'power1.inOut' 
-      }, '<+=0.1')
-
-      // Step 4: Reveal the GTA overlay logo after mask zoom finishes
-      .to('.mask-wrapper', { opacity: 0, duration: 0.3 })
-      .to('.overlay-logo', { opacity: 1, duration: 0.3, ease: 'power1.inOut' }, '<')
-
-      // Step 5: Morph/change from the GTA logo into the Hack With India logo and hold briefly
-      .to('.overlay-logo', { opacity: 0, scale: 0.85, duration: 0.45, ease: 'power2.inOut' })
-      .to('.hwi-reveal-logo', { opacity: 1, scale: 1, duration: 0.5, ease: 'back.out(1.4)' }, '<+=0.15')
-      .to({}, { duration: 0.35 });
+    return () => mm.revert();
   }, [initialMaskPos, initialMaskSize, maskPos, maskSize]);
 
   return (

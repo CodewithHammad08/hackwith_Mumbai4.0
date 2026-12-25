@@ -13,17 +13,18 @@ const PastSponsors = () => {
       if (!gridRef.current) return;
       gsap.fromTo(
         gridRef.current.children,
-        { y: 28, opacity: 0, scale: 0.94 },
+        { y: 20, opacity: 0.3, scale: 0.96 },
         {
           y: 0,
           opacity: 1,
           scale: 1,
-          duration: 0.55,
-          stagger: 0.06,
+          duration: 0.45,
+          stagger: 0.05,
           ease: "power2.out",
+          clearProps: "transform,opacity",
           scrollTrigger: {
             trigger: gridRef.current,
-            start: "top 86%",
+            start: "top 98%",
             once: true,
           },
         }
@@ -36,10 +37,10 @@ const PastSponsors = () => {
     <section
       id="past-sponsors"
       ref={sectionRef}
-      className="relative py-20 md:py-28 px-4 sm:px-6 md:px-16 z-30 overflow-hidden bg-[#0a0814] border-t-2 border-black"
+      className="relative pt-24 pb-16 md:py-28 px-4 sm:px-6 md:px-16 z-30 overflow-hidden bg-[#0a0814] border-t-2 border-black"
     >
       {/* Ambient radial accents */}
-      <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[700px] h-[420px] bg-[radial-gradient(ellipse,rgba(230,57,70,0.12)_0%,transparent_70%)] pointer-events-none" />
+      <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-full max-w-[700px] h-[420px] bg-[radial-gradient(ellipse,rgba(230,57,70,0.12)_0%,transparent_70%)] pointer-events-none" />
 
       <div className="max-w-6xl mx-auto relative z-10">
         {/* Section Header */}
@@ -66,14 +67,14 @@ const PastSponsors = () => {
         {/* Centered 9-Logo GTA Comic Cards Grid */}
         <div
           ref={gridRef}
-          className="flex flex-wrap items-stretch justify-center gap-4 sm:gap-6"
+          className="flex flex-wrap items-stretch justify-center gap-3 sm:gap-6"
         >
           {HACKATHON_DETAILS.sponsors.map((sponsor) => {
             const isDark = sponsor.theme === "dark";
             return (
               <div
                 key={sponsor.id || sponsor.name}
-                className={`w-[calc(50%-0.5rem)] sm:w-[205px] md:w-[215px] comic-box border-3 border-black rounded-xl p-4 sm:p-5 flex flex-col items-center justify-between gap-3 transition-all duration-300 hover:-translate-y-1.5 shadow-[5px_5px_0px_#e63946] hover:shadow-[7px_7px_0px_#ffd23f] group ${
+                className={`w-[calc(50%-0.5rem)] sm:w-[205px] md:w-[215px] comic-box border-3 border-black rounded-xl p-3 sm:p-5 flex flex-col items-center justify-between gap-2.5 sm:gap-3 transition-all duration-300 hover:-translate-y-1.5 shadow-[4px_4px_0px_#e63946] sm:shadow-[5px_5px_0px_#e63946] hover:shadow-[7px_7px_0px_#ffd23f] group ${
                   isDark
                     ? "bg-[#131020] text-white"
                     : "bg-[#f8f7f2] text-[#14111c]"

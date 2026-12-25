@@ -408,7 +408,7 @@ export function GtaPrizePortals() {
         ref={arenaRef}
         onMouseMove={handleArenaMouseMove}
         onMouseLeave={handleArenaMouseLeave}
-        className="md:sticky md:top-0 md:min-h-dvh w-full py-16 md:py-12 px-4 sm:px-6 md:px-12 overflow-hidden flex flex-col justify-center"
+        className="md:sticky md:top-0 md:min-h-dvh w-full pt-24 pb-16 md:py-12 px-4 sm:px-6 md:px-12 overflow-hidden flex flex-col justify-center"
         style={{
           background:
             "radial-gradient(ellipse 85% 65% at 50% 58%, #14122a 0%, #090814 52%, #05040a 100%)",
@@ -449,7 +449,7 @@ export function GtaPrizePortals() {
               TOTAL CASH PRIZE POOL: ₹1,50,000 • DISTRIBUTION TO BE ANNOUNCED
             </p>
 
-            <div className="mt-2.5 inline-block bg-[#151226]/90 border border-white/15 px-4 py-1.5 rounded-full text-[11px] sm:text-xs font-inter text-neutral-300 backdrop-blur-sm">
+            <div className="mt-2.5 inline-block bg-[#151226]/90 border border-white/15 px-3.5 sm:px-4 py-2 sm:py-1.5 rounded-2xl sm:rounded-full text-[11px] sm:text-xs font-inter text-neutral-300 backdrop-blur-sm max-w-2xl">
               ★ <strong className="text-yellow">Top 3 Teams:</strong>{" "}
               Internship opportunities for all members • Trophies, goodies, certificates &amp; university incubation opt-in!
             </div>
@@ -462,7 +462,7 @@ export function GtaPrizePortals() {
               transform: `rotateX(${tilt.rx}deg) rotateY(${tilt.ry}deg)`,
               transition: "transform 220ms ease-out",
             }}
-            className="grid grid-cols-1 md:grid-cols-3 gap-10 md:gap-6 lg:gap-8 items-end pt-4 md:pt-6"
+            className="grid grid-cols-1 md:grid-cols-3 gap-6 sm:gap-8 md:gap-6 lg:gap-8 items-end pt-4 md:pt-6"
           >
             {PRIZE_TIERS.map((tier, i) => {
               const isFirst = tier.id === "first"
@@ -767,21 +767,22 @@ export function GtaPrizePortals() {
       {/* Interactive GTA Portal Details Modal when Clicking Any Cylinder */}
       {selectedTier && (
         <div
-          className="fixed inset-0 z-[210] flex items-center justify-center p-4 bg-black/85 backdrop-blur-md"
+          className="fixed inset-0 z-[210] flex items-center justify-center p-3 sm:p-4 bg-black/85 backdrop-blur-md"
           onClick={() => setSelectedTier(null)}
         >
           <div
             onClick={(e) => e.stopPropagation()}
-            className="relative max-w-md w-full rounded-2xl bg-[#0e0c1a] text-white p-6 md:p-7 border-2 shadow-2xl"
+            className="relative max-w-md w-full max-h-[90dvh] overflow-y-auto overscroll-contain rounded-2xl bg-[#0e0c1a] text-white p-5 sm:p-6 md:p-7 border-2 shadow-2xl"
             style={{
               borderColor: selectedTier.theme.primary,
               boxShadow: `0 24px 70px rgba(0,0,0,0.9), 0 0 42px ${selectedTier.theme.glowRgba}`,
             }}
           >
             <button
+              type="button"
               onClick={() => setSelectedTier(null)}
               aria-label="Close portal details"
-              className="absolute top-4 right-4 p-1.5 rounded-md text-zinc-300 hover:bg-white/10 hover:text-white transition-colors cursor-pointer"
+              className="sticky top-0 ml-auto float-right w-11 h-11 flex items-center justify-center rounded-md text-zinc-300 hover:bg-white/10 hover:text-white transition-colors cursor-pointer"
             >
               <X className="w-5 h-5" />
             </button>

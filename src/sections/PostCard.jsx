@@ -42,11 +42,13 @@ const PostCard = ({ onOpenRegister }) => {
 
       {/* Interactive Perks Popup */}
       {showPerks && (
-        <div className="fixed inset-0 z-[180] flex items-center justify-center p-4 bg-black/80 backdrop-blur-md">
-          <div className="comic-box bg-[#fff9cb] text-black max-w-lg w-full p-6 md:p-8 rounded-xl relative shadow-[8px_8px_0px_#e63946] animate-in zoom-in-95 duration-200">
+        <div className="fixed inset-0 z-[180] flex items-center justify-center p-3 sm:p-4 bg-black/80 backdrop-blur-md">
+          <div className="comic-box bg-[#fff9cb] text-black max-w-lg w-full max-h-[90dvh] overflow-y-auto overscroll-contain p-5 sm:p-6 md:p-8 rounded-xl relative shadow-[8px_8px_0px_#e63946] animate-in zoom-in-95 duration-200">
             <button
+              type="button"
               onClick={() => setShowPerks(false)}
-              className="absolute top-4 right-4 p-1.5 hover:bg-black hover:text-white rounded-md transition-colors cursor-pointer"
+              aria-label="Close Arena Perks popup"
+              className="sticky top-0 ml-auto float-right w-11 h-11 flex items-center justify-center bg-white/80 hover:bg-black hover:text-white rounded-md border border-black/15 transition-colors cursor-pointer"
             >
               <X className="w-5 h-5" />
             </button>

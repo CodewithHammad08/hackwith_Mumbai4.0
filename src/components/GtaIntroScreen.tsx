@@ -93,7 +93,7 @@ const GtaIntroScreen = ({ onComplete, stayOpen = false }: GtaIntroScreenProps) =
         <button
           type="button"
           onClick={handleExit}
-          className="pointer-events-auto inline-flex items-center gap-2 bg-[#f6efe2] hover:bg-white text-[#120d1d] px-4 sm:px-5 py-2 rounded-md border-2 border-black font-inter text-[11px] sm:text-xs font-extrabold uppercase tracking-[0.14em] shadow-[4px_4px_0px_#ff8a3d] hover:shadow-[5px_5px_0px_#6a3df0] hover:-translate-x-0.5 hover:-translate-y-0.5 transition-all cursor-pointer"
+          className="pointer-events-auto inline-flex items-center gap-2 min-h-[44px] bg-[#f6efe2] hover:bg-white text-[#120d1d] px-4 sm:px-5 py-2.5 rounded-md border-2 border-black font-inter text-[11px] sm:text-xs font-extrabold uppercase tracking-[0.14em] shadow-[4px_4px_0px_#ff8a3d] hover:shadow-[5px_5px_0px_#6a3df0] hover:-translate-x-0.5 hover:-translate-y-0.5 transition-all cursor-pointer"
         >
           <span>{progress >= 100 ? "ENTER ARENA" : "SKIP INTRO"}</span>
           <ArrowRight className="w-3.5 h-3.5 stroke-[2.8]" />

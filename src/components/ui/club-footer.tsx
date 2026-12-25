@@ -65,11 +65,11 @@ export const ClubFooter: React.FC<ClubFooterProps> = ({ onOpenRegister }) => {
       {/* Subtle Ambient GTA Crimson + Cyan Radial Lighting */}
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute -top-24 left-1/2 -translate-x-1/2 w-[900px] h-[420px] bg-[radial-gradient(ellipse_at_center,rgba(230,57,70,0.14)_0%,rgba(255,61,139,0.06)_40%,transparent_72%)]"
+        className="pointer-events-none absolute -top-24 left-1/2 -translate-x-1/2 w-full max-w-[900px] h-[420px] bg-[radial-gradient(ellipse_at_center,rgba(230,57,70,0.14)_0%,rgba(255,61,139,0.06)_40%,transparent_72%)]"
       />
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute bottom-0 right-0 w-[520px] h-[360px] bg-[radial-gradient(circle_at_bottom_right,rgba(5,217,232,0.07)_0%,transparent_65%)]"
+        className="pointer-events-none absolute bottom-0 right-0 w-full max-w-[520px] h-[360px] bg-[radial-gradient(circle_at_bottom_right,rgba(5,217,232,0.07)_0%,transparent_65%)]"
       />
 
       {/* ─────────────────────────────────────────────────────────────
@@ -78,7 +78,7 @@ export const ClubFooter: React.FC<ClubFooterProps> = ({ onOpenRegister }) => {
       <section
         id="organizers"
         aria-label="Chapter Organizers and Core Leadership"
-        className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 md:px-12 pt-16 sm:pt-24 pb-16 sm:pb-20"
+        className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 md:px-12 pt-24 sm:pt-24 pb-16 sm:pb-20"
       >
         <motion.div
           initial={{ opacity: 0, y: 24 }}
@@ -228,7 +228,7 @@ export const ClubFooter: React.FC<ClubFooterProps> = ({ onOpenRegister }) => {
                     <a
                       href={item.href}
                       onClick={(e) => handleSmoothNav(e, item.href)}
-                      className="group flex items-center justify-between py-1.5 px-2.5 -mx-2.5 rounded-lg hover:bg-white/[0.04] text-zinc-400 hover:text-white transition-colors"
+                      className="group flex items-center justify-between min-h-[40px] py-2 px-2.5 -mx-2.5 rounded-lg hover:bg-white/[0.04] text-zinc-400 hover:text-white transition-colors"
                     >
                       <span className="flex items-center gap-2.5 font-inter text-xs sm:text-sm">
                         <span className="font-mono text-[10px] text-zinc-600 group-hover:text-[#e63946] transition-colors">
@@ -364,18 +364,18 @@ export const ClubFooter: React.FC<ClubFooterProps> = ({ onOpenRegister }) => {
             </span>
           </div>
 
-          <p className="font-mono text-sm sm:text-base md:text-lg font-bold uppercase tracking-[0.45em] sm:tracking-[0.6em] text-zinc-300 select-none pl-[0.45em] sm:pl-[0.6em]">
+          <p className="font-mono text-xs xs:text-sm sm:text-base md:text-lg font-bold uppercase tracking-[0.26em] xs:tracking-[0.38em] sm:tracking-[0.6em] text-zinc-300 select-none pl-[0.26em] xs:pl-[0.38em] sm:pl-[0.6em]">
             END OF TRANSMISSION
           </p>
 
           {/* Compact Social Icon Row */}
-          <div className="flex items-center justify-center gap-5 text-zinc-500">
+          <div className="flex items-center justify-center gap-2 sm:gap-3 text-zinc-500">
             <a
               href={CLUB_FOOTER_DATA.socials.instagram}
               target="_blank"
               rel="noopener noreferrer"
               aria-label="HackWithIndia BVUDET-NM Instagram"
-              className="hover:text-[#ff3d8b] transition-colors"
+              className="p-2.5 rounded-full hover:text-[#ff3d8b] transition-colors"
             >
               <InstagramIcon className="w-4 h-4" />
             </a>
@@ -384,7 +384,7 @@ export const ClubFooter: React.FC<ClubFooterProps> = ({ onOpenRegister }) => {
               target="_blank"
               rel="noopener noreferrer"
               aria-label="HackWithIndia BVUDET-NM LinkedIn"
-              className="hover:text-[#05d9e8] transition-colors"
+              className="p-2.5 rounded-full hover:text-[#05d9e8] transition-colors"
             >
               <LinkedinIcon className="w-4 h-4" />
             </a>
@@ -393,7 +393,7 @@ export const ClubFooter: React.FC<ClubFooterProps> = ({ onOpenRegister }) => {
               target="_blank"
               rel="noopener noreferrer"
               aria-label="Hack With Mumbai 4.0 GitHub"
-              className="hover:text-[#fff9cb] transition-colors"
+              className="p-2.5 rounded-full hover:text-[#fff9cb] transition-colors"
             >
               <GithubIcon className="w-4 h-4" />
             </a>
@@ -402,7 +402,7 @@ export const ClubFooter: React.FC<ClubFooterProps> = ({ onOpenRegister }) => {
               target="_blank"
               rel="noopener noreferrer"
               aria-label="HackWithIndia BVUDET-NM WhatsApp Community"
-              className="hover:text-[#4ade80] transition-colors"
+              className="p-2.5 rounded-full hover:text-[#4ade80] transition-colors"
             >
               <MessageCircle className="w-4 h-4" />
             </a>

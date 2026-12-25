@@ -43,9 +43,9 @@ const SecondVideo = () => {
 
       {/* Top Chapter Badge */}
       <div className="absolute top-16 md:top-24 left-3.5 right-3.5 sm:left-auto sm:right-8 md:right-14 z-30 pointer-events-none text-right">
-        <div className="comic-badge text-[10px] sm:text-xs md:text-sm px-3 sm:px-3.5 py-1.5 uppercase font-black !inline-flex items-center gap-1.5 bg-[#ffd23f] text-black shadow-[3px_3px_0px_#000]">
+        <div className="comic-badge text-[10px] sm:text-xs md:text-sm px-3 sm:px-3.5 py-1.5 uppercase font-black !inline-flex items-center gap-1.5 bg-[#ffd23f] text-black shadow-[3px_3px_0px_#000] max-w-full">
           <Sparkles className="w-3.5 h-3.5 shrink-0" />
-          <span>STAGE 02 // ASSEMBLE THE SYNDICATE</span>
+          <span className="truncate">STAGE 02 // ASSEMBLE THE SYNDICATE</span>
         </div>
       </div>
 

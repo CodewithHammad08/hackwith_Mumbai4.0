@@ -178,7 +178,7 @@ const NavBar = ({ onOpenRegister }) => {
           <button
             type="button"
             onClick={() => onOpenRegister?.("team")}
-            className="bg-[#e61a56] active:bg-[#d4154d] text-white text-[10px] font-round-bold font-black uppercase px-2.5 xs:px-3 py-1.5 rounded-full flex items-center gap-1 shadow-[0_0_10px_rgba(230,26,86,0.6)] cursor-pointer touch-manipulation"
+            className="bg-[#e61a56] active:bg-[#d4154d] text-white text-[10px] font-round-bold font-black uppercase px-2.5 xs:px-3 min-h-[36px] py-1.5 rounded-full flex items-center gap-1 shadow-[0_0_10px_rgba(230,26,86,0.6)] cursor-pointer touch-manipulation"
           >
             <span>UNSTOP</span>
             <ArrowUpRight className="w-3 h-3 stroke-[3]" />

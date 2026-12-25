@@ -99,8 +99,8 @@ export function LocationMap({
           }}
           className={`relative overflow-hidden rounded-2xl border bg-[#141715]/95 backdrop-blur-md cursor-pointer will-change-transform ${
             isExpanded
-              ? "w-[330px] sm:w-[376px] h-[304px] border-white/20 shadow-[0_28px_70px_rgba(0,0,0,0.65),0_0_0_1px_rgba(255,255,255,0.06)]"
-              : "w-[252px] sm:w-[272px] h-[146px] border-white/15 hover:border-emerald-400/40 shadow-[0_18px_45px_rgba(0,0,0,0.55)]"
+              ? "w-[min(330px,calc(100vw-2rem))] sm:w-[376px] h-[304px] border-white/20 shadow-[0_28px_70px_rgba(0,0,0,0.65),0_0_0_1px_rgba(255,255,255,0.06)]"
+              : "w-[min(252px,calc(100vw-2rem))] sm:w-[272px] h-[146px] border-white/15 hover:border-emerald-400/40 shadow-[0_18px_45px_rgba(0,0,0,0.55)]"
           }`}
         >
           {/* Ambient Emerald Map Glow */}
@@ -233,7 +233,7 @@ export function LocationMap({
                 rel="noopener noreferrer"
                 onClick={(e) => e.stopPropagation()}
                 title="Open venue in Google Maps"
-                className="inline-flex items-center gap-1 rounded-md bg-white/10 hover:bg-emerald-400 hover:text-black text-zinc-200 px-2 py-1 text-[10px] font-inter font-semibold uppercase tracking-wider border border-white/15 transition-colors shrink-0"
+                className="inline-flex items-center gap-1 rounded-md bg-white/10 hover:bg-emerald-400 hover:text-black text-zinc-200 px-3 py-2 min-h-[38px] text-[10px] font-inter font-semibold uppercase tracking-wider border border-white/15 transition-colors shrink-0"
               >
                 <span>Maps</span>
                 <ExternalLink className="w-3 h-3" />
