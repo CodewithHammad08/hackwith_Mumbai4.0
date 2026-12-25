@@ -672,7 +672,7 @@ const Domains = () => {
           ref={bgImgRef}
           src="/images/domains-bg.jpg"
           alt=""
-          className="w-full h-full object-cover object-[38%_58%] md:object-[50%_58%] will-change-transform"
+          className="w-full aspect-video md:aspect-auto md:h-full object-contain md:object-cover object-top md:object-[50%_58%] max-md:mt-16 max-md:[mask-image:linear-gradient(to_bottom,transparent_0%,black_12%,black_84%,transparent_100%)] max-md:[-webkit-mask-image:linear-gradient(to_bottom,transparent_0%,black_12%,black_84%,transparent_100%)] will-change-transform"
           draggable="false"
         />
         {/* Subtle golden-sunset vignette + top/bottom edge blends without blurring the car */}

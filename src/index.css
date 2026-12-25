@@ -418,7 +418,7 @@ main {
   }
 
   .first-vd-wrapper .first-vd {
-    @apply size-full object-cover md:[object-position:50%_center] [object-position:68%_20%];
+    @apply md:size-full md:object-cover md:[object-position:50%_center];
   }
 
   .entrance-message {
@@ -487,7 +487,7 @@ main {
     }
 
     .lucia-1 {
-      @apply bg-yellow h-[52vh] sm:h-[65vh] lg:h-[80vh] w-full md:w-auto lg:-translate-x-5 overflow-hidden;
+      @apply bg-yellow aspect-[16/10] sm:aspect-video lg:aspect-auto lg:h-[80vh] w-full lg:-translate-x-5 overflow-hidden;
 
       img {
         @apply size-full object-cover [object-position:65%_center] md:[object-position:85%_center] hover:scale-[0.98] transition duration-700 ease-in-out;
@@ -495,7 +495,7 @@ main {
     }
 
     .lucia-2 {
-      @apply bg-yellow h-[46vh] sm:h-[54vh] lg:h-[60vh] lg:w-[70%] w-full md:w-[80%] md:my-36 my-10 lg:-translate-x-5 overflow-hidden;
+      @apply bg-yellow aspect-[4/3] sm:aspect-[16/10] lg:aspect-auto lg:h-[60vh] lg:w-[70%] w-full md:my-36 my-10 lg:-translate-x-5 overflow-hidden;
 
       img {
         @apply size-full object-cover [object-position:50%_center] hover:scale-x-[0.98] hover:scale-y-[0.98] transition duration-700 ease-in-out;
@@ -503,7 +503,7 @@ main {
     }
 
     .lucia-3 {
-      @apply bg-yellow h-[52vh] sm:h-[65vh] lg:h-[90vh] w-full md:w-[60%] lg:-translate-x-5 overflow-hidden;
+      @apply bg-yellow aspect-[4/3] sm:aspect-[16/10] lg:aspect-auto lg:h-[90vh] w-full md:w-[60%] lg:-translate-x-5 overflow-hidden;
 
       img {
         @apply size-full object-cover [object-position:62%_center] hover:scale-x-[0.98] hover:scale-y-[0.99] transition duration-700 ease-in-out;

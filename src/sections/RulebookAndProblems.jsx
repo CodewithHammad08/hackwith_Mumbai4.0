@@ -19,16 +19,16 @@ const RulebookAndProblems = () => {
 
   return (
     <section id="rulebook" className="relative py-20 md:py-28 px-4 sm:px-6 md:px-16 z-30 overflow-hidden">
-      {/* Background GTA Artwork (Franklin & Chop full-bleed with subject-aware mobile position) */}
-      <div className="absolute inset-0 z-0 pointer-events-none select-none overflow-hidden">
+      {/* Background GTA Artwork: natural 16:9 ratio at top on mobile (zero 5.5x zoom blur); full-bleed object-cover on desktop */}
+      <div className="absolute inset-0 z-0 pointer-events-none select-none overflow-hidden bg-[#0b0914]">
         <img
           src="/images/rulebook-bg.jpg"
           alt="GTA Rulebook & Problems Backdrop"
-          className="w-full h-full object-cover object-[66%_10%] md:object-[center_12%]"
+          className="w-full aspect-video md:aspect-auto md:h-full object-contain md:object-cover object-top md:object-[center_12%] max-md:[mask-image:linear-gradient(to_bottom,black_55%,transparent_100%)] max-md:[-webkit-mask-image:linear-gradient(to_bottom,black_55%,transparent_100%)]"
         />
         <div
           aria-hidden="true"
-          className="md:hidden absolute inset-0 bg-gradient-to-b from-[#0b0914]/35 via-[#0b0914]/55 to-[#0b0914]/88"
+          className="md:hidden absolute inset-0 bg-gradient-to-b from-[#0b0914]/30 via-[#0b0914]/55 to-[#0b0914]/92"
         />
       </div>
 

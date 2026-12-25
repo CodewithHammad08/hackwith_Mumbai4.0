@@ -15,15 +15,17 @@ const Final = () => {
 
   return (
     <section ref={containerRef} className="final relative h-dvh w-full overflow-hidden bg-black z-20">
-      <video 
-        ref={videoRef}
-        muted
-        playsInline
-        preload="metadata"
-        poster="/images/posters/output3-poster.webp"
-        src="/videos/output3.mp4"
-        className="size-full object-cover [object-position:28%_center] md:object-center will-change-transform"
-      />
+      <div className="w-full h-full flex items-center justify-center md:block">
+        <video 
+          ref={videoRef}
+          muted
+          playsInline
+          preload="metadata"
+          poster="/images/posters/output3-poster.webp"
+          src="/videos/output3.mp4"
+          className="w-full aspect-video md:aspect-auto md:size-full object-contain md:object-cover object-center will-change-transform max-md:[mask-image:linear-gradient(to_bottom,transparent_0%,black_10%,black_90%,transparent_100%)] max-md:[-webkit-mask-image:linear-gradient(to_bottom,transparent_0%,black_10%,black_90%,transparent_100%)]"
+        />
+      </div>
     </section>
   );
 };

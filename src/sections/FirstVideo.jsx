@@ -16,15 +16,26 @@ const FirstVideo = () => {
 
   return (
     <section ref={containerRef} className="first-vd-wrapper relative h-dvh w-full overflow-hidden bg-black z-20">
-      <video 
-        ref={videoRef}
-        muted
-        playsInline
-        preload="metadata"
-        poster="/images/posters/output1-poster.webp"
-        src="/videos/output1.mp4"
-        className="size-full object-cover first-vd will-change-transform"
+      {/* Subtle atmospheric dusk glow for mobile portrait letterbox area (zero duplicate faces) */}
+      <div
+        aria-hidden="true"
+        className="md:hidden absolute inset-0 pointer-events-none"
+        style={{
+          background:
+            "radial-gradient(ellipse 95% 50% at 50% 44%, rgba(168,36,78,0.28) 0%, rgba(18,10,24,0.8) 58%, #040308 100%)",
+        }}
       />
+      <div className="absolute inset-0 flex items-center justify-center pb-14 md:pb-0 md:block">
+        <video 
+          ref={videoRef}
+          muted
+          playsInline
+          preload="metadata"
+          poster="/images/posters/output1-poster.webp"
+          src="/videos/output1.mp4"
+          className="w-full aspect-video md:aspect-auto md:size-full object-contain md:object-cover first-vd will-change-transform max-md:[mask-image:linear-gradient(to_bottom,transparent_0%,black_12%,black_88%,transparent_100%)] max-md:[-webkit-mask-image:linear-gradient(to_bottom,transparent_0%,black_12%,black_88%,transparent_100%)]"
+        />
+      </div>
 
       {/* Deep cinematic vignette overlay (bottom-weighted on mobile so Jason & Lucia's faces stay unobstructed) */}
       <div className="absolute inset-0 pointer-events-none bg-gradient-to-t from-black/95 via-black/30 to-black/55 md:from-black/85 md:via-black/40 md:to-black/75 z-25" />

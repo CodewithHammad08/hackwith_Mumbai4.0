@@ -6,37 +6,36 @@ const SecondVideo = () => {
   const videoRef = useRef(null);
   const containerRef = useRef(null);
 
-  // Buttery-smooth hardware-accelerated scroll-scrubbed video with dynamic subject tracking on mobile
+  // Buttery-smooth hardware-accelerated scroll-scrubbed video
   useSmoothVideoScrub(videoRef, containerRef, {
     start: "top top",
     end: "+=140%",
     pin: true,
     scrub: 0.5,
-    onProgress: (p) => {
-      const video = videoRef.current;
-      if (!video || typeof window === "undefined") return;
-      if (window.innerWidth < 768) {
-        // Track Jason & Lucia locked to the actual decoded video frame (58% -> 30%)
-        const videoFrac = video.duration > 0 ? video.currentTime / video.duration : p;
-        const xPos = 58 - Math.min(1, Math.max(0, videoFrac) * 1.25) * 28;
-        video.style.objectPosition = `${xPos.toFixed(1)}% 16%`;
-      } else if (video.style.objectPosition) {
-        video.style.objectPosition = "";
-      }
-    },
   });
 
   return (
     <section ref={containerRef} className="lucia relative h-dvh w-full overflow-hidden bg-black z-20">
-      <video 
-        ref={videoRef}
-        muted
-        playsInline
-        preload="metadata"
-        poster="/images/posters/output2-poster.webp"
-        src="/videos/output2.mp4"
-        className="size-full object-cover [object-position:58%_16%] md:[object-position:50%_0%] second-vd will-change-transform"
+      {/* Subtle atmospheric glow for mobile portrait area (zero duplicate faces) */}
+      <div
+        aria-hidden="true"
+        className="md:hidden absolute inset-0 pointer-events-none"
+        style={{
+          background:
+            "radial-gradient(ellipse 95% 48% at 50% 34%, rgba(145,45,120,0.26) 0%, rgba(14,10,24,0.85) 60%, #040308 100%)",
+        }}
       />
+      <div className="absolute inset-0 flex items-center justify-center pb-56 sm:pb-48 md:pb-0 md:block">
+        <video 
+          ref={videoRef}
+          muted
+          playsInline
+          preload="metadata"
+          poster="/images/posters/output2-poster.webp"
+          src="/videos/output2.mp4"
+          className="w-full aspect-video md:aspect-auto md:size-full object-contain md:object-cover [object-position:50%_50%] md:[object-position:50%_0%] second-vd will-change-transform max-md:[mask-image:linear-gradient(to_bottom,transparent_0%,black_12%,black_88%,transparent_100%)] max-md:[-webkit-mask-image:linear-gradient(to_bottom,transparent_0%,black_12%,black_88%,transparent_100%)]"
+        />
+      </div>
 
       {/* Deep cinematic vignette overlay (lower-weighted on mobile so Jason & Lucia stay clear above text) */}
       <div className="absolute inset-0 pointer-events-none bg-gradient-to-t from-black/95 via-black/45 to-black/50 md:from-black/85 md:via-black/40 md:to-black/75 z-25" />

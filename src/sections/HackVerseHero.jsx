@@ -40,21 +40,31 @@ const HackVerseHero = ({ onOpenRegister }) => {
       id="hackverse-hero"
       className="relative z-30 w-full pt-18 pb-8 sm:pt-20 sm:pb-16 md:py-24 px-3.5 sm:px-6 md:px-12 lg:px-16 overflow-hidden bg-[#07060f] md:bg-transparent"
     >
-      {/* Background Video (Full-bleed seamless playback centering GTA VI logo & characters on portrait screens) */}
-      <div className="hackverse-bg-video-wrapper absolute inset-0 size-full pointer-events-none overflow-hidden select-none z-0">
-        <video
-          autoPlay
-          loop
-          muted
-          playsInline
-          preload="auto"
-          poster="/images/posters/hackverse-poster.webp"
-          className="w-full h-full object-cover object-[49%_34%] md:object-center"
-          src="/videos/hackverse-bg.mp4"
-        />
+      {/* Background Video: natural 16:9 ratio on mobile with feathered dusk blend; full-bleed object-cover on desktop */}
+      <div className="hackverse-bg-video-wrapper absolute inset-0 size-full pointer-events-none overflow-hidden select-none z-0 bg-[#07060f] md:bg-transparent">
         <div
           aria-hidden="true"
-          className="md:hidden absolute inset-0 bg-gradient-to-b from-[#07060f]/60 via-transparent to-[#07060f]/75"
+          className="md:hidden absolute inset-0"
+          style={{
+            background:
+              "radial-gradient(ellipse 95% 55% at 50% 46%, rgba(122,42,102,0.34) 0%, rgba(22,16,38,0.65) 58%, #07060f 100%)",
+          }}
+        />
+        <div className="w-full h-full flex items-center justify-center md:block pb-6 md:pb-0">
+          <video
+            autoPlay
+            loop
+            muted
+            playsInline
+            preload="auto"
+            poster="/images/posters/hackverse-poster.webp"
+            className="w-full aspect-video md:aspect-auto md:h-full object-contain md:object-cover object-center max-md:[mask-image:linear-gradient(to_bottom,transparent_0%,black_12%,black_88%,transparent_100%)] max-md:[-webkit-mask-image:linear-gradient(to_bottom,transparent_0%,black_12%,black_88%,transparent_100%)]"
+            src="/videos/hackverse-bg.mp4"
+          />
+        </div>
+        <div
+          aria-hidden="true"
+          className="md:hidden absolute inset-0 bg-gradient-to-b from-[#07060f]/75 via-transparent to-[#07060f]/82"
         />
       </div>
 
