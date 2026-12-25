@@ -33,13 +33,14 @@ const PRIZE_TIERS: PrizePortalTier[] = [
     badge: "2ND PLACE",
     tierTag: "PODIUM SILVER",
     title: "FIRST RUNNER-UP",
-    amount: 50000,
-    formattedAmount: "₹50,000",
+    amount: 0,
+    formattedAmount: "TBA",
     perks: [
-      "₹50,000 Direct Cash Prize",
-      "Silver Trophy & Winner Certificates",
-      "₹25,000 Cloud & API Credits",
-      "Summer Internship Interview Fast-Track",
+      "Cash Prize (from ₹1,50,000 Total Pool — TBA)",
+      "Trophy for Winning Team",
+      "Internship Opportunities for All Team Members",
+      "Goodies & Exclusive Event Merchandise",
+      "Participation Certificates & Incubation Opportunity",
     ],
     theme: {
       primary: "#05d9e8",
@@ -56,14 +57,14 @@ const PRIZE_TIERS: PrizePortalTier[] = [
     badge: "NATIONAL CHAMPION",
     tierTag: "GRAND PRIZE",
     title: "GRAND CHAMPION",
-    amount: 75000,
-    formattedAmount: "₹75,000",
+    amount: 0,
+    formattedAmount: "TBA",
     perks: [
-      "₹75,000 Direct Cash Prize",
-      "Grand Championship Cup + Medals",
-      "Direct VC Incubation Pitch Opportunity",
-      "₹50,000 Cloud Infrastructure Grant",
-      "Official Hack With India Wall of Fame",
+      "Cash Prize (from ₹1,50,000 Total Pool — TBA)",
+      "Championship Trophy for Winning Team",
+      "Internship Opportunities for All Team Members",
+      "Goodies & Exclusive Event Merchandise",
+      "Participation Certificates & University Incubation",
     ],
     theme: {
       primary: "#ffd23f",
@@ -80,13 +81,14 @@ const PRIZE_TIERS: PrizePortalTier[] = [
     badge: "3RD PLACE",
     tierTag: "PODIUM BRONZE",
     title: "SECOND RUNNER-UP",
-    amount: 25000,
-    formattedAmount: "₹25,000",
+    amount: 0,
+    formattedAmount: "TBA",
     perks: [
-      "₹25,000 Direct Cash Prize",
-      "Bronze Memento & Badges",
-      "₹15,000 Cloud Credits",
-      "Exclusive Swag Kit & Goodies",
+      "Cash Prize (from ₹1,50,000 Total Pool — TBA)",
+      "Trophy for Winning Team",
+      "Internship Opportunities for All Team Members",
+      "Goodies & Exclusive Event Merchandise",
+      "Participation Certificates & Incubation Opportunity",
     ],
     theme: {
       primary: "#ff2a6d",
@@ -444,12 +446,12 @@ export function GtaPrizePortals() {
             </h2>
 
             <p className="font-inter text-[#ffb0c4] text-xs sm:text-sm md:text-base font-bold uppercase tracking-[0.16em] mt-2">
-              1ST: ₹75K • 2ND: ₹50K • 3RD: ₹25K
+              TOTAL CASH PRIZE POOL: ₹1,50,000 • DISTRIBUTION TO BE ANNOUNCED
             </p>
 
             <div className="mt-2.5 inline-block bg-[#151226]/90 border border-white/15 px-4 py-1.5 rounded-full text-[11px] sm:text-xs font-inter text-neutral-300 backdrop-blur-sm">
-              ★ <strong className="text-yellow">One Unified Grand Prize:</strong>{" "}
-              No separate domain restrictions — every squad (2–4 members) contends on one national leaderboard!
+              ★ <strong className="text-yellow">Top 3 Teams:</strong>{" "}
+              Internship opportunities for all members • Trophies, goodies, certificates &amp; university incubation opt-in!
             </div>
           </div>
 
@@ -675,7 +677,7 @@ export function GtaPrizePortals() {
                           {tier.title}
                         </h3>
 
-                        {/* Counting-up Prize Amount */}
+                        {/* Prize Amount Display (honest TBA pending official distribution announcement) */}
                         <div
                           className={`d font-black tracking-tight my-2 ${
                             isFirst
@@ -687,7 +689,7 @@ export function GtaPrizePortals() {
                             textShadow: `0 0 26px ${tier.theme.glowRgba}, 2px 2px 0px #000`,
                           }}
                         >
-                          {formatINR(liveAmount)}
+                          {tier.amount > 0 ? formatINR(liveAmount) : tier.formattedAmount}
                         </div>
 
                         {/* Staggered Perks List Preserving Every Single Original Line */}
@@ -809,7 +811,7 @@ export function GtaPrizePortals() {
             </div>
 
             <p className="text-xs font-sans text-zinc-300 mb-4">
-              Unified National Leaderboard Award • All tech domains eligible (2–4 members per squad).
+              Part of the ₹1,50,000 total cash prize pool — detailed distribution to be announced by the organising committee.
             </p>
 
             <ul className="space-y-2.5 border-t border-white/15 pt-4">

@@ -548,7 +548,9 @@ main {
 }
 
 .mask-wrapper {
-  mask-image: url("/images/big-hero-text.svg");
+  -webkit-mask-image: url("/images/hwi4-mask-logo.png");
+  mask-image: url("/images/hwi4-mask-logo.png");
+  -webkit-mask-repeat: no-repeat;
   mask-repeat: no-repeat;
 }
 

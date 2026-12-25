@@ -91,7 +91,7 @@ const SecondVideo = () => {
 
         {/* Bottom Tagline */}
         <p className="text-neutral-300 text-[10px] sm:text-xs font-mono uppercase tracking-widest mt-4 drop-shadow-md">
-          ★ 1-ON-1 INDUSTRY MENTORSHIP • 24/7 DEDICATED WAR ROOMS
+          ★ EXPERT MENTORSHIP • OFFLINE – ON CAMPUS ARENA
         </p>
       </div>
     </section>

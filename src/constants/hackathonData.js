@@ -1,32 +1,80 @@
-export const UNSTOP_REGISTRATION_URL = "https://unstop.com";
+export const UNSTOP_REGISTRATION_URL =
+  "https://unstop.com/p/hack-with-mumbai-20-bharati-vidyapeeth-deemed-university-department-of-engineering-and-technology-navi-mumbai-1889868";
 
 export const HACKATHON_DETAILS = {
-  title: "HACK WITH MUMBAI 4.0",
-  tagline: "36-HOUR NATIONAL LEVEL HACKATHON",
-  subTagline: "27 FEBRUARY 2027 • BVUDET NM CAMPUS, NAVI MUMBAI",
-  organizer: "HACK WITH INDIA",
-  dates: "27 FEBRUARY 2027",
-  duration: "36 HOURS NON-STOP",
-  venue: "BVUDET NM CAMPUS, NAVI MUMBAI",
-  venueShort: "BVUDET NM CAMPUS",
-  venueFull: "Bharati Vidyapeeth Department of Engineering & Technology, Navi Mumbai",
+  title: "HACKWITHMUMBAI 4.0",
+  tagline: "36 Hours. Limitless Innovation. Real-World Impact.",
+  subTagline: "27–28 FEBRUARY 2027 • OFFLINE – ON CAMPUS • BVUDET, NAVI MUMBAI",
+  organizer:
+    "Bharati Vidyapeeth (Deemed to be University), Department of Engineering and Technology, Navi Mumbai",
+  associatedWith: "HackWithIndia – BVUDET Student Chapter",
+  dates: "27–28 FEBRUARY 2027",
+  duration: "36 CONTINUOUS HOURS",
+  mode: "Offline – On Campus",
+  registrationOpens: "25 December 2026",
+  registrationDeadline: "15 February 2027",
+  registrationFee: "₹2,000 per team",
+  teamSize: "2–4 Members",
+  priorArrivalDate: "26 February 2027",
+  venue: "BVUDET, NAVI MUMBAI",
+  venueShort: "BVUDET, NAVI MUMBAI",
+  venueFull:
+    "Bharati Vidyapeeth (Deemed to be University), Department of Engineering and Technology, Plot No. KC1, Sector 3, Kharghar, Navi Mumbai – 410210, Maharashtra, India",
   unstopUrl: UNSTOP_REGISTRATION_URL,
+  officialWebsite: "https://hackwithmumbai.com",
+  officialInstagram: "@hwi_bvudet_nm",
   targetDate: "2027-02-27T00:00:00",
-  prizePool: "₹1,50,000+",
+  prizePool: "₹1,50,000",
   pricing: {
     team: {
       title: "TEAM SQUAD",
-      per: "Per Team (2-4 Members)",
+      per: "₹2,000 Per Team (2–4 Members, Non-Refundable)",
       badge: "TEAM PASS",
-      description: "Assemble 2 to 4 builders in any domain to conquer the Grand Championship.",
+      description:
+        "Register exclusively on Unstop. Same ₹2,000 fee applies to teams of 2, 3, or 4 members. No elimination-based shortlist.",
       features: [
-        "Full Access for all 2 to 4 Team Members",
-        "Eligible for ₹75,000 Grand Championship across ALL domains",
-        "Freedom to choose or combine ANY domains",
-        "Priority Mentorship & Stage Pitch Opportunity",
-        "Official Hack With India Certificates for all members",
-        "Premium Swag Box & Cloud Credits for all members",
-        "Direct VC Incubation & Job Referral Fast-Track"
+        "Accommodation during the official hackathon (separate for male & female participants)",
+        "Food and refreshments throughout the official 36-hour hackathon",
+        "Participant goodies and exclusive event merchandise",
+        "Participation certificate for all participants",
+        "Access to dedicated hackathon workspace, Wi-Fi & charging facilities",
+        "Mentorship and technical workshops",
+        "Networking opportunities with peers, industry professionals & mentors"
+      ]
+    }
+  },
+  guidelines: {
+    eligibility: [
+      "Open to student innovators from across India, Nepal and Bhutan.",
+      "Eligible streams: Undergraduate, Postgraduate, Diploma, Engineering, Management, Arts, Commerce, Sciences & Others, Law, and Medical.",
+      "Working professionals are not eligible.",
+      "Valid college ID card and government-issued photo ID are compulsory.",
+      "Participants must be enrolled students of a recognised educational institution."
+    ],
+    submissions: [
+      "GitHub Repository (source code and project implementation)",
+      "Working Prototype (functional demonstration)",
+      "Presentation (PPT: problem, solution, implementation & impact)",
+      "Demo Video (demonstration of the working project)",
+      "Technical Documentation (relevant technical details)"
+    ],
+    accommodation: [
+      "Separate accommodation arrangements for male and female participants during the official hackathon.",
+      "Prior-arrival accommodation on 26 February 2027 available via separate registration.",
+      "Participants arriving before the official event begins must arrange their own food until official facilities start.",
+      "No travel reimbursement; participants bear their own travel expenses.",
+      "Outstation teams must inform the organising committee in advance."
+    ],
+    communication: {
+      instagram: "@hwi_bvudet_nm",
+      instagramUrl: "https://www.instagram.com/hwi_bvudet_nm/",
+      website: "hackwithmumbai.com",
+      websiteUrl: "https://hackwithmumbai.com",
+      channels: [
+        "WhatsApp group for registered participants",
+        "Email communications",
+        "Official Instagram page (@hwi_bvudet_nm)",
+        "Official HackWithMumbai website (hackwithmumbai.com)"
       ]
     }
   },
@@ -113,33 +161,90 @@ export const HACKATHON_DETAILS = {
   schedule: [
     { time: "09:30", title: "CHECK-IN & BADGE PICKUP", phase: "PHASE 01", description: "Registration desk opens. Hacker badge distribution, welcome swag kits, breakfast & coffee refuel." },
     { time: "10:00", title: "PORTAL OPEN & CEREMONY", phase: "PHASE 02", description: "Opening keynote by Hack With India leadership. Domain problem statements revealed & submission portal live." },
-    { time: "10:30", title: "BUILD MODE ENGAGED", phase: "PHASE 03", description: "The 36-Hour National Hack begins! Discord war rooms open. Mentorship Round 1: Architecture review." },
+    { time: "10:30", title: "BUILD MODE ENGAGED", phase: "PHASE 03", description: "The 36-Hour National Hack begins on campus! Mentorship Round 1: Architecture review." },
     { time: "13:00", title: "CHECKPOINT & REVIEW", phase: "PHASE 04", description: "Mid-way code commits verification. Technical health-check with mentors & lunch recharge break." },
     { time: "15:00", title: "FINAL PUSH & SUBMISSION", phase: "PHASE 05", description: "Code freeze countdown. GitHub repository lock, project video demo upload, and pitch deck finalization." },
     { time: "16:00", title: "TIME UP & GRAND FINALE", phase: "PHASE 06", description: "Stage presentations to national jury. Live Q&A, scoring, and the ₹1,50,000 podium award ceremony." }
   ],
   prizes: [
-    { place: "1ST", title: "GRAND CHAMPION", amount: "₹75,000", badge: "👑", perks: ["₹75,000 Direct Cash Prize", "Championship Trophy & Medals", "Direct VC Incubation Pitch", "₹50,000 Cloud Credits", "Wall of Fame Feature"] },
-    { place: "2ND", title: "FIRST RUNNER-UP", amount: "₹50,000", badge: "🥈", perks: ["₹50,000 Direct Cash Prize", "Silver Trophy", "₹25,000 Cloud Credits", "Internship Fast-Track", "Winner Certificate"] },
-    { place: "3RD", title: "SECOND RUNNER-UP", amount: "₹25,000", badge: "🥉", perks: ["₹25,000 Direct Cash Prize", "Bronze Memento", "₹15,000 Cloud Credits", "Mentor Network Access", "Exclusive Swag Kit"] }
+    {
+      place: "1ST",
+      title: "GRAND CHAMPION",
+      amount: "TBA",
+      badge: "👑",
+      perks: [
+        "Cash Prize (from ₹1,50,000 Total Pool — distribution TBA)",
+        "Championship Trophy for Winning Team",
+        "Internship Opportunities for All Team Members",
+        "Exclusive Event Merchandise & Goodies",
+        "Participation Certificates & University Incubation Opportunity"
+      ]
+    },
+    {
+      place: "2ND",
+      title: "FIRST RUNNER-UP",
+      amount: "TBA",
+      badge: "🥈",
+      perks: [
+        "Cash Prize (from ₹1,50,000 Total Pool — distribution TBA)",
+        "Runner-Up Trophy for Winning Team",
+        "Internship Opportunities for All Team Members",
+        "Exclusive Event Merchandise & Goodies",
+        "Participation Certificates & University Incubation Opportunity"
+      ]
+    },
+    {
+      place: "3RD",
+      title: "SECOND RUNNER-UP",
+      amount: "TBA",
+      badge: "🥉",
+      perks: [
+        "Cash Prize (from ₹1,50,000 Total Pool — distribution TBA)",
+        "Trophy for Winning Team",
+        "Internship Opportunities for All Team Members",
+        "Exclusive Event Merchandise & Goodies",
+        "Participation Certificates & University Incubation Opportunity"
+      ]
+    }
   ],
   rules: [
-    "Choose ANY domain: Pick any domain of your choice or combine multiple domains. The prize is ONE unified pool!",
-    "Open to all college students, independent developers, and tech enthusiasts nationwide.",
-    "Team Size: Strictly 2–4 members per team. Cross-college and cross-institutional teams are fully permitted.",
-    "All code must be developed during the 36-hour window. Pre-built projects are disqualified.",
-    "Projects must be on a public GitHub repo with regular timestamped commits throughout.",
-    "Industry mentors available 24/7 on the official Discord server.",
-    "You own 100% of the code and IP you build during the hackathon."
+    "Every team must consist of 2–4 eligible student participants (UG, PG, or Diploma) from India, Nepal, or Bhutan. Working professionals and solo participation are not permitted.",
+    "All participants must carry a valid college ID card and a government-issued photo ID throughout the event.",
+    "Projects must be developed during the hackathon. Submitting previously developed projects results in direct disqualification.",
+    "AI tools, open-source libraries, APIs, and development frameworks are permitted. Plagiarism, unauthorised copying, and duplicate submissions are prohibited.",
+    "Participants must remain on campus throughout the 36-hour hackathon. Leaving without prior approval results in disqualification (exceptions only for medical/exceptional cases).",
+    "Team member changes are generally not permitted except in exceptional circumstances approved by the organising committee. Decisions of judges and organisers are final and binding.",
+    "Intellectual Property: All projects and IP developed during HackWithMumbai 4.0 belong to Bharati Vidyapeeth (Deemed to be University), subject to applicable university policies and participant terms."
   ],
   faqs: [
-    { q: "Are there separate track prizes or is the prize unified?", a: "The prize is ONLY ONE unified grand prize pool! There are no separate track restrictions — you can choose ANY domain you like (or even combine multiple domains). All participants compete together on a single national leaderboard for the ₹1,50,000 podium prize pool (1st: ₹75k, 2nd: ₹50k, 3rd: ₹25k)!" },
-    { q: "Can I choose any domain or tech stack?", a: "Yes! You have 100% freedom to choose ANY domain — AI/ML, Web, Mobile, Cloud, Cybersecurity, Web3, IoT, or any wildcard idea. You are judged on innovation, execution, and impact, not restricted by rigid tracks." },
-    { q: "How does team registration work?", a: "Register your squad (2–4 members) directly on Unstop via the official Hack With Mumbai 4.0 portal. Covers 36-hour arena access for all teammates, mentorship, swag boxes, certificates, and eligibility for the ₹1,50,000 grand prize pool." },
-    { q: "Is this online, offline, or hybrid?", a: "Hybrid! Compete online via Discord War Room or attend at official Mumbai Arena + regional hubs nationwide." },
-    { q: "Can beginners participate?", a: "Yes! All skill levels welcome. We have 24/7 mentorship, starter templates, workshops, and dedicated beginner bounties." },
-    { q: "Can team members be from different colleges?", a: "Yes — multi-institutional cross-college teams are actively encouraged!" },
-    { q: "When are prizes disbursed?", a: "Within 7 business days after the ceremony via direct bank transfer, with official certificates and trophies." }
+    {
+      q: "What is the prize pool and how is it distributed?",
+      a: "The total cash prize pool is ₹1,50,000, with detailed prize distribution to be announced by the organising committee. Rewards also include trophies, goodies, exclusive merchandise, participation certificates, internships for all Top 3 team members, and university incubation opportunities."
+    },
+    {
+      q: "What are the tracks and problem statements?",
+      a: "HackWithMumbai 4.0 follows an Open Innovation approach. Official tracks and problem statements will be released before the registration deadline (15 February 2027) through official channels."
+    },
+    {
+      q: "What are the registration fee, dates and process?",
+      a: "Registration is exclusively on Unstop for ₹2,000 per team (non-refundable, same for 2, 3, or 4 members). Opens 25 December 2026 and closes 15 February 2027. Hackathon: 27–28 February 2027. All eligible registered teams participate offline — no elimination-based shortlist."
+    },
+    {
+      q: "Is the hackathon online, offline, or hybrid?",
+      a: "Strictly Offline – On Campus at Bharati Vidyapeeth (Deemed to be University), Dept. of Engineering & Technology, Plot No. KC1, Sector 3, Kharghar, Navi Mumbai – 410210. Separate accommodation & food are included; prior arrival on 26 Feb 2027 requires separate registration."
+    },
+    {
+      q: "Who is eligible to participate?",
+      a: "UG, PG, and Diploma students from recognised institutions across India, Nepal, and Bhutan (all academic streams). Working professionals are not eligible. Valid college ID and government-issued photo ID are compulsory."
+    },
+    {
+      q: "What are the team formation and key rules?",
+      a: "Teams must have 2–4 members (no solo entry) with one nominated Team Leader. Inter-college, inter-branch, and inter-specialisation teams are allowed. AI tools and open-source libraries are permitted. Participants must remain on campus for the full 36 hours."
+    },
+    {
+      q: "What must teams submit and how are projects judged?",
+      a: "Every team must submit a GitHub repository, working prototype, presentation (PPT), demo video, and technical documentation. Projects are evaluated across multiple checkpoints and a final presentation by industry, startup, and academia experts. Judges' decisions are final."
+    }
   ],
   sponsors: [
     { id: 1, name: "Civora Nexus", role: "Past Sponsor", logo: "/images/sponsors/civora-nexus.png", theme: "light" },

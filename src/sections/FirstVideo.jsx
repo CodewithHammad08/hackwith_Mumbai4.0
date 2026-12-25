@@ -59,9 +59,9 @@ const FirstVideo = () => {
         {/* Venue & Date Tagline */}
         <p className="text-[#fff9cb] text-xs sm:text-base md:text-xl font-round-bold uppercase font-extrabold tracking-widest mt-3 sm:mt-4 drop-shadow-[0_4px_15px_rgba(0,0,0,0.9)] max-w-3xl flex items-center justify-center gap-2 flex-wrap">
           <MapPin className="w-4 h-4 text-[#e63946] inline shrink-0" />
-          <span>BVUDET NM CAMPUS, NAVI MUMBAI</span>
+          <span>BVUDET, NAVI MUMBAI</span>
           <span className="text-white/60">•</span>
-          <span>27 FEBRUARY 2027</span>
+          <span>27–28 FEBRUARY 2027</span>
         </p>
       </div>
     </section>

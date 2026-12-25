@@ -38,8 +38,8 @@ const ComingSoonPopup = ({ isOpen, onClose }) => {
         domain: formData.domain,
         college: formData.college || "Tech University",
         tier: "TEAM SQUAD VIP PASS (2–4 MEMBERS)",
-        fee: "OFFICIAL UNSTOP PORTAL",
-        perks: "Guaranteed Early Team Slot • 1-on-1 Discord War Room Access • VIP Team Swag Kit"
+        fee: "₹2,000 / TEAM (UNSTOP EXCLUSIVE)",
+        perks: "Offline – On Campus • Accommodation, Food, Goodies & Certificates Included"
       });
       setIsSubmitting(false);
     }, 700);
@@ -104,7 +104,7 @@ const ComingSoonPopup = ({ isOpen, onClose }) => {
                   HACK WITH MUMBAI 4.0
                 </h3>
                 <p className="text-pink text-xs md:text-sm font-bold uppercase tracking-wider mt-1">
-                  36-Hour National Team Hackathon • 27 February 2027
+                  36-Hour National Team Hackathon • 27–28 February 2027 • Offline
                 </p>
                 <p className="text-gray-300 text-xs md:text-sm font-sans mt-2 max-w-md mx-auto">
                   Assemble your squad of <strong>2 to 4 members</strong>. Reserve your <strong>Priority Early-Bird Team Spot</strong> now to get notified first when portal opens!
@@ -127,8 +127,8 @@ const ComingSoonPopup = ({ isOpen, onClose }) => {
                   </div>
                 </div>
                 <div className="text-right">
-                  <span className="text-base sm:text-lg font-round-bold font-black text-[#e63946]">UNSTOP</span>
-                  <span className="text-[10px] font-bold block text-neutral-700">2–4 Members</span>
+                  <span className="text-base sm:text-lg font-round-bold font-black text-[#e63946]">₹2,000</span>
+                  <span className="text-[10px] font-bold block text-neutral-700">Per Team (2–4)</span>
                 </div>
               </div>
 
@@ -201,7 +201,7 @@ const ComingSoonPopup = ({ isOpen, onClose }) => {
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
                   <div>
                     <label className="block text-[11px] font-bold text-gray-300 mb-1">
-                      College / Institute / Company *
+                      College / Educational Institution *
                     </label>
                     <input
                       required
@@ -276,7 +276,7 @@ const ComingSoonPopup = ({ isOpen, onClose }) => {
               {/* Event quick metrics */}
               <div className="flex items-center justify-around pt-3 border-t border-neutral-800 text-[11px] font-bold text-neutral-400">
                 <span className="flex items-center gap-1 text-yellow">
-                  <Calendar className="w-3.5 h-3.5" /> 27 February 2027
+                  <Calendar className="w-3.5 h-3.5" /> 27–28 February 2027
                 </span>
                 <span className="flex items-center gap-1 text-pink">
                   <Clock className="w-3.5 h-3.5" /> 36 Hours

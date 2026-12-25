@@ -76,7 +76,7 @@ const HackVerseHero = ({ onOpenRegister }) => {
 
             {/* Subtitle */}
             <p className="font-inter text-xs xs:text-sm sm:text-base md:text-lg text-[#f6efe2] max-w-[92%] sm:max-w-lg leading-snug sm:leading-relaxed mb-28 xs:mb-32 sm:mb-4 drop-shadow-[0_2px_12px_rgba(0,0,0,0.98)]">
-              30 hours. One city. Build something wanted in every state. 27 February 2027 • BVUDET NM.
+              36 hours. Limitless innovation. Real-world impact. 27–28 February 2027 • Offline – BVUDET, Navi Mumbai.
             </p>
 
             {/* 5 Wanted Level Stars */}

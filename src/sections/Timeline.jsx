@@ -912,7 +912,7 @@ const Timeline = () => {
                   : "READY // SCROLL TO ADVANCE"}
               </span>
               <span className="hidden sm:inline text-neutral-500">
-                27 FEBRUARY 2027 • BVUDET NAVI MUMBAI
+                27–28 FEBRUARY 2027 • BVUDET, NAVI MUMBAI
               </span>
             </div>
           </div>

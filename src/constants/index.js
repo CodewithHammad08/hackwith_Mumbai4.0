@@ -8,25 +8,25 @@ export const useMaskSettings = () => {
   if (isMobile) {
     return {
       initialMaskPos: "50% 50%",
-      initialMaskSize: "600% 600%",
-      maskPos: "50% 25%",
-      maskSize: "50% 50%",
+      initialMaskSize: "auto 500%",
+      maskPos: "50% 38%",
+      maskSize: "auto 38%",
     };
   }
 
   if (isTablet) {
     return {
       initialMaskPos: "50% 50%",
-      initialMaskSize: "800% 800%",
-      maskPos: "50% 22%",
-      maskSize: "30% 30%",
+      initialMaskSize: "auto 650%",
+      maskPos: "50% 38%",
+      maskSize: "auto 46%",
     };
   }
 
   return {
     initialMaskPos: "50% 50%",
-    initialMaskSize: "1000% 1000%",
-    maskPos: "50% 22%",
-    maskSize: "20% 20%",
+    initialMaskSize: "auto 800%",
+    maskPos: "50% 42%",
+    maskSize: "auto 54%",
   };
 };

@@ -125,7 +125,7 @@ const RulebookAndProblems = () => {
               </h3>
               
               <p className="text-xs md:text-sm text-gray-300 mb-6 leading-relaxed">
-                All official domain statements, curated industry briefs, and real-world sponsor challenge tracks are encrypted and will be unveiled simultaneously at kickoff.
+                HackWithMumbai 4.0 follows an Open Innovation approach. Official tracks and problem statements will be released before the registration deadline (15 February 2027) through official channels.
               </p>
             </div>
 
@@ -236,10 +236,11 @@ const RulebookAndProblems = () => {
             {/* Modal Footer with Highlights */}
             <div className="bg-[#191624] px-4 sm:px-6 py-3 border-t-2 border-black flex flex-col sm:flex-row items-center justify-between gap-3 text-xs">
               <div className="flex flex-wrap items-center gap-x-4 gap-y-1 text-neutral-300 font-mono text-[11px] sm:text-xs">
-                <span>📍 BVUDET NM Campus</span>
+                <span>📍 BVUDET, Navi Mumbai</span>
+                <span>📅 27–28 Feb 2027</span>
                 <span>⏱️ 36 Hours</span>
                 <span>👥 2–4 Members</span>
-                <span>🏆 ₹1,50,000 Podium</span>
+                <span>🏆 ₹1,50,000 Prize Pool</span>
               </div>
 
               <div className="flex items-center gap-2 w-full sm:w-auto justify-end">

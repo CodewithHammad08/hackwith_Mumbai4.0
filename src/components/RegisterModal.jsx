@@ -46,7 +46,7 @@ const RegisterModal = ({ isOpen, onClose }) => {
         teamSize: formData.teamSize,
         track: formData.track,
         college: formData.college || "National Tech Institute",
-        date: "27 February 2027",
+        date: "27–28 February 2027",
         issuedAt: new Date().toLocaleDateString(),
       });
       setIsSubmitting(false);
@@ -120,9 +120,9 @@ const RegisterModal = ({ isOpen, onClose }) => {
 
                 <div className="text-right ml-auto">
                   <div className="text-xl md:text-2xl font-round-bold font-black text-[#e63946] leading-none">
-                    TEAM PASS
+                    ₹2,000
                   </div>
-                  <div className="text-[11px] font-bold text-black/60 uppercase">2–4 Members</div>
+                  <div className="text-[11px] font-bold text-black/60 uppercase">Per Team (2–4)</div>
                 </div>
               </div>
 
@@ -130,7 +130,7 @@ const RegisterModal = ({ isOpen, onClose }) => {
               <div className="bg-[#1b1926] border border-pink/30 p-3 rounded-lg flex items-start gap-3 text-xs md:text-sm text-gray-300">
                 <Sparkles className="w-5 h-5 text-yellow shrink-0 mt-0.5" />
                 <span>
-                  <strong>Organised by Hack With India • BVUDET Navi Mumbai:</strong> Strictly 2 to 4 members per team. Includes 36-hour arena entry for all teammates, 1-on-1 industry mentorship, verified certificates, food & redbull, swag packs, and eligibility for the <strong>₹1,50,000 Podium Prize Pool</strong>.
+                  <strong>BVUDET, Navi Mumbai • Offline – On Campus:</strong> ₹2,000 per team (non-refundable, 2–4 members). Includes accommodation, food &amp; refreshments, goodies &amp; merchandise, participation certificates, workspace access, mentorship, and eligibility for the <strong>₹1,50,000 Total Cash Prize Pool</strong>.
                 </span>
               </div>
 
@@ -223,7 +223,7 @@ const RegisterModal = ({ isOpen, onClose }) => {
 
                   <div>
                     <label className="block text-xs font-bold text-gray-300 mb-1">
-                      College / University / Organization *
+                      College / Educational Institution *
                     </label>
                     <input
                       required
@@ -473,7 +473,7 @@ const RegisterModal = ({ isOpen, onClose }) => {
 
                 <div className="pt-3 border-t-2 border-dashed border-black/40 flex items-center justify-between text-[11px] font-bold">
                   <div>
-                    <span>Event Date: <strong>27 February 2027</strong></span>
+                    <span>Event Date: <strong>27–28 February 2027</strong></span>
                     <br />
                     <span>Duration: <strong>36 Hours Non-Stop</strong></span>
                   </div>
@@ -495,13 +495,13 @@ const RegisterModal = ({ isOpen, onClose }) => {
                 </button>
 
                 <a
-                  href="https://discord.com"
+                  href="https://www.instagram.com/hwi_bvudet_nm/"
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="bg-[#5865F2] hover:bg-[#4752c4] text-white py-2.5 px-3 rounded text-xs font-bold flex items-center justify-center gap-1.5 transition-colors cursor-pointer"
+                  className="bg-gradient-to-r from-[#833ab4] via-[#fd1d1d] to-[#fcb045] hover:opacity-90 text-white py-2.5 px-3 rounded text-xs font-bold flex items-center justify-center gap-1.5 transition-opacity cursor-pointer"
                 >
                   <ExternalLink className="w-4 h-4" />
-                  Join Discord Room
+                  @hwi_bvudet_nm
                 </a>
 
                 <button

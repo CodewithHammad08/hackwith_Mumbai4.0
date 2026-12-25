@@ -2,16 +2,15 @@ import { Zap, Sparkles, Trophy, Clock, Flame, Shield } from "lucide-react";
 
 const Marquee = () => {
   const items = [
-    { text: "HACK WITH MUMBAI 4.0", icon: <Zap className="w-4 h-4 text-[#ffd23f]" /> },
-    { text: "ORGANISED BY HACK WITH INDIA", icon: <Sparkles className="w-4 h-4 text-[#ffb0c4]" /> },
-    { text: "CHOOSE ANY DOMAIN", icon: <Flame className="w-4 h-4 text-[#fff9cb]" /> },
-    { text: "ONE UNIFIED GRAND PRIZE", icon: <Trophy className="w-4 h-4 text-[#ffd23f]" /> },
-    { text: "36 HOURS NON-STOP", icon: <Clock className="w-4 h-4 text-[#05d9e8]" /> },
-    { text: "₹1,50,000 PODIUM PRIZES", icon: <Trophy className="w-4 h-4 text-[#ffd23f]" /> },
-    { text: "TEAM REGISTRATION (2–4 MEMBERS)", icon: <Shield className="w-4 h-4 text-[#ffb0c4]" /> },
-    { text: "TEAM SQUAD (2–4 MEMBERS)", icon: <Flame className="w-4 h-4 text-[#ffd23f]" /> },
-    { text: "REGISTER ON UNSTOP", icon: <Sparkles className="w-4 h-4 text-[#ffd23f]" /> },
-    { text: "BVUDET NM CAMPUS", icon: <Zap className="w-4 h-4 text-[#05d9e8]" /> },
+    { text: "HACKWITHMUMBAI 4.0", icon: <Zap className="w-4 h-4 text-[#ffd23f]" /> },
+    { text: "27–28 FEBRUARY 2027", icon: <Flame className="w-4 h-4 text-[#fff9cb]" /> },
+    { text: "OFFLINE – ON CAMPUS", icon: <Sparkles className="w-4 h-4 text-[#ffb0c4]" /> },
+    { text: "36 CONTINUOUS HOURS", icon: <Clock className="w-4 h-4 text-[#05d9e8]" /> },
+    { text: "₹1,50,000 CASH PRIZE POOL", icon: <Trophy className="w-4 h-4 text-[#ffd23f]" /> },
+    { text: "₹2,000 PER TEAM (2–4 MEMBERS)", icon: <Shield className="w-4 h-4 text-[#ffb0c4]" /> },
+    { text: "REG OPENS 25 DEC • CLOSES 15 FEB", icon: <Flame className="w-4 h-4 text-[#ffd23f]" /> },
+    { text: "EXCLUSIVELY ON UNSTOP", icon: <Sparkles className="w-4 h-4 text-[#ffd23f]" /> },
+    { text: "BVUDET, KHARGHAR, NAVI MUMBAI", icon: <Zap className="w-4 h-4 text-[#05d9e8]" /> },
   ];
 
   return (

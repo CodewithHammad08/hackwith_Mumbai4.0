@@ -127,14 +127,15 @@ export const CLUB_FOOTER_DATA = {
   mission:
     "Bridging the chasm between academic theory and production code through 24-to-36-hour buildathons, hands-on bootcamps, and open developer infrastructure.",
   campusAddress:
-    "Bharati Vidyapeeth (Deemed to be University), Department of Engineering & Technology, Sector 3, Belpada, Kharghar, Navi Mumbai – 410210",
+    "Bharati Vidyapeeth (Deemed to be University), Department of Engineering and Technology, Plot No. KC1, Sector 3, Kharghar, Navi Mumbai – 410210, Maharashtra, India",
   email: "hackwithindia.bvdu@gmail.com",
   emailLabel: "HackWithIndia BVDU",
   mapsUrl: "https://maps.app.goo.gl/3Fkd49yz2BPXfqBw7",
   chapterPortalUrl: "https://hwi-murex.vercel.app",
+  websiteUrl: "https://hackwithmumbai.com",
   unstopUrl: UNSTOP_REGISTRATION_URL,
   socials: {
-    instagram: "https://www.instagram.com/hwi.bvudet_nm?exln=MTk5NDVrMDJtZ2d2Nw==",
+    instagram: "https://www.instagram.com/hwi_bvudet_nm/",
     linkedin: "https://www.linkedin.com/company/hackwithindia-bvudet-nm-chapter/",
     github: "https://github.com/CodewithHammad08/hackwith_Mumbai4.0",
     whatsapp: "https://chat.whatsapp.com/KZ43GI9u32kLV6Gt24FQN4?mode=hq2tswa",

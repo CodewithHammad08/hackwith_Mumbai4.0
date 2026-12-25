@@ -8,8 +8,27 @@ const NavBar = ({ onOpenRegister }) => {
   const [isNavOpen, setIsNavOpen] = useState(false);
   const [isPinned, setIsPinned] = useState(false);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+  const [isHeroDone, setIsHeroDone] = useState(false);
   const timeoutRef = useRef(null);
   const wasMobileOpenRef = useRef(false);
+
+  // Reveal desktop floating navbar only after the Hero scroll finishes and the HWI chapter logo arrives
+  useEffect(() => {
+    if (typeof window === "undefined") return;
+    const checkScroll = () => {
+      const threshold = Math.round(window.innerHeight * 1.35);
+      const done = window.scrollY >= threshold;
+      setIsHeroDone(done);
+      if (!done) setIsNavOpen(false);
+    };
+    checkScroll();
+    window.addEventListener("scroll", checkScroll, { passive: true });
+    window.addEventListener("resize", checkScroll, { passive: true });
+    return () => {
+      window.removeEventListener("scroll", checkScroll);
+      window.removeEventListener("resize", checkScroll);
+    };
+  }, []);
 
   // Lock background Lenis/document scroll & support Escape when mobile drawer is open
   useEffect(() => {
@@ -192,11 +211,16 @@ const NavBar = ({ onOpenRegister }) => {
         onMouseLeave={handleMouseLeave}
         style={{
           transition: isNavOpen
-            ? "width 0.92s cubic-bezier(0.22, 1, 0.36, 1), border-radius 0.92s cubic-bezier(0.22, 1, 0.36, 1), background-color 0.6s ease, box-shadow 0.8s ease"
-            : "width 0.65s cubic-bezier(0.25, 1, 0.5, 1), border-radius 0.65s cubic-bezier(0.25, 1, 0.5, 1), background-color 0.4s ease, box-shadow 0.5s ease",
-          willChange: "width, transform",
+            ? "width 0.92s cubic-bezier(0.22, 1, 0.36, 1), border-radius 0.92s cubic-bezier(0.22, 1, 0.36, 1), background-color 0.6s ease, box-shadow 0.8s ease, opacity 0.45s ease, transform 0.45s cubic-bezier(0.22, 1, 0.36, 1)"
+            : "width 0.65s cubic-bezier(0.25, 1, 0.5, 1), border-radius 0.65s cubic-bezier(0.25, 1, 0.5, 1), background-color 0.4s ease, box-shadow 0.5s ease, opacity 0.45s ease, transform 0.45s cubic-bezier(0.22, 1, 0.36, 1)",
+          willChange: "width, transform, opacity",
         }}
-        className={`hidden md:flex fixed left-1/2 -translate-x-1/2 z-[100] select-none pointer-events-auto overflow-hidden ${
+        aria-hidden={!isHeroDone}
+        className={`hidden md:flex fixed left-1/2 -translate-x-1/2 z-[100] select-none overflow-hidden ${
+          isHeroDone
+            ? "opacity-100 translate-y-0 pointer-events-auto"
+            : "opacity-0 -translate-y-4 pointer-events-none"
+        } ${
           isNavOpen
             ? "top-5 md:top-6 w-[95vw] lg:w-[92vw] max-w-6xl rounded-2xl md:rounded-full bg-[rgba(10,8,22,0.82)] backdrop-blur-2xl backdrop-saturate-150 border border-white/20 shadow-[inset_0_1px_2px_rgba(255,255,255,0.22),0_24px_60px_rgba(0,0,0,0.9),0_0_35px_rgba(230,26,86,0.35)] py-2 px-3 md:px-6 items-center justify-between"
             : "top-5 md:top-6 w-12 h-12 md:w-14 md:h-14 rounded-full bg-[rgba(10,8,22,0.75)] backdrop-blur-xl border border-white/20 shadow-[inset_0_1px_2px_rgba(255,255,255,0.3),0_10px_25px_rgba(0,0,0,0.6),0_0_22px_rgba(230,26,86,0.5)] hover:shadow-[inset_0_1px_2px_rgba(255,255,255,0.4),0_14px_35px_rgba(0,0,0,0.75),0_0_32px_rgba(230,26,86,0.9)] hover:scale-105 items-center justify-center cursor-pointer"

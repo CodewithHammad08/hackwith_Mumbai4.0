@@ -44,7 +44,7 @@ const Lucia = () => {
           <h1>THE SYNDICATE</h1>
           <h2>Bring your squad. Dominate the 36-hour national leaderboard.</h2>
           <p>
-            Life in tech moves fast. When two to four focused engineers unite—frontend virtuoso, backend architect, AI specialist, and pitch lead—groundbreaking products are shipped in record time. Form your squad of 2 to 4 members for <strong>Hack With Mumbai 4.0</strong>, combine brainpower, and aim straight for the <strong>₹75,000 Grand Championship</strong> organised by Hack With India.
+            Life in tech moves fast. When two to four focused engineers unite—frontend virtuoso, backend architect, AI specialist, and pitch lead—groundbreaking products are shipped in record time. Form your squad of 2 to 4 members for <strong>HackWithMumbai 4.0</strong>, combine brainpower, and compete offline for the <strong>₹1,50,000 Total Cash Prize Pool</strong> at BVUDET, Navi Mumbai.
           </p>
         </div>
 
@@ -60,23 +60,23 @@ const Lucia = () => {
               </h3>
             </div>
             <div className="text-right">
-              <span className="text-xl sm:text-2xl font-round-bold font-black text-[#e63946]">UNSTOP</span>
-              <span className="text-[10px] font-bold block text-neutral-700">2–4 Devs Squad</span>
+              <span className="text-xl sm:text-2xl font-round-bold font-black text-[#e63946]">₹2,000</span>
+              <span className="text-[10px] font-bold block text-neutral-700">Per Team (2–4)</span>
             </div>
           </div>
 
           <ul className="text-xs space-y-1.5 font-bold">
             <li className="flex items-center gap-2">
               <Check className="w-4 h-4 text-green-700 shrink-0" />
-              <span>Full Access for all 2 to 4 Team Members</span>
+              <span>Accommodation, Food, Goodies &amp; Certificates Included</span>
             </li>
             <li className="flex items-center gap-2">
               <Check className="w-4 h-4 text-green-700 shrink-0" />
-              <span>Eligible for ₹75,000 Grand Champion Trophy across ANY Domain</span>
+              <span>Eligible for ₹1,50,000 Total Cash Prize Pool &amp; Trophies</span>
             </li>
             <li className="flex items-center gap-2">
               <Check className="w-4 h-4 text-green-700 shrink-0" />
-              <span>Direct VC Incubation & Fast-Track Interview Referrals</span>
+              <span>Internships for Top 3 Teams &amp; University Incubation</span>
             </li>
           </ul>
         </div>
@@ -86,7 +86,7 @@ const Lucia = () => {
         </div>
 
         <p className="max-w-xl lg:ps-32 ps-10 mt-6 text-sm text-gray-300">
-          Cross-institutional squads and multi-disciplinary teams across India are fully encouraged to participate in Hack With Mumbai 4.0.
+          Open to UG, PG, and Diploma student innovators from across India, Nepal, and Bhutan. Inter-college, inter-branch, and inter-specialisation teams are welcome.
         </p>
       </div>
     </section>

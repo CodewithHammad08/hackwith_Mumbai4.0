@@ -1307,8 +1307,8 @@ const Domains = () => {
               <p className="text-xs md:text-sm text-zinc-300 mt-1 max-w-xl">
                 Whether you build an autonomous AI agent, a full-stack SaaS, a
                 cross-platform mobile app, or a hardware hack — all domains
-                compete equally for the grand cash prize, trophies, and direct
-                VC incubation!
+                compete equally for the grand cash prize, trophies, internships
+                for Top 3 teams, and university incubation support!
               </p>
             </div>
           </div>
