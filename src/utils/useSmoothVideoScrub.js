@@ -45,8 +45,8 @@ export function useSmoothVideoScrub(videoRef, containerRef, options = {}) {
       ("ontouchstart" in window) ||
       (typeof window !== "undefined" && window.innerWidth < 768)
     );
-    const lerpFactor = isLowEnd ? 0.35 : 0.22;
-    const minSeekDelta = isLowEnd ? 0.025 : 0.015;
+    const lerpFactor = isLowEnd ? 0.24 : 0.16;
+    const minSeekDelta = isLowEnd ? 0.012 : 0.008;
 
     // Configure video attributes for optimal scrubbing without saturating initial mobile network
     video.pause();
@@ -117,28 +117,17 @@ export function useSmoothVideoScrub(videoRef, containerRef, options = {}) {
 
       isSeeking = true;
       if (watchdogTimer) clearTimeout(watchdogTimer);
-      // Generous 350ms watchdog so low-end decoders have ample time to finish
+      // Generous 250ms watchdog so slower decoders finish without getting prematurely cancelled
       watchdogTimer = setTimeout(() => {
         if (!isDestroyed && isSeeking) {
           unlockDecoder();
         }
-      }, 350);
+      }, 250);
 
       try {
         video.currentTime = safeTime;
       } catch {
         unlockDecoder();
-      }
-
-      // Synchronize with compositor when supported
-      if ("requestVideoFrameCallback" in video) {
-        try {
-          video.requestVideoFrameCallback(() => {
-            unlockDecoder();
-          });
-        } catch {
-          // Handled by 'seeked' event
-        }
       }
     };
 
@@ -148,22 +137,27 @@ export function useSmoothVideoScrub(videoRef, containerRef, options = {}) {
 
     video.addEventListener("seeked", handleSeeked);
 
-    // Continuous smooth animation loop
+    // On-demand smooth animation loop (sleeps at 0% CPU when settled)
+    const ensureLoop = () => {
+      if (isDestroyed || rafId !== null) return;
+      rafId = requestAnimationFrame(tick);
+    };
+
     const tick = () => {
+      rafId = null;
       if (isDestroyed) return;
 
       if (isVisible && video.duration && !isNaN(video.duration)) {
         const diff = targetTime - currentTime;
         if (Math.abs(diff) > 0.002) {
           currentTime += diff * lerpFactor;
-        } else {
+          dispatchSeek(currentTime);
+          rafId = requestAnimationFrame(tick);
+        } else if (Math.abs(diff) > 0) {
           currentTime = targetTime;
+          dispatchSeek(currentTime);
         }
-
-        dispatchSeek(currentTime);
       }
-
-      rafId = requestAnimationFrame(tick);
     };
 
     // Snappier pin runway on portrait mobile devices
@@ -180,12 +174,14 @@ export function useSmoothVideoScrub(videoRef, containerRef, options = {}) {
       anticipatePin: 1,
       onToggle: (self) => {
         isVisible = self.isActive;
+        if (self.isActive) ensureLoop();
       },
       onUpdate: (self) => {
         if (isDestroyed) return;
         isVisible = true;
         if (video.duration && !isNaN(video.duration)) {
           targetTime = self.progress * video.duration;
+          ensureLoop();
         }
         if (onProgress) onProgress(self.progress, self);
       },
@@ -196,6 +192,7 @@ export function useSmoothVideoScrub(videoRef, containerRef, options = {}) {
       targetTime = st.progress * video.duration;
       currentTime = targetTime;
       dispatchSeek(currentTime);
+      ensureLoop();
     };
 
     // Ensure any ScrollTriggers below this pinned video recalculate their offsets
@@ -214,8 +211,6 @@ export function useSmoothVideoScrub(videoRef, containerRef, options = {}) {
       video.addEventListener("loadeddata", handleLoadedMetadata, { once: true });
       video.addEventListener("canplay", handleLoadedMetadata, { once: true });
     }
-
-    rafId = requestAnimationFrame(tick);
 
     return () => {
       isDestroyed = true;
