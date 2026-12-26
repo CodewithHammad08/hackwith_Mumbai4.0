@@ -77,7 +77,7 @@ const Hero = () => {
       {/* 1. Base Cover Layer — 100% visible at rest (Scroll 0) */}
       <div className="size-full absolute inset-0 hero-base-cover pointer-events-none overflow-hidden">
         <img src="/images/hero-bg.webp" alt="background" className="size-full object-cover scale-out" />
-        <img src="/images/hero-text-cutout.png" alt="hero-logo" className="title-logo fade-out" />
+        <img src="/images/hero-text-cutout.png?v=mumbai4" alt="Hack With Mumbai 4.0" className="title-logo fade-out" />
         
         {/* Hackathon Registration teaser badge */}
         <div className="trailer-logo fade-out text-center">
@@ -94,7 +94,7 @@ const Hero = () => {
 
       {/* 3. Overlay Logo -> Changes to HWI Logo at end of GTA scroll reveal */}
       <div className="fake-logo-wrapper pointer-events-none flex items-center justify-center">
-        <img src="/images/hwi4-mask-logo.png" alt="Hack With India 4.0" className="overlay-logo" />
+        <img src="/images/hwi4-mask-logo.png?v=mumbai4" alt="Hack With Mumbai 4.0" className="overlay-logo" />
 
         <div className="hwi-reveal-logo absolute inset-0 flex items-center justify-center opacity-0">
           <img
