@@ -178,7 +178,7 @@ const App = () => {
       <PostCard onOpenRegister={handleOpenRegister} />
 
       {/* 10.5. Interactive Event Venue Map Card */}
-      <section aria-label="Event Venue Location" className="relative z-30 py-6 md:py-10 px-4 flex justify-center">
+      <section id="venue" aria-label="Event Venue Location" className="relative z-30 py-6 md:py-10 px-4 flex justify-center">
         <LocationMap
           eyebrow="EVENT ARENA LOCATION"
           location="BVUDET, Navi Mumbai"

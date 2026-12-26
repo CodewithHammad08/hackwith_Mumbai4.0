@@ -1,0 +1,105 @@
+{
+  "version": "1.0",
+  "generatedAt": "2026-12-26T23:32:00+05:30",
+  "siteName": "Hack With Mumbai 4.0",
+  "canonicalUrl": "https://hack-with-mumbai-40.vercel.app/",
+  "sitemapUrl": "https://hack-with-mumbai-40.vercel.app/sitemap.xml",
+  "llmsTxtUrl": "https://hack-with-mumbai-40.vercel.app/llms.txt",
+  "brochureUrl": "https://hack-with-mumbai-40.vercel.app/readme/HWI%20BROCHERS%20.pdf",
+  "registrationUrl": "https://unstop.com/p/hack-with-mumbai-20-bharati-vidyapeeth-deemed-university-department-of-engineering-and-technology-navi-mumbai-1889868",
+  "geo": {
+    "region": "IN-MH",
+    "country": "India",
+    "state": "Maharashtra",
+    "city": "Navi Mumbai",
+    "locality": "Kharghar",
+    "postalCode": "410210",
+    "venueName": "Bharati Vidyapeeth (Deemed to be University), Department of Engineering and Technology (BVUDET)",
+    "streetAddress": "Plot No. KC1, Sector 3, Kharghar, Navi Mumbai – 410210",
+    "latitude": 19.0305,
+    "longitude": 73.059
+  },
+  "primaryKeywords": [
+    "Hack With Mumbai 4.0",
+    "HackWithMumbai 4.0",
+    "Hack With Mumbai",
+    "HackWithMumbai",
+    "HWM 4.0",
+    "Hack With India BVUDET",
+    "BVUDET Navi Mumbai hackathon",
+    "Kharghar hackathon 2027",
+    "Navi Mumbai hackathon 2027",
+    "Mumbai hackathon 2027",
+    "36 hour national hackathon India",
+    "Unstop hackathon Mumbai 2027"
+  ],
+  "indexEntries": [
+    {
+      "id": "home",
+      "url": "https://hack-with-mumbai-40.vercel.app/",
+      "title": "Hack With Mumbai 4.0 (2027) | 36-Hour National Hackathon • BVUDET Navi Mumbai",
+      "description": "36-hour continuous national-level offline hackathon on 27–28 February 2027 at BVUDET, Kharghar, Navi Mumbai. ₹1,50,000 prize pool. Register teams (2–4) on Unstop.",
+      "keywords": ["Hack With Mumbai 4.0", "Hack With India", "27 February 2027", "BVUDET", "Unstop"]
+    },
+    {
+      "id": "about",
+      "url": "https://hack-with-mumbai-40.vercel.app/#about",
+      "title": "About Hack With India (HWI) BVUDET-NM Chapter",
+      "description": "India's student-led developer collective bridging academic theory and real-world engineering through 36-hour hackathons, 1-on-1 mentorship, and technical workshops."
+    },
+    {
+      "id": "domains",
+      "url": "https://hack-with-mumbai-40.vercel.app/#domains",
+      "title": "Hackathon Domains — Open Innovation (Single National Leaderboard)",
+      "description": "Choose any domain: AI/ML & Agentic Systems, Web & Full-Stack Apps, Mobile & Cross-Platform Apps, Cloud Infra & Cybersecurity, Web3 & Blockchain, or Open Innovation / Wildcard."
+    },
+    {
+      "id": "timeline",
+      "url": "https://hack-with-mumbai-40.vercel.app/#timeline",
+      "title": "36-Hour Event Timeline — 27–28 February 2027",
+      "description": "Check-in at 09:30, Opening Ceremony & problem release at 10:00, Build Mode at 10:30, Checkpoint Reviews, Final Submission Lock, and ₹1,50,000 Grand Finale Awards."
+    },
+    {
+      "id": "venue",
+      "url": "https://hack-with-mumbai-40.vercel.app/#venue",
+      "title": "Campus Venue & Map — BVUDET, Kharghar, Navi Mumbai (19.0305° N, 73.0590° E)",
+      "description": "Offline on-campus arena at Bharati Vidyapeeth (Deemed to be University), Department of Engineering & Technology, Plot No. KC1, Sector 3, Kharghar, Navi Mumbai – 410210."
+    },
+    {
+      "id": "prizes",
+      "url": "https://hack-with-mumbai-40.vercel.app/#prizes",
+      "title": "₹1,50,000 Podium Prize Pool, Internships & University Incubation",
+      "description": "Top 3 teams earn cash awards from the ₹1,50,000 pool, championship trophies, internship opportunities for all team members, merchandise, and university incubation."
+    },
+    {
+      "id": "rulebook",
+      "url": "https://hack-with-mumbai-40.vercel.app/#rulebook",
+      "title": "Official HWI Brochure (PDF), Rulebook & Open Innovation Briefs",
+      "description": "Download or preview the official Hack With India brochure PDF, review 2–4 member team protocols, and track problem statement embargo release."
+    },
+    {
+      "id": "past-events",
+      "url": "https://hack-with-mumbai-40.vercel.app/#past-events",
+      "title": "Previous Editions Archive — 9 Events Including HWM 1.0, HWM 2.0, RocketRide & Zero Internet CTF",
+      "description": "Explore Hack With Mumbai 1.0 (247 builders), Build IT Tour 2.0 at Microsoft Office Mumbai, HWM 2.0 (280 builders, 40+ colleges), Zero2Web3, RocketRide Buildathon, and Zero Internet CTF."
+    },
+    {
+      "id": "rules-faq",
+      "url": "https://hack-with-mumbai-40.vercel.app/#rules",
+      "title": "Rules, Eligibility & Frequently Asked Questions (FAQ)",
+      "description": "Answers on ₹2,000 team fee, 2–4 member teams, UG/PG/Diploma eligibility across India, Nepal & Bhutan, offline campus accommodation & meals, and judging criteria."
+    },
+    {
+      "id": "organizers",
+      "url": "https://hack-with-mumbai-40.vercel.app/#organizers",
+      "title": "Organisers & Chapter Command — 2026–27 Core Team",
+      "description": "Meet Krishnakant Sharma (President), Vanshika Chandra (Vice-President), Arham Khan (Technical Head), and Aaryan Patil (Technical Co-Head)."
+    },
+    {
+      "id": "brochure-pdf",
+      "url": "https://hack-with-mumbai-40.vercel.app/readme/HWI%20BROCHERS%20.pdf",
+      "title": "Hack With India Official Brochure & Event Dossier (PDF)",
+      "description": "Official 14-page downloadable PDF brochure detailing HWI community reach, past hackathons, sponsorship tiers, and organiser contacts."
+    }
+  ]
+}

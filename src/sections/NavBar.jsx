@@ -165,7 +165,7 @@ const NavBar = ({ onOpenRegister }) => {
           <div className="w-8 h-8 rounded-full overflow-hidden shadow-[0_0_12px_rgba(230,26,86,0.65)] flex items-center justify-center shrink-0">
             <img
               src="/images/hackwithindia-bvudet-logo.png"
-              alt="Logo"
+              alt="Hack With India BVUDET Navi Mumbai Chapter Official Logo"
               className="w-full h-full object-cover rounded-full"
             />
           </div>

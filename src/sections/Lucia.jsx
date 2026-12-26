@@ -48,8 +48,8 @@ const Lucia = () => {
             </span>
           </div>
 
-          <h1>THE SYNDICATE</h1>
-          <h2>Bring your squad. Dominate the 36-hour national leaderboard.</h2>
+          <h2 className="section-h1">THE SYNDICATE</h2>
+          <h3 className="section-h2">Bring your squad. Dominate the 36-hour national leaderboard.</h3>
           <p>
             Life in tech moves fast. When two to four focused engineers unite—frontend virtuoso, backend architect, AI specialist, and pitch lead—groundbreaking products are shipped in record time. Form your squad of 2 to 4 members for <strong>HackWithMumbai 4.0</strong>, combine brainpower, and compete offline for the <strong>₹1,50,000 Total Cash Prize Pool</strong> at BVUDET, Navi Mumbai.
           </p>

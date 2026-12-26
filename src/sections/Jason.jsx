@@ -61,8 +61,8 @@ const Jason = () => {
         </div>
 
         {/* Section Headline & Mission */}
-        <h1>ABOUT HWI</h1>
-        <h2>BRIDGING ACADEMIC THEORY WITH REAL-WORLD ENGINEERING.</h2>
+        <h2 className="section-h1">ABOUT HWI</h2>
+        <h3 className="section-h2">BRIDGING ACADEMIC THEORY WITH REAL-WORLD ENGINEERING.</h3>
         <p>
           <strong>Hack With India (HWI)</strong> is a premier nationwide developer collective dedicated to dismantling the gap between classroom textbooks and battle-tested production engineering. We empower student builders, researchers, and innovators to solve critical real-world challenges through <strong>high-octane hackathons</strong>, <strong>1-on-1 industry mentorship</strong>, <strong>deep-dive technical workshops</strong>, and <strong>hands-on technical innovation</strong>.
         </p>

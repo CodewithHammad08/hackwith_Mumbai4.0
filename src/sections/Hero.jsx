@@ -76,8 +76,8 @@ const Hero = () => {
     <section id="hero" className="hero-section">
       {/* 1. Base Cover Layer — 100% visible at rest (Scroll 0) */}
       <div className="size-full absolute inset-0 hero-base-cover pointer-events-none overflow-hidden">
-        <img src="/images/hero-bg.webp" alt="background" className="size-full object-cover scale-out" />
-        <img src="/images/hero-text-cutout.png?v=mumbai4" alt="Hack With Mumbai 4.0" className="title-logo fade-out" />
+        <img src="/images/hero-bg.webp" alt="Hack With Mumbai 4.0 Vice City national hackathon backdrop at BVUDET Navi Mumbai" className="size-full object-cover scale-out" />
+        <img src="/images/hero-text-cutout.png?v=mumbai4" alt="Hack With Mumbai 4.0 Official Title Cutout" className="title-logo fade-out" />
         
         {/* Hackathon Registration teaser badge */}
         <div className="trailer-logo fade-out text-center">
@@ -89,7 +89,7 @@ const Hero = () => {
 
       {/* 2. Scroll-driven GTA Mask Cutout Layer */}
       <div className="size-full mask-wrapper pointer-events-none">
-        <img src="/images/hero-bg.webp" alt="background" className="size-full object-cover scale-out" />
+        <img src="/images/hero-bg.webp" alt="" aria-hidden="true" className="size-full object-cover scale-out" />
       </div>
 
       {/* 3. Overlay Logo -> Changes to HWI Logo at end of GTA scroll reveal */}

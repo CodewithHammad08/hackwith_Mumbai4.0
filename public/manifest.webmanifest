@@ -1,0 +1,27 @@
+{
+  "name": "Hack With Mumbai 4.0 | BVUDET Navi Mumbai",
+  "short_name": "HWM 4.0",
+  "description": "36-Hour National-Level Offline Hackathon organised by HackWithIndia — BVUDET Student Chapter at Kharghar, Navi Mumbai on 27–28 February 2027.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#07060f",
+  "theme_color": "#0d0c13",
+  "lang": "en-IN",
+  "icons": [
+    {
+      "src": "/images/hwi-favicon-192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "/images/hwi-tab-icon.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    },
+    {
+      "src": "/images/hwi-apple-touch-icon.png",
+      "sizes": "180x180",
+      "type": "image/png"
+    }
+  ]
+}

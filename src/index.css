@@ -430,11 +430,11 @@ main {
   .jason {
     @apply relative z-10 lg:ps-32 2xl:ps-60 px-4 sm:px-8 lg:px-0 pt-24 pb-16 md:py-36 mt-0 md:mt-48 flex lg:flex-row flex-col justify-between gap-8 w-full max-w-full overflow-hidden;
 
-    h1 {
+    h1, .section-h1 {
       @apply text-yellow font-long uppercase text-4xl sm:text-6xl md:text-7xl lg:text-8xl mb-4 md:mb-6;
     }
 
-    h2 {
+    h2:not(.section-h1), .section-h2 {
       @apply text-pink text-lg sm:text-2xl md:text-3xl lg:text-4xl mb-4 md:mb-7 pe-0 md:pe-16 font-bold;
     }
 
@@ -474,11 +474,11 @@ main {
   .lucia-life {
     @apply relative z-10 px-4 sm:px-8 lg:px-0 pt-24 pb-16 md:py-36 mt-0 md:mt-48 flex lg:flex-row flex-col justify-between gap-8 w-full max-w-full overflow-hidden;
 
-    h1 {
+    h1, .section-h1 {
       @apply text-yellow font-long uppercase text-4xl sm:text-6xl md:text-7xl lg:text-8xl mb-4 md:mb-6;
     }
 
-    h2 {
+    h2:not(.section-h1), .section-h2 {
       @apply text-pink text-lg sm:text-2xl md:text-3xl lg:text-4xl mb-4 md:mb-7 pe-0 md:pe-16 font-bold;
     }
 
