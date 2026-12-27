@@ -58,8 +58,22 @@ if (htmlContent) {
     ldMatches.forEach((m, idx) => {
       try {
         const parsed = JSON.parse(m[1]);
-        const graphLen = Array.isArray(parsed['@graph']) ? parsed['@graph'].length : 1;
-        passed.push(`JSON-LD block #${idx + 1} valid JSON (${graphLen} graph node(s))`);
+        const graphNodes = Array.isArray(parsed['@graph']) ? parsed['@graph'] : [parsed];
+        passed.push(`JSON-LD block #${idx + 1} valid JSON (${graphNodes.length} graph node(s))`);
+
+        const eventNode = graphNodes.find((n) => {
+          const types = Array.isArray(n['@type']) ? n['@type'] : [n['@type']];
+          return types.includes('Event');
+        });
+        if (eventNode) {
+          for (const field of ['name', 'startDate', 'endDate', 'location', 'organizer', 'performer', 'offers', 'image', 'eventStatus']) {
+            if (eventNode[field]) {
+              passed.push(`Event schema includes "${field}"`);
+            } else {
+              errors.push(`Event schema missing field "${field}"`);
+            }
+          }
+        }
       } catch (err) {
         errors.push(`JSON-LD block #${idx + 1} invalid JSON: ${err.message}`);
       }
