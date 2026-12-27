@@ -27,12 +27,12 @@ const AudioToggle = () => {
       {isPlaying ? (
         <>
           <Volume2 className="w-3.5 h-3.5 text-pink animate-pulse" />
-          <span className="hidden sm:inline text-pink">OST ON</span>
+          <span className="hidden sm:inline lg:hidden xl:inline text-pink">OST ON</span>
         </>
       ) : (
         <>
           <VolumeX className="w-3.5 h-3.5 text-gray-400" />
-          <span className="hidden sm:inline text-gray-400">AUDIO</span>
+          <span className="hidden sm:inline lg:hidden xl:inline text-gray-400">AUDIO</span>
         </>
       )}
     </button>

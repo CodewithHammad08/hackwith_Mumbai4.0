@@ -1,25 +1,30 @@
-import { useState, useRef, useEffect } from "react";
+import { useState, useEffect } from "react";
 import { createPortal } from "react-dom";
-import { ArrowUpRight, Lock, Unlock, X, Menu } from "lucide-react";
+import { ArrowUpRight, Award, X, Menu } from "lucide-react";
 import AudioToggle from "../components/AudioToggle";
 import { HACKATHON_DETAILS } from "../constants/hackathonData";
 
+const NAV_LINKS = [
+  { id: "about", label: "ABOUT", href: "#about" },
+  { id: "domains", label: "DOMAINS", href: "#domains" },
+  { id: "timeline", label: "TIMELINE", href: "#timeline" },
+  { id: "prizes", label: "PRIZES", href: "#prizes" },
+  { id: "rulebook", label: "RULEBOOK", href: "#rulebook" },
+  { id: "past-events", label: "EDITIONS", href: "#past-events" },
+  { id: "rules", label: "FAQ", href: "#rules" },
+];
+
 const NavBar = ({ onOpenRegister }) => {
-  const [isNavOpen, setIsNavOpen] = useState(false);
-  const [isPinned, setIsPinned] = useState(false);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [isHeroDone, setIsHeroDone] = useState(false);
-  const timeoutRef = useRef(null);
-  const wasMobileOpenRef = useRef(false);
+  const [activeSection, setActiveSection] = useState("");
 
-  // Reveal desktop floating navbar only after the Hero scroll finishes and the HWI chapter logo arrives
+  // Reveal desktop floating navbar cleanly after Hero cover reveal completes
   useEffect(() => {
     if (typeof window === "undefined") return;
     const checkScroll = () => {
       const threshold = Math.round(window.innerHeight * 1.35);
-      const done = window.scrollY >= threshold;
-      setIsHeroDone(done);
-      if (!done) setIsNavOpen(false);
+      setIsHeroDone(window.scrollY >= threshold);
     };
     checkScroll();
     window.addEventListener("scroll", checkScroll, { passive: true });
@@ -30,17 +35,38 @@ const NavBar = ({ onOpenRegister }) => {
     };
   }, []);
 
+  // Track currently visible section for subtle active-link highlighting
+  useEffect(() => {
+    if (typeof window === "undefined" || typeof IntersectionObserver === "undefined") return;
+    const trackedIds = [...NAV_LINKS.map((l) => l.id), "past-sponsors"];
+    const observer = new IntersectionObserver(
+      (entries) => {
+        for (const entry of entries) {
+          if (entry.isIntersecting) {
+            setActiveSection(entry.target.id);
+          }
+        }
+      },
+      { rootMargin: "-35% 0px -50% 0px", threshold: 0.01 }
+    );
+
+    trackedIds.forEach((id) => {
+      const el = document.getElementById(id);
+      if (el) observer.observe(el);
+    });
+
+    return () => observer.disconnect();
+  }, []);
+
   // Lock background Lenis/document scroll & support Escape when mobile drawer is open
   useEffect(() => {
     if (typeof window === "undefined") return;
     const lenis = window.lenis;
 
     if (mobileMenuOpen) {
-      wasMobileOpenRef.current = true;
       lenis?.stop?.();
       document.body.style.overflow = "hidden";
-    } else if (wasMobileOpenRef.current) {
-      wasMobileOpenRef.current = false;
+    } else {
       document.body.style.overflow = "";
       lenis?.start?.();
     }
@@ -54,43 +80,16 @@ const NavBar = ({ onOpenRegister }) => {
 
     return () => {
       window.removeEventListener("keydown", onKeyDown);
-      if (wasMobileOpenRef.current) {
-        document.body.style.overflow = "";
-        lenis?.start?.();
-      }
+      document.body.style.overflow = "";
+      lenis?.start?.();
     };
   }, [mobileMenuOpen]);
 
-  const handleMouseEnter = () => {
-    if (typeof window !== "undefined" && window.innerWidth < 768) return;
-    if (timeoutRef.current) {
-      clearTimeout(timeoutRef.current);
-      timeoutRef.current = null;
-    }
-    setIsNavOpen(true);
-  };
-
-  const handleMouseLeave = () => {
-    if (isPinned) return;
-    if (timeoutRef.current) clearTimeout(timeoutRef.current);
-    timeoutRef.current = setTimeout(() => {
-      setIsNavOpen(false);
-    }, 500);
-  };
-
-  const handleTogglePin = (e) => {
-    e.stopPropagation();
-    setIsPinned((prev) => !prev);
-    setIsNavOpen(true);
-  };
-
-  // Smooth scroll using Lenis (ensure Lenis & body overflow are unlocked before scrolling)
-  const handleLinkClick = (e, href) => {
+  const handleScrollToSection = (e, href, offset = -85) => {
     if (e) {
       e.preventDefault();
       e.stopPropagation();
     }
-    if (!isPinned) setIsNavOpen(false);
     setMobileMenuOpen(false);
 
     if (typeof document !== "undefined") {
@@ -108,8 +107,8 @@ const NavBar = ({ onOpenRegister }) => {
         if (typeof window !== "undefined" && window.lenis) {
           window.lenis.start?.();
           window.lenis.scrollTo(targetEl, {
-            offset: -85,
-            duration: 1.35,
+            offset,
+            duration: 1.25,
             easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
           });
         } else {
@@ -127,58 +126,51 @@ const NavBar = ({ onOpenRegister }) => {
     }
   };
 
-  const handleLogoClick = () => {
-    if (typeof window !== "undefined" && window.innerWidth < 768) {
-      setMobileMenuOpen((prev) => !prev);
-    } else {
-      setIsNavOpen((prev) => !prev);
-    }
-  };
-
-  // Left links: ordered from outer to inner (delays reveal from center outward)
-  const leftLinks = [
-    { label: "ABOUT", href: "#about", delay: "0.38s" },
-    { label: "DOMAINS", href: "#domains", delay: "0.26s" },
-    { label: "TIMELINE", href: "#timeline", delay: "0.14s" },
-  ];
-
-  // Right links: ordered from inner to outer (delays reveal from center outward)
-  const rightLinks = [
-    { label: "PRIZES", href: "#prizes", delay: "0.14s" },
-    { label: "RULEBOOK", href: "#rulebook", delay: "0.20s" },
-    { label: "EDITIONS", href: "#past-events", delay: "0.26s" },
-    { label: "FAQ", href: "#rules", delay: "0.32s" },
-  ];
-
   return (
     <div id="site-navbar">
       {/* ─────────────────────────────────────────────────────────────
-          MOBILE TOP FLOATING BAR (SMOOTH & ULTRA COMPACT FOR PHONES)
+          MOBILE & TABLET TOP BAR (< lg / < 1024px)
       ───────────────────────────────────────────────────────────── */}
-      <div className="flex md:hidden fixed top-3 left-2.5 right-2.5 z-[110] items-center justify-between gap-1.5 bg-[rgba(10,8,22,0.9)] backdrop-blur-md border border-white/20 rounded-full px-2.5 py-1.5 shadow-[0_10px_30px_rgba(0,0,0,0.8),0_0_20px_rgba(230,26,86,0.4)]">
+      <div className="flex lg:hidden fixed top-3 left-2.5 right-2.5 z-[110] items-center justify-between gap-1.5 bg-[rgba(10,8,20,0.9)] backdrop-blur-xl border border-white/15 rounded-full px-2.5 sm:px-4 py-1.5 shadow-[0_12px_30px_rgba(0,0,0,0.8),0_0_20px_rgba(230,26,86,0.28)]">
         <button
           type="button"
           onClick={() => setMobileMenuOpen((prev) => !prev)}
           aria-label="Toggle navigation menu"
           className="flex items-center gap-2 cursor-pointer min-w-0 touch-manipulation text-left"
         >
-          <div className="w-8 h-8 rounded-full overflow-hidden shadow-[0_0_12px_rgba(230,26,86,0.65)] flex items-center justify-center shrink-0">
+          <div className="w-8 h-8 rounded-full overflow-hidden border border-[#e61a56]/60 shadow-[0_0_12px_rgba(230,26,86,0.5)] flex items-center justify-center shrink-0">
             <img
               src="/images/hackwithindia-bvudet-logo.png"
               alt="Hack With India BVUDET Navi Mumbai Chapter Official Logo"
               className="w-full h-full object-cover rounded-full"
             />
           </div>
-          <span className="text-[11px] xs:text-[12px] font-anton text-white uppercase tracking-wider flex items-center gap-1 whitespace-nowrap truncate">
-            <b className="d g text-sm font-normal">HWI</b> · HWM 4.0
+          <span className="hidden xs:inline-flex items-center gap-1 text-[11px] sm:text-xs font-anton text-white uppercase tracking-wider whitespace-nowrap truncate">
+            <b className="d g text-sm font-normal">HWI</b>
+            <span className="hidden sm:inline">· HWM 4.0</span>
           </span>
         </button>
 
-        <div className="flex items-center gap-1.5 shrink-0">
+        <div className="flex items-center gap-1 sm:gap-1.5 shrink-0">
+          {/* Sponsors Quick Button */}
+          <button
+            type="button"
+            onClick={(e) => handleScrollToSection(e, "#past-sponsors")}
+            className={`min-h-[36px] px-2.5 sm:px-3 py-1 rounded-full border text-[10px] sm:text-[11px] font-inter font-extrabold uppercase tracking-wider inline-flex items-center gap-1 cursor-pointer touch-manipulation transition-colors ${
+              activeSection === "past-sponsors"
+                ? "bg-[#ffd23f] text-black border-[#ffd23f]"
+                : "bg-[#ffd23f]/12 active:bg-[#ffd23f] text-[#ffd23f] active:text-black border-[#ffd23f]/45"
+            }`}
+          >
+            <Award className="w-3 h-3 shrink-0" />
+            <span>SPONSORS</span>
+          </button>
+
+          {/* Unstop Register CTA */}
           <button
             type="button"
             onClick={() => onOpenRegister?.("team")}
-            className="bg-[#e61a56] active:bg-[#d4154d] text-white text-[10px] font-round-bold font-black uppercase px-2.5 xs:px-3 min-h-[36px] py-1.5 rounded-full flex items-center gap-1 shadow-[0_0_10px_rgba(230,26,86,0.6)] cursor-pointer touch-manipulation"
+            className="bg-[#e61a56] active:bg-[#d4154d] text-white text-[10px] sm:text-[11px] font-round-bold font-black uppercase px-2.5 sm:px-3.5 min-h-[36px] py-1 rounded-full flex items-center gap-1 shadow-[0_0_12px_rgba(230,26,86,0.5)] cursor-pointer touch-manipulation"
           >
             <span>UNSTOP</span>
             <ArrowUpRight className="w-3 h-3 stroke-[3]" />
@@ -191,7 +183,7 @@ const NavBar = ({ onOpenRegister }) => {
             onClick={() => setMobileMenuOpen((prev) => !prev)}
             aria-expanded={mobileMenuOpen}
             aria-controls="mobile-nav-drawer"
-            className="min-w-[38px] min-h-[38px] p-2 rounded-full bg-white/10 active:bg-white/25 text-white border border-white/15 flex items-center justify-center cursor-pointer touch-manipulation"
+            className="min-w-[36px] min-h-[36px] p-1.5 rounded-full bg-white/10 active:bg-white/25 text-white border border-white/15 flex items-center justify-center cursor-pointer touch-manipulation"
             aria-label={mobileMenuOpen ? "Close mobile menu" : "Open mobile menu"}
           >
             {mobileMenuOpen ? <X className="w-4 h-4" /> : <Menu className="w-4 h-4" />}
@@ -200,244 +192,113 @@ const NavBar = ({ onOpenRegister }) => {
       </div>
 
       {/* ─────────────────────────────────────────────────────────────
-          CINEMATIC SLOW-MOTION FLOATING GLASS DOCK (DESKTOP / TABLET)
-          - Opens slowly (~0.92s) with custom easeOutQuint physics.
-          - Items blossom sequentially from center outward!
-          - Logo is locked in center circle (never leaves).
-          - Lenis-powered buttery smooth navigation.
+          CLEAN FULL FLOATING GLASS NAVBAR (DESKTOP >= lg / >= 1024px)
       ───────────────────────────────────────────────────────────── */}
       <header
-        onMouseEnter={handleMouseEnter}
-        onMouseLeave={handleMouseLeave}
-        style={{
-          transition: isNavOpen
-            ? "width 0.92s cubic-bezier(0.22, 1, 0.36, 1), border-radius 0.92s cubic-bezier(0.22, 1, 0.36, 1), background-color 0.6s ease, box-shadow 0.8s ease, opacity 0.45s ease, transform 0.45s cubic-bezier(0.22, 1, 0.36, 1)"
-            : "width 0.65s cubic-bezier(0.25, 1, 0.5, 1), border-radius 0.65s cubic-bezier(0.25, 1, 0.5, 1), background-color 0.4s ease, box-shadow 0.5s ease, opacity 0.45s ease, transform 0.45s cubic-bezier(0.22, 1, 0.36, 1)",
-          willChange: "width, transform, opacity",
-        }}
         aria-hidden={!isHeroDone}
-        className={`hidden md:flex fixed left-1/2 -translate-x-1/2 z-[100] select-none overflow-hidden ${
+        className={`hidden lg:flex fixed top-4 xl:top-5 left-1/2 -translate-x-1/2 z-[110] w-[95vw] max-w-7xl items-center justify-between gap-2 xl:gap-4 rounded-full bg-[rgba(10,8,20,0.84)] backdrop-blur-2xl backdrop-saturate-150 border border-white/15 shadow-[inset_0_1px_1px_rgba(255,255,255,0.18),0_18px_45px_rgba(0,0,0,0.8),0_0_24px_rgba(230,26,86,0.22)] px-3.5 xl:px-5 py-2 select-none transition-all duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] ${
           isHeroDone
             ? "opacity-100 translate-y-0 pointer-events-auto"
             : "opacity-0 -translate-y-4 pointer-events-none"
-        } ${
-          isNavOpen
-            ? "top-5 md:top-6 w-[95vw] lg:w-[92vw] max-w-6xl rounded-2xl md:rounded-full bg-[rgba(10,8,22,0.82)] backdrop-blur-2xl backdrop-saturate-150 border border-white/20 shadow-[inset_0_1px_2px_rgba(255,255,255,0.22),0_24px_60px_rgba(0,0,0,0.9),0_0_35px_rgba(230,26,86,0.35)] py-2 px-3 md:px-6 items-center justify-between"
-            : "top-5 md:top-6 w-12 h-12 md:w-14 md:h-14 rounded-full bg-[rgba(10,8,22,0.75)] backdrop-blur-xl border border-white/20 shadow-[inset_0_1px_2px_rgba(255,255,255,0.3),0_10px_25px_rgba(0,0,0,0.6),0_0_22px_rgba(230,26,86,0.5)] hover:shadow-[inset_0_1px_2px_rgba(255,255,255,0.4),0_14px_35px_rgba(0,0,0,0.75),0_0_32px_rgba(230,26,86,0.9)] hover:scale-105 items-center justify-center cursor-pointer"
         }`}
       >
-        {/* ── TOP SPECULAR GLASS LIGHT BEAM (Expands slowly with dock) ── */}
+        {/* Top Specular Edge */}
         <div
-          style={{
-            transition: isNavOpen
-              ? "all 1.1s cubic-bezier(0.22, 1, 0.36, 1) 0.1s"
-              : "all 0.35s ease 0s",
-          }}
-          className={`absolute top-0 left-1/2 -translate-x-1/2 h-[1px] rounded-full bg-gradient-to-r from-transparent via-white/40 to-transparent pointer-events-none ${
-            isNavOpen ? "w-2/3 opacity-100" : "w-0 opacity-0"
-          }`}
+          aria-hidden="true"
+          className="pointer-events-none absolute top-0 left-1/2 -translate-x-1/2 w-2/3 h-[1px] bg-gradient-to-r from-transparent via-white/30 to-transparent"
         />
 
-        {/* ── BOTTOM NEON LIGHT BEAM (Glows and expands slowly with dock) ── */}
-        <div
-          style={{
-            transition: isNavOpen
-              ? "all 1s cubic-bezier(0.22, 1, 0.36, 1) 0.18s"
-              : "all 0.35s ease 0s",
-          }}
-          className={`absolute bottom-0 left-1/2 -translate-x-1/2 h-[2px] rounded-full bg-gradient-to-r from-transparent via-[#e61a56] to-transparent pointer-events-none ${
-            isNavOpen ? "w-3/4 opacity-100 shadow-[0_0_14px_#e61a56]" : "w-0 opacity-0"
-          }`}
-        />
-
-        {/* ── LEFT WING (Staggers from center outward to the LEFT) ── */}
-        <div
-          role="navigation"
-          aria-label="Navigation Links Left"
-          style={{
-            transition: isNavOpen
-              ? "max-width 0.85s cubic-bezier(0.22, 1, 0.36, 1) 0.05s, opacity 0.5s ease"
-              : "max-width 0.45s ease 0s, opacity 0.25s ease",
-          }}
-          className={`hidden md:flex flex-1 items-center justify-end gap-2.5 lg:gap-5 text-center ${
-            isNavOpen
-              ? "opacity-100 max-w-md pointer-events-auto pr-3 lg:pr-5 border-r border-white/10"
-              : "opacity-0 max-w-0 pointer-events-none overflow-hidden p-0 border-none"
-          }`}
+        {/* Brand Identity (Left) */}
+        <a
+          href="#hackverse-hero"
+          onClick={(e) => handleScrollToSection(e, "#hackverse-hero", -20)}
+          className="flex items-center gap-2.5 shrink-0 group cursor-pointer"
+          title="Hack With Mumbai 4.0 • Hack With India BVUDET"
         >
-          {leftLinks.map((l) => (
-            <a
-              key={l.label}
-              href={l.href}
-              onClick={(e) => handleLinkClick(e, l.href)}
-              style={{
-                transition: isNavOpen
-                  ? `all 0.55s cubic-bezier(0.22, 1, 0.36, 1) ${l.delay}`
-                  : "all 0.2s ease 0s",
-              }}
-              className={`text-xs lg:text-[12px] font-inter font-bold uppercase tracking-[0.14em] px-3 lg:px-4 py-1.5 rounded-full hover:bg-white/[0.12] hover:text-[#ff3d8b] hover:shadow-[inset_0_1px_1px_rgba(255,255,255,0.25)] transition-colors whitespace-nowrap text-center cursor-pointer ${
-                isNavOpen
-                  ? "opacity-100 translate-x-0 scale-100 text-white/85"
-                  : "opacity-0 -translate-x-4 scale-95 text-transparent"
-              }`}
-            >
-              {l.label}
-            </a>
-          ))}
-        </div>
-
-        {/* ── CENTER LOGO EMBLEM (ALWAYS LOCKED IN CENTER CIRCLE!) ── */}
-        <div
-          onClick={handleLogoClick}
-          className="relative flex items-center justify-center cursor-pointer group shrink-0 select-none px-1.5 z-10"
-          title="Hack With India • BVUDET Navi Mumbai"
-        >
-          {/* Circular Frame for Logo (Cleanly bounded, never overflows) */}
-          <div
-            style={{
-              transition: "all 0.4s cubic-bezier(0.22, 1, 0.36, 1)",
-            }}
-            className={`rounded-full overflow-hidden flex items-center justify-center relative bg-[#18171b] shadow-[0_0_16px_rgba(230,26,86,0.55)] group-hover:shadow-[0_0_24px_rgba(230,26,86,0.85)] ${
-              isNavOpen
-                ? "w-10 h-10 md:w-11 md:h-11 shadow-[0_0_20px_rgba(230,26,86,0.7)]"
-                : "w-10 h-10 md:w-12 md:h-12 hover:scale-105"
-            }`}
-          >
-            {/* Logo Image cleanly fitted inside circle without leaving bounds */}
+          <div className="w-9 h-9 xl:w-10 xl:h-10 rounded-full overflow-hidden border border-[#e61a56]/70 bg-[#141220] shadow-[0_0_16px_rgba(230,26,86,0.45)] group-hover:scale-105 transition-transform duration-200 shrink-0">
             <img
               src="/images/hackwithindia-bvudet-logo.png"
               alt="Hack With India - BVUDET Navi Mumbai"
-              className="w-full h-full object-cover rounded-full transition-transform duration-500 group-hover:scale-105"
+              className="w-full h-full object-cover rounded-full"
             />
-
-            {/* Glowing Beacon Indicator when collapsed */}
-            {!isNavOpen && (
-              <span className="absolute top-0 right-0 flex h-3 w-3">
-                <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-[#e61a56] opacity-80" />
-                <span className="relative inline-flex rounded-full h-3 w-3 bg-[#e61a56] border border-white" />
-              </span>
-            )}
           </div>
-        </div>
+          <div className="leading-none">
+            <span className="block font-anton text-sm xl:text-base tracking-wider text-white group-hover:text-[#fff9cb] transition-colors whitespace-nowrap">
+              HWM <span className="text-[#e63946]">4.0</span>
+            </span>
+            <span className="block font-mono text-[9px] tracking-[0.18em] text-zinc-400 uppercase whitespace-nowrap">
+              HWI • BVUDET
+            </span>
+          </div>
+        </a>
 
-        {/* ── RIGHT WING (Staggers from center outward to the RIGHT) ── */}
-        <div
-          style={{
-            transition: isNavOpen
-              ? "max-width 0.85s cubic-bezier(0.22, 1, 0.36, 1) 0.05s, opacity 0.5s ease"
-              : "max-width 0.45s ease 0s, opacity 0.25s ease",
-          }}
-          className={`hidden md:flex flex-1 items-center justify-start gap-2 lg:gap-3 text-center ${
-            isNavOpen
-              ? "opacity-100 max-w-lg pointer-events-auto pl-3 lg:pl-5 border-l border-white/10"
-              : "opacity-0 max-w-0 pointer-events-none overflow-hidden p-0 border-none"
-          }`}
-        >
-          {rightLinks.map((l) => (
-            <a
-              key={l.label}
-              href={l.href}
-              onClick={(e) => handleLinkClick(e, l.href)}
-              style={{
-                transition: isNavOpen
-                  ? `all 0.55s cubic-bezier(0.22, 1, 0.36, 1) ${l.delay}`
-                  : "all 0.2s ease 0s",
-              }}
-              className={`text-xs lg:text-[12px] font-inter font-bold uppercase tracking-[0.14em] px-3 lg:px-4 py-1.5 rounded-full hover:bg-white/[0.12] hover:text-[#ff3d8b] hover:shadow-[inset_0_1px_1px_rgba(255,255,255,0.25)] transition-colors whitespace-nowrap text-center cursor-pointer ${
-                isNavOpen
-                  ? "opacity-100 translate-x-0 scale-100 text-white/85"
-                  : "opacity-0 translate-x-4 scale-95 text-transparent"
-              }`}
-            >
-              {l.label}
-            </a>
-          ))}
+        {/* Primary Section Links (Center) */}
+        <nav aria-label="Primary Navigation" className="flex items-center justify-center gap-0.5 xl:gap-1 min-w-0">
+          {NAV_LINKS.map((link) => {
+            const isActive = activeSection === link.id;
+            return (
+              <a
+                key={link.id}
+                href={link.href}
+                onClick={(e) => handleScrollToSection(e, link.href)}
+                className={`relative px-2 xl:px-3 py-1.5 rounded-full text-[11px] xl:text-xs font-inter font-bold uppercase tracking-[0.08em] xl:tracking-[0.11em] whitespace-nowrap transition-all duration-200 cursor-pointer ${
+                  isActive
+                    ? "bg-white/12 text-[#ffd23f] shadow-[inset_0_1px_1px_rgba(255,255,255,0.2)]"
+                    : "text-zinc-300 hover:text-white hover:bg-white/[0.08]"
+                }`}
+              >
+                {link.label}
+                {isActive && (
+                  <span
+                    aria-hidden="true"
+                    className="absolute bottom-0.5 left-1/2 -translate-x-1/2 w-4 h-[2px] rounded-full bg-[#ffd23f]"
+                  />
+                )}
+              </a>
+            );
+          })}
+        </nav>
 
-          {/* Ambient Synth Drone Toggle (delay: 0.36s) */}
-          <div
-            style={{
-              transition: isNavOpen
-                ? "all 0.55s cubic-bezier(0.22, 1, 0.36, 1) 0.36s"
-                : "all 0.2s ease 0s",
-            }}
-            className={isNavOpen ? "opacity-100 translate-x-0 scale-100" : "opacity-0 translate-x-4 scale-95"}
+        {/* Action Buttons (Right): Sponsors + Audio + Unstop CTA */}
+        <div className="flex items-center gap-2 shrink-0">
+          <button
+            type="button"
+            onClick={(e) => handleScrollToSection(e, "#past-sponsors")}
+            className={`inline-flex items-center gap-1.5 px-3 xl:px-3.5 py-1.5 rounded-full border text-[11px] xl:text-xs font-inter font-extrabold uppercase tracking-[0.1em] whitespace-nowrap cursor-pointer transition-all duration-200 ${
+              activeSection === "past-sponsors"
+                ? "bg-[#ffd23f] text-black border-[#ffd23f] shadow-[0_0_18px_rgba(255,210,63,0.45)]"
+                : "bg-[#ffd23f]/12 hover:bg-[#ffd23f] text-[#ffd23f] hover:text-black border-[#ffd23f]/50 hover:border-[#ffd23f] shadow-[0_0_14px_rgba(255,210,63,0.14)]"
+            }`}
           >
-            <AudioToggle />
-          </div>
+            <Award className="w-3.5 h-3.5 shrink-0" />
+            <span>SPONSORS</span>
+          </button>
 
-          {/* Registration Coming Soon Button with Glass Highlight (delay: 0.46s) */}
-          <div
-            style={{
-              transition: isNavOpen
-                ? "all 0.6s cubic-bezier(0.22, 1, 0.36, 1) 0.46s"
-                : "all 0.2s ease 0s",
-            }}
-            className={isNavOpen ? "opacity-100 translate-x-0 scale-100 ml-1" : "opacity-0 translate-x-6 scale-95 ml-0"}
-          >
-            <button
-              type="button"
-              onClick={() => {
-                if (!isPinned) setIsNavOpen(false);
-                onOpenRegister?.("team");
-              }}
-              className="bg-[#e61a56] hover:bg-[#d4154d] text-white px-3.5 py-1.5 md:px-4 md:py-2 rounded-full font-round-bold font-black text-xs md:text-sm uppercase tracking-wider flex items-center gap-1.5 cursor-pointer transition-transform hover:scale-105 active:scale-95 shadow-[0_0_15px_rgba(230,26,86,0.6)] border border-white/20 whitespace-nowrap"
-            >
-              <span className="w-2 h-2 rounded-full bg-[#fff9cb] animate-ping" />
-              <span>REGISTER ON UNSTOP</span>
-              <ArrowUpRight className="w-3.5 h-3.5 stroke-[3]" />
-            </button>
-          </div>
+          <AudioToggle />
 
-          {/* Pin/Lock Button (delay: 0.54s) */}
-          <div
-            style={{
-              transition: isNavOpen
-                ? "all 0.55s cubic-bezier(0.22, 1, 0.36, 1) 0.54s"
-                : "all 0.2s ease 0s",
+          <a
+            href={HACKATHON_DETAILS.unstopUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            onClick={(e) => {
+              if (onOpenRegister) {
+                e.preventDefault();
+                onOpenRegister("team");
+              }
             }}
-            className={isNavOpen ? "opacity-100 translate-x-0 scale-100" : "opacity-0 translate-x-4 scale-95"}
+            className="bg-[#e61a56] hover:bg-[#d4154d] text-white px-3.5 xl:px-4 py-1.5 rounded-full font-round-bold font-black text-[11px] xl:text-xs uppercase tracking-wider inline-flex items-center gap-1.5 cursor-pointer transition-all duration-200 hover:scale-[1.03] active:scale-95 shadow-[0_0_16px_rgba(230,26,86,0.5)] border border-white/20 whitespace-nowrap"
           >
-            <button
-              type="button"
-              onClick={handleTogglePin}
-              title={isPinned ? "Navbar Pinned Open (Click to Unpin)" : "Pin Navbar Open"}
-              className={`p-1.5 md:p-2 rounded-full border text-xs transition-colors cursor-pointer ${
-                isPinned
-                  ? "bg-[#fff9cb] text-black border-white font-black"
-                  : "bg-white/[0.08] text-gray-300 hover:text-white border-white/15 hover:bg-white/[0.15]"
-              }`}
-            >
-              {isPinned ? <Lock className="w-3.5 h-3.5 text-black" /> : <Unlock className="w-3.5 h-3.5" />}
-            </button>
-          </div>
-
-          {/* Close Navbar Button (delay: 0.58s) */}
-          <div
-            style={{
-              transition: isNavOpen
-                ? "all 0.55s cubic-bezier(0.22, 1, 0.36, 1) 0.58s"
-                : "all 0.2s ease 0s",
-            }}
-            className={isNavOpen ? "opacity-100 translate-x-0 scale-100" : "opacity-0 translate-x-4 scale-95"}
-          >
-            <button
-              type="button"
-              onClick={() => {
-                setIsPinned(false);
-                setIsNavOpen(false);
-              }}
-              className="p-1.5 md:p-2 rounded-full bg-white/[0.08] hover:bg-white/[0.15] text-gray-300 hover:text-white border border-white/15 transition-colors cursor-pointer"
-              aria-label="Close Navbar"
-            >
-              <X className="w-3.5 h-3.5 stroke-[2.5]" />
-            </button>
-          </div>
+            <span className="w-2 h-2 rounded-full bg-[#fff9cb] animate-ping" />
+            <span className="xl:hidden">REGISTER</span>
+            <span className="hidden xl:inline">REGISTER ON UNSTOP</span>
+            <ArrowUpRight className="w-3.5 h-3.5 stroke-[3]" />
+          </a>
         </div>
       </header>
 
       {/* ─────────────────────────────────────────────────────────────
-          MOBILE FULL-SCREEN GLASS DRAWER (FOR PHONES & TOUCH SCREENS)
-          Portaled to document.body so GSAP pin-spacers inside <main> can never break DOM reconciliation.
+          MOBILE & TABLET FULL-SCREEN DRAWER (< lg)
+          Portaled to document.body to stay isolated from GSAP pin-spacers.
       ───────────────────────────────────────────────────────────── */}
       {mobileMenuOpen &&
         typeof document !== "undefined" &&
@@ -447,7 +308,7 @@ const NavBar = ({ onOpenRegister }) => {
             role="dialog"
             aria-modal="true"
             aria-label="Mobile navigation menu"
-            className="fixed inset-0 z-[150] md:hidden overflow-y-auto overscroll-contain bg-[#07060d]/96 backdrop-blur-xl px-6 pt-16 pb-10"
+            className="fixed inset-0 z-[150] lg:hidden overflow-y-auto overscroll-contain bg-[#07060d]/96 backdrop-blur-xl px-6 pt-16 pb-10"
           >
             <button
               type="button"
@@ -459,7 +320,7 @@ const NavBar = ({ onOpenRegister }) => {
             </button>
 
             <div className="min-h-full flex flex-col justify-center max-w-sm mx-auto py-4">
-              {/* Hack With India BVUDET Navi Mumbai Official Logo & Title */}
+              {/* Brand Header */}
               <div className="mb-5 pb-4 border-b border-white/10 flex flex-col items-center text-center">
                 <div className="w-16 h-16 sm:w-20 sm:h-20 rounded-full overflow-hidden shadow-[0_0_25px_rgba(230,26,86,0.7)] mb-3 flex items-center justify-center">
                   <img
@@ -476,20 +337,33 @@ const NavBar = ({ onOpenRegister }) => {
                 </span>
               </div>
 
-              <nav aria-label="Mobile Navigation Links" className="space-y-2 mb-6 text-center">
-                {[...leftLinks, ...rightLinks].map((l) => (
+              <nav aria-label="Mobile Navigation Links" className="space-y-1.5 mb-6 text-center">
+                {[...NAV_LINKS, { id: "past-sponsors", label: "SPONSORS", href: "#past-sponsors" }].map((link) => (
                   <a
-                    key={l.label}
-                    href={l.href}
-                    onClick={(e) => handleLinkClick(e, l.href)}
-                    className="block text-xl sm:text-2xl font-round-bold font-black text-white active:text-pink hover:text-pink uppercase py-2.5 border-b border-white/10 transition-colors text-center touch-manipulation"
+                    key={link.id}
+                    href={link.href}
+                    onClick={(e) => handleScrollToSection(e, link.href)}
+                    className={`block text-xl sm:text-2xl font-round-bold font-black uppercase py-2.5 border-b border-white/10 transition-colors text-center touch-manipulation ${
+                      link.id === "past-sponsors"
+                        ? "text-[#ffd23f] hover:text-white"
+                        : "text-white active:text-pink hover:text-pink"
+                    }`}
                   >
-                    {l.label}
+                    {link.label}
                   </a>
                 ))}
               </nav>
 
               <div className="space-y-3">
+                <button
+                  type="button"
+                  onClick={(e) => handleScrollToSection(e, "#past-sponsors")}
+                  className="w-full bg-[#ffd23f]/15 hover:bg-[#ffd23f] text-[#ffd23f] hover:text-black border border-[#ffd23f]/55 font-round-bold font-black text-xs sm:text-sm uppercase tracking-wider py-3 rounded-full flex items-center justify-center gap-2 cursor-pointer transition-colors touch-manipulation"
+                >
+                  <Award className="w-4 h-4" />
+                  <span>VIEW SPONSORS &amp; PARTNER WITH US</span>
+                </button>
+
                 <button
                   type="button"
                   onClick={() => {

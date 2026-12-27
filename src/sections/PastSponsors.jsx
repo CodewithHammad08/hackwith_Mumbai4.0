@@ -1,7 +1,7 @@
 import { useRef } from "react";
 import gsap from "gsap";
 import { useGSAP } from "@gsap/react";
-import { Sparkles, Award } from "lucide-react";
+import { Sparkles, Award, Mail, FileText } from "lucide-react";
 import { HACKATHON_DETAILS } from "../constants/hackathonData";
 
 const PastSponsors = () => {
@@ -111,6 +111,41 @@ const PastSponsors = () => {
               </div>
             );
           })}
+        </div>
+
+        {/* Sponsor With Us CTA Card */}
+        <div className="mt-12 md:mt-14 max-w-4xl mx-auto comic-box bg-[#141022]/90 border-2 border-[#ffd23f]/70 rounded-2xl p-5 sm:p-7 shadow-[6px_6px_0px_#e63946] flex flex-col md:flex-row items-center justify-between gap-5 text-center md:text-left">
+          <div>
+            <span className="inline-block font-mono text-[10px] sm:text-xs font-black uppercase tracking-[0.2em] text-[#ffd23f] mb-1">
+              BE OUR PARTNER // HACK WITH MUMBAI 4.0
+            </span>
+            <h3 className="font-round-bold text-xl sm:text-2xl md:text-3xl font-black uppercase text-white leading-tight">
+              SPONSOR INDIA&apos;S NEXT-GEN BUILDERS
+            </h3>
+            <p className="font-inter text-xs sm:text-sm text-zinc-300 mt-1 max-w-xl">
+              Partner with HackWithIndia BVUDET-NM for Title, Platinum, Gold, Silver, or Bronze sponsorships featuring workshops, problem statements, and direct talent access.
+            </p>
+          </div>
+
+          <div className="flex flex-col sm:flex-row items-center gap-3 shrink-0 w-full md:w-auto">
+            <a
+              href="mailto:hackwithindia.bvdu@gmail.com?subject=Sponsorship%20Inquiry%20-%20Hack%20With%20Mumbai%204.0"
+              className="w-full sm:w-auto comic-box-sm bg-[#ffd23f] hover:bg-white text-black px-5 py-3 rounded-lg font-round-bold text-xs sm:text-sm font-black uppercase tracking-wider inline-flex items-center justify-center gap-2 cursor-pointer transition-transform hover:-translate-y-0.5 shadow-[4px_4px_0px_#e63946]"
+            >
+              <Mail className="w-4 h-4 shrink-0" />
+              <span>SPONSOR US</span>
+            </a>
+
+            <a
+              href="/readme/HWI%20BROCHERS%20.pdf#page=12"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="w-full sm:w-auto px-4 py-3 rounded-lg bg-white/[0.06] hover:bg-white/[0.14] text-white border border-white/20 font-inter text-xs font-bold uppercase tracking-wider inline-flex items-center justify-center gap-2 transition-colors"
+            >
+              <FileText className="w-4 h-4 text-[#ffb0c4] shrink-0" />
+              <span>SPONSOR DECK</span>
+            </a>
+          </div>
         </div>
       </div>
     </section>
