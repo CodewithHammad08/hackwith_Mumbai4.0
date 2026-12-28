@@ -470,7 +470,7 @@ export function GtaPrizePortals() {
               ₹1,50,000 TOTAL CASH PRIZE POOL • 6 CASH AWARDS
             </p>
 
-            <div className="mt-2.5 inline-block bg-[#151226]/90 border border-white/15 px-3.5 sm:px-4 py-2 sm:py-1.5 rounded-2xl sm:rounded-full text-[11px] sm:text-xs font-inter text-neutral-300 backdrop-blur-sm max-w-2xl">
+            <div className="mt-2.5 inline-block bg-[#151226]/95 border border-white/15 px-3.5 sm:px-4 py-2 sm:py-1.5 rounded-2xl sm:rounded-full text-[11px] sm:text-xs font-inter text-neutral-300 max-w-2xl">
               ★ <strong className="text-yellow">Podium + 3 Special Awards:</strong>{" "}
               ₹60k / ₹40k / ₹20k + 3×₹10k • Certificates, goodies, AI credits &amp; .xyz domains!
             </div>
@@ -529,8 +529,7 @@ export function GtaPrizePortals() {
                       className="pointer-events-none absolute -top-24 left-1/2 -translate-x-1/2 w-[118%] h-[360px] z-0 transition-opacity duration-500"
                       style={{
                         background:
-                          "conic-gradient(from 160deg at 50% 0%, transparent 0deg, rgba(255,210,63,0.22) 18deg, rgba(255,249,203,0.12) 26deg, transparent 44deg)",
-                        filter: "blur(10px)",
+                          "conic-gradient(from 160deg at 50% 0%, transparent 0deg, rgba(255,210,63,0.18) 18deg, rgba(255,249,203,0.1) 26deg, transparent 44deg)",
                       }}
                     />
                   )}
@@ -545,7 +544,7 @@ export function GtaPrizePortals() {
                   >
                     <div className="flex items-center gap-1.5 mb-1.5">
                       <span
-                        className="font-mono text-[10px] font-black uppercase tracking-[0.22em] px-3 py-0.5 rounded-full border backdrop-blur-md"
+                        className="font-mono text-[10px] font-black uppercase tracking-[0.22em] px-3 py-0.5 rounded-full border"
                         style={{
                           color: tier.theme.textHex,
                           borderColor: tier.theme.edgeRgba,
@@ -667,7 +666,7 @@ export function GtaPrizePortals() {
                       >
                         {/* Rank Icon Medallion */}
                         <div
-                          className="w-10 h-10 rounded-full flex items-center justify-center mb-2 border backdrop-blur-md transition-transform duration-300 group-hover:scale-110"
+                          className="w-10 h-10 rounded-full flex items-center justify-center mb-2 border transition-transform duration-300 group-hover:scale-110"
                           style={{
                             borderColor: tier.theme.edgeRgba,
                             backgroundColor: "rgba(9, 8, 18, 0.72)",

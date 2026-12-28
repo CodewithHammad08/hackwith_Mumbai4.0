@@ -952,7 +952,7 @@ const Domains = ({ onOpenRegister }) => {
             {previewPills.map((item) => (
               <div
                 key={item.label}
-                className="bg-[#120f21]/90 backdrop-blur-md border-2 border-black px-3 py-2 rounded-md text-left relative overflow-hidden"
+                className="bg-[#120f21]/94 border-2 border-black px-3 py-2 rounded-md text-left relative overflow-hidden"
                 style={{
                   boxShadow: `4px 4px 0px #000, 0 0 18px ${item.accent}44`,
                   borderTop: `3px solid ${item.accent}`,
@@ -1028,8 +1028,7 @@ const Domains = ({ onOpenRegister }) => {
             className="relative w-full"
             style={{
               transformStyle: "preserve-3d",
-              filter:
-                "drop-shadow(0 18px 40px rgba(0,0,0,0.9)) drop-shadow(0 0 22px rgba(5,217,232,0.28))",
+              filter: "drop-shadow(0 16px 28px rgba(0,0,0,0.85))",
             }}
           >
             {/* Xenon Headlight Beam Cone (projects left ahead of nose) */}
@@ -1044,7 +1043,6 @@ const Domains = ({ onOpenRegister }) => {
                 background:
                   "linear-gradient(90deg, transparent 0%, rgba(5,217,232,0.14) 55%, rgba(224,250,255,0.65) 100%)",
                 clipPath: "polygon(100% 34%, 0% 0%, 0% 100%, 100% 60%)",
-                filter: "blur(6px)",
               }}
             />
 
@@ -1074,7 +1072,6 @@ const Domains = ({ onOpenRegister }) => {
                 background:
                   "linear-gradient(90deg, #ffffff 0%, #05d9e8 28%, #6a3df0 65%, transparent 100%)",
                 clipPath: "polygon(0% 25%, 100% 0%, 82% 50%, 100% 100%, 0% 75%)",
-                filter: "blur(3px) drop-shadow(0 0 18px #05d9e8)",
               }}
             />
 
@@ -1140,7 +1137,7 @@ const Domains = ({ onOpenRegister }) => {
             </span>
           </div>
           <div className="mb-2">
-            <small className="font-inter text-[11px] md:text-xs tracking-[0.32em] text-[#ffd23f] px-3.5 py-1 rounded-full bg-black/70 border border-[#ffd23f]/35 backdrop-blur-xs inline-block font-bold uppercase shadow-md">
+            <small className="font-inter text-[11px] md:text-xs tracking-[0.32em] text-[#ffd23f] px-3.5 py-1 rounded-full bg-black/80 border border-[#ffd23f]/35 inline-block font-bold uppercase shadow-md">
               7 TRACKS • 4 FEATURE DROPS
             </small>
           </div>
@@ -1157,7 +1154,7 @@ const Domains = ({ onOpenRegister }) => {
             </span>
           </h2>
           <p
-            className="font-inter text-[#ffe9b3] text-xs md:text-lg font-extrabold uppercase tracking-[0.16em] mt-3 inline-block px-4 py-1.5 rounded-full bg-black/55 border border-white/15 backdrop-blur-xs"
+            className="font-inter text-[#ffe9b3] text-xs md:text-lg font-extrabold uppercase tracking-[0.16em] mt-3 inline-block px-4 py-1.5 rounded-full bg-black/75 border border-white/15"
             style={{ textShadow: "0 2px 10px rgba(0,0,0,0.9)" }}
           >
             BUILD. ADAPT. ENGINEER. VALIDATE. DEFEND.
@@ -1167,7 +1164,7 @@ const Domains = ({ onOpenRegister }) => {
         {/* Unified Prize Callout Banner */}
         <div
           ref={prizeBannerRef}
-          className="max-w-4xl mx-auto mb-10 bg-[#120e1e]/95 md:bg-[#120e1e]/85 md:backdrop-blur-md text-white p-5 md:p-6 rounded-2xl border-2 border-[#ffd23f]/65 shadow-[6px_6px_0px_#e63946] relative overflow-hidden"
+          className="max-w-4xl mx-auto mb-10 bg-[#120e1e]/95 text-white p-5 md:p-6 rounded-2xl border-2 border-[#ffd23f]/65 shadow-[6px_6px_0px_#e63946] relative overflow-hidden"
         >
           <div className="absolute inset-x-0 top-0 h-1 bg-gradient-to-r from-[#ffd23f] via-[#ff6b35] to-[#e63946]" />
           <div className="flex flex-col sm:flex-row items-center gap-4">
@@ -1204,7 +1201,7 @@ const Domains = ({ onOpenRegister }) => {
                 className={`px-3.5 py-1.5 md:px-5 md:py-2 text-xs md:text-sm font-round-bold font-black uppercase tracking-wider rounded-lg border-2 transition-all duration-200 cursor-pointer ${
                   activeFilter === tab
                     ? "bg-gradient-to-r from-[#ffd23f] to-[#ff8c38] text-black border-black shadow-[4px_4px_0px_#e63946] -translate-y-0.5 scale-[1.03]"
-                    : "bg-[#120e1e]/80 backdrop-blur-md text-zinc-200 border-white/20 hover:border-[#ffd23f]/60 hover:text-white hover:bg-[#1d1730]/90"
+                    : "bg-[#120e1e]/92 text-zinc-200 border-white/20 hover:border-[#ffd23f]/60 hover:text-white hover:bg-[#1d1730]/95"
                 }`}
               >
                 {tab}
@@ -1216,7 +1213,7 @@ const Domains = ({ onOpenRegister }) => {
           <div
             role="group"
             aria-label="Domain Display Mode"
-            className="inline-flex items-center p-1 rounded-xl bg-black/70 border border-white/15 backdrop-blur-md gap-1"
+            className="inline-flex items-center p-1 rounded-xl bg-black/85 border border-white/15 gap-1"
           >
             <button
               type="button"
@@ -1309,7 +1306,7 @@ const Domains = ({ onOpenRegister }) => {
           {(HACKATHON_DETAILS.approachPillars || []).map((pillar, idx) => (
             <div
               key={pillar.title}
-              className="rounded-xl bg-[#120e1e]/90 border border-white/15 p-4 backdrop-blur-md shadow-[4px_4px_0px_#000]"
+              className="rounded-xl bg-[#120e1e]/95 border border-white/15 p-4 shadow-[4px_4px_0px_#000]"
             >
               <span className="font-mono text-[10px] font-black text-[#ffd23f] tracking-widest block">
                 0{idx + 1} // PRINCIPLE
@@ -1327,7 +1324,7 @@ const Domains = ({ onOpenRegister }) => {
         {/* Bottom Banner */}
         <div
           ref={bottomBannerRef}
-          className="mt-8 bg-[#120e1e]/88 backdrop-blur-md border-2 border-[#ffd23f]/65 p-6 md:p-8 rounded-2xl text-center shadow-[8px_8px_0px_#e63946] will-change-transform"
+          className="mt-8 bg-[#120e1e]/95 border-2 border-[#ffd23f]/65 p-6 md:p-8 rounded-2xl text-center shadow-[8px_8px_0px_#e63946] will-change-transform"
         >
           <div className="flex flex-col md:flex-row items-center justify-between gap-6">
             <div className="text-left">

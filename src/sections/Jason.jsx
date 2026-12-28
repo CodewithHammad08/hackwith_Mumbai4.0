@@ -21,25 +21,23 @@ const Jason = () => {
       });
     });
 
-    // 2. Scroll-driven appearance animation for each image
+    // 2. Scroll-driven appearance animation for each image (compositor-only opacity + scale)
     ['.jason-1', '.jason-2', '.jason-3'].forEach((selector) => {
       gsap.fromTo(
         selector,
         {
-          opacity: 0.25,
-          scale: 0.94,
-          filter: 'brightness(0.7)',
+          opacity: 0.4,
+          scale: 0.96,
         },
         {
           opacity: 1,
           scale: 1,
-          filter: 'brightness(1)',
           ease: 'power2.out',
           scrollTrigger: {
             trigger: selector,
-            start: 'top 85%',
-            end: 'top 45%',
-            scrub: 1,
+            start: 'top 88%',
+            end: 'top 48%',
+            scrub: 0.6,
           },
         }
       );

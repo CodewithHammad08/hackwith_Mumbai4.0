@@ -579,21 +579,21 @@ main {
 /* ───────────── GLASS MORPHISM ───────────── */
 .glass {
   background: rgba(255, 255, 255, 0.04);
-  backdrop-filter: blur(16px);
-  -webkit-backdrop-filter: blur(16px);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
   border: 1px solid rgba(255, 255, 255, 0.08);
 }
 
 .glass-dark {
-  background: rgba(0, 0, 0, 0.4);
-  backdrop-filter: blur(20px);
-  -webkit-backdrop-filter: blur(20px);
+  background: rgba(0, 0, 0, 0.6);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
   border: 1px solid rgba(255, 255, 255, 0.06);
 }
 
 .glass-red {
   background: rgba(230, 57, 70, 0.08);
-  backdrop-filter: blur(16px);
+  backdrop-filter: blur(10px);
   border: 1px solid rgba(230, 57, 70, 0.2);
 }
 

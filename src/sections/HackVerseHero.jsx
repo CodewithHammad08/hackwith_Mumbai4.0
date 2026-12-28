@@ -1,7 +1,29 @@
-import { useState, useEffect } from "react";
+import { useState, useEffect, useRef } from "react";
 import { HACKATHON_DETAILS } from "../constants/hackathonData";
 
 const HackVerseHero = ({ onOpenRegister }) => {
+  const sectionRef = useRef(null);
+  const videoRef = useRef(null);
+
+  // Only decode/play the 10MB background video while section is near the viewport
+  useEffect(() => {
+    const section = sectionRef.current;
+    const video = videoRef.current;
+    if (!section || !video || typeof IntersectionObserver === "undefined") return;
+
+    const io = new IntersectionObserver(
+      ([entry]) => {
+        if (entry.isIntersecting) {
+          video.play().catch(() => {});
+        } else {
+          video.pause();
+        }
+      },
+      { rootMargin: "250px 0px" }
+    );
+    io.observe(section);
+    return () => io.disconnect();
+  }, []);
   // Live real-time countdown timer matching screenshot values
   const [timeLeft, setTimeLeft] = useState({
     days: "80",
@@ -38,6 +60,7 @@ const HackVerseHero = ({ onOpenRegister }) => {
   return (
     <section
       id="hackverse-hero"
+      ref={sectionRef}
       className="relative z-30 w-full pt-18 pb-8 sm:pt-20 sm:pb-16 md:py-24 px-3.5 sm:px-6 md:px-12 lg:px-16 overflow-hidden bg-[#07060f] md:bg-transparent"
     >
       {/* Background Video: natural 16:9 ratio on mobile with feathered dusk blend; full-bleed object-cover on desktop */}
@@ -52,11 +75,11 @@ const HackVerseHero = ({ onOpenRegister }) => {
         />
         <div className="w-full h-full flex items-center justify-center md:block pb-6 md:pb-0">
           <video
-            autoPlay
+            ref={videoRef}
             loop
             muted
             playsInline
-            preload="auto"
+            preload="metadata"
             poster="/images/posters/hackverse-poster.webp"
             className="w-full aspect-video md:aspect-auto md:h-full object-contain md:object-cover object-center max-md:[mask-image:linear-gradient(to_bottom,transparent_0%,black_12%,black_88%,transparent_100%)] max-md:[-webkit-mask-image:linear-gradient(to_bottom,transparent_0%,black_12%,black_88%,transparent_100%)]"
             src="/videos/hackverse-bg.mp4"

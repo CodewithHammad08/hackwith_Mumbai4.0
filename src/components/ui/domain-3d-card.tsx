@@ -85,7 +85,7 @@ export const Domain3DCard: React.FC<Domain3DCardProps> = memo(
                 "transform 260ms cubic-bezier(0.22, 1, 0.36, 1), box-shadow 260ms ease",
             } as React.CSSProperties
           }
-          className="group relative h-full rounded-2xl bg-[#110d1c]/95 md:bg-[#110d1c]/90 md:backdrop-blur-md text-white p-5 md:p-6 border-2 border-[#ffd23f]/30 hover:border-[var(--domain-accent)] flex flex-col justify-between gap-4 shadow-[0_18px_40px_rgba(0,0,0,0.65),4px_4px_0px_#000] hover:shadow-[0_28px_60px_-10px_rgba(0,0,0,0.9),0_0_30px_-6px_var(--domain-accent),5px_5px_0px_#000] cursor-pointer"
+          className="group relative h-full rounded-2xl bg-[#110d1c]/95 text-white p-5 md:p-6 border-2 border-[#ffd23f]/30 hover:border-[var(--domain-accent)] flex flex-col justify-between gap-4 shadow-[0_18px_40px_rgba(0,0,0,0.65),4px_4px_0px_#000] hover:shadow-[0_28px_60px_-10px_rgba(0,0,0,0.9),0_0_30px_-6px_var(--domain-accent),5px_5px_0px_#000] cursor-pointer"
         >
           {/* Specular Spotlight */}
           <div

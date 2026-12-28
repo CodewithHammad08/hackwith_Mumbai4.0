@@ -44,13 +44,13 @@ const App = () => {
     ScrollTrigger.config({ ignoreMobileResize: true });
 
     const lenis = new Lenis({
-      duration: 1.2,
+      duration: 0.85,
       easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
       orientation: 'vertical',
       gestureOrientation: 'vertical',
       smoothWheel: true,
-      wheelMultiplier: 0.9,
-      touchMultiplier: 1.1,
+      wheelMultiplier: 1.05,
+      touchMultiplier: 1.15,
       syncTouch: false,
     });
 
@@ -60,16 +60,20 @@ const App = () => {
 
     const updateLenis = (time) => lenis.raf(time * 1000);
     gsap.ticker.add(updateLenis);
-    gsap.ticker.lagSmoothing(0);
+    gsap.ticker.lagSmoothing(500, 33);
 
-    // Ensure every ScrollTrigger (both useGSAP and useEffect hooks) is sorted
-    // strictly in DOM order and refreshed with exact pin-spacer offsets
+    // Coalesce ScrollTrigger refreshes so fonts/load never trigger redundant full-page layout thrashing
+    let refreshRaf = 0;
     const syncScrollTriggers = () => {
-      ScrollTrigger.sort();
-      ScrollTrigger.refresh();
+      if (refreshRaf) return;
+      refreshRaf = requestAnimationFrame(() => {
+        refreshRaf = 0;
+        ScrollTrigger.sort();
+        ScrollTrigger.refresh();
+      });
     };
 
-    const initTimer = setTimeout(syncScrollTriggers, 120);
+    const initTimer = setTimeout(syncScrollTriggers, 160);
     window.addEventListener('load', syncScrollTriggers);
     if (document.fonts && document.fonts.ready) {
       document.fonts.ready.then(syncScrollTriggers);
@@ -84,7 +88,7 @@ const App = () => {
           const targetEl = document.querySelector(href);
           if (targetEl) {
             e.preventDefault();
-            lenis.scrollTo(targetEl, { offset: -60, duration: 1.4 });
+            lenis.scrollTo(targetEl, { offset: -96, duration: 0.95 });
           }
         }
       }
@@ -94,6 +98,7 @@ const App = () => {
 
     return () => {
       clearTimeout(initTimer);
+      if (refreshRaf) cancelAnimationFrame(refreshRaf);
       window.removeEventListener('load', syncScrollTriggers);
       document.removeEventListener('click', handleAnchorClick);
       gsap.ticker.remove(updateLenis);

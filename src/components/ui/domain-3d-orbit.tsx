@@ -321,7 +321,7 @@ export const Domain3DOrbit: React.FC<Domain3DOrbitProps> = ({
     <div className="relative w-full overflow-visible">
       {/* Floating Top HUD Controls (no outer box container) */}
       <div className="relative z-30 max-w-5xl mx-auto flex items-center justify-between px-3 sm:px-6 mb-2 gap-2">
-        <div className="inline-flex items-center gap-2 px-3 sm:px-3.5 py-1.5 rounded-full bg-black/75 md:bg-black/45 border border-white/15 md:backdrop-blur-md font-mono text-[10px] sm:text-xs font-bold uppercase tracking-[0.16em] sm:tracking-[0.2em] text-[#ffd23f] shadow-lg min-w-0">
+        <div className="inline-flex items-center gap-2 px-3 sm:px-3.5 py-1.5 rounded-full bg-black/80 border border-white/15 font-mono text-[10px] sm:text-xs font-bold uppercase tracking-[0.16em] sm:tracking-[0.2em] text-[#ffd23f] shadow-lg min-w-0">
           <Rotate3D className="w-4 h-4 text-[#ff3d8b] shrink-0" />
           <span className="truncate">3D MISSION ORBIT // {domains[activeIndex]?.number}</span>
         </div>
@@ -331,7 +331,7 @@ export const Domain3DOrbit: React.FC<Domain3DOrbitProps> = ({
             type="button"
             onClick={() => handleStep(-1)}
             aria-label="Previous Domain"
-            className="min-w-[40px] min-h-[40px] px-3 sm:px-3.5 py-2 rounded-full bg-black/75 md:bg-black/45 hover:bg-[#e63946] border border-white/15 md:backdrop-blur-md text-white font-mono text-[10px] font-bold uppercase inline-flex items-center justify-center gap-1 cursor-pointer transition-colors shadow-lg touch-manipulation"
+            className="min-w-[40px] min-h-[40px] px-3 sm:px-3.5 py-2 rounded-full bg-black/80 hover:bg-[#e63946] border border-white/15 text-white font-mono text-[10px] font-bold uppercase inline-flex items-center justify-center gap-1 cursor-pointer transition-colors shadow-lg touch-manipulation"
           >
             <ChevronUp className="w-4 h-4 sm:w-3.5 sm:h-3.5" />
             <span className="hidden sm:inline">PREV</span>
@@ -340,7 +340,7 @@ export const Domain3DOrbit: React.FC<Domain3DOrbitProps> = ({
             type="button"
             onClick={() => handleStep(1)}
             aria-label="Next Domain"
-            className="min-w-[40px] min-h-[40px] px-3 sm:px-3.5 py-2 rounded-full bg-black/75 md:bg-black/45 hover:bg-[#e63946] border border-white/15 md:backdrop-blur-md text-white font-mono text-[10px] font-bold uppercase inline-flex items-center justify-center gap-1 cursor-pointer transition-colors shadow-lg touch-manipulation"
+            className="min-w-[40px] min-h-[40px] px-3 sm:px-3.5 py-2 rounded-full bg-black/80 hover:bg-[#e63946] border border-white/15 text-white font-mono text-[10px] font-bold uppercase inline-flex items-center justify-center gap-1 cursor-pointer transition-colors shadow-lg touch-manipulation"
           >
             <ChevronDown className="w-4 h-4 sm:w-3.5 sm:h-3.5" />
             <span className="hidden sm:inline">NEXT</span>
@@ -549,10 +549,10 @@ export const Domain3DOrbit: React.FC<Domain3DOrbitProps> = ({
               key={d.id}
               type="button"
               onClick={() => onSelectIndex?.(idx)}
-              className={`min-h-[36px] sm:min-h-0 px-3 py-1.5 sm:py-1 rounded-full font-mono text-[10px] font-bold uppercase tracking-wider transition-all cursor-pointer border md:backdrop-blur-md touch-manipulation ${
+              className={`min-h-[36px] sm:min-h-0 px-3 py-1.5 sm:py-1 rounded-full font-mono text-[10px] font-bold uppercase tracking-wider transition-all cursor-pointer border touch-manipulation ${
                 isCurrent
                   ? "bg-[#ffd23f] text-black border-black shadow-[3px_3px_0px_#e63946] scale-105"
-                  : "bg-black/75 md:bg-black/45 text-zinc-300 border-white/15 hover:text-white hover:border-white/40"
+                  : "bg-black/80 text-zinc-300 border-white/15 hover:text-white hover:border-white/40"
               }`}
             >
               {d.number.replace("TRACK ", "T").replace("DOMAIN ", "D")} • {d.shortLabel || d.category}

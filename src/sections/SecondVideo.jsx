@@ -74,16 +74,16 @@ const SecondVideo = () => {
 
         {/* Tech Domain Pills */}
         <div className="flex items-center justify-center gap-2 sm:gap-3 flex-wrap mt-4 sm:mt-6 max-w-4xl">
-          <span className="bg-black/85 backdrop-blur-md border border-white/20 text-[#fff9cb] px-3.5 py-1.5 rounded-full text-[11px] sm:text-xs md:text-sm font-bold shadow-lg">
+          <span className="bg-black/88 border border-white/20 text-[#fff9cb] px-3.5 py-1.5 rounded-full text-[11px] sm:text-xs md:text-sm font-bold shadow-lg">
             🌾 AGRITECH &amp; 🩺 HEALTHTECH
           </span>
-          <span className="bg-black/85 backdrop-blur-md border border-white/20 text-white px-3.5 py-1.5 rounded-full text-[11px] sm:text-xs md:text-sm font-bold shadow-lg">
+          <span className="bg-black/88 border border-white/20 text-white px-3.5 py-1.5 rounded-full text-[11px] sm:text-xs md:text-sm font-bold shadow-lg">
             💳 FINTECH &amp; 🏭 INDUSTRIALTECH
           </span>
-          <span className="bg-black/85 backdrop-blur-md border border-white/20 text-cyan-300 px-3.5 py-1.5 rounded-full text-[11px] sm:text-xs md:text-sm font-bold shadow-lg">
+          <span className="bg-black/88 border border-white/20 text-cyan-300 px-3.5 py-1.5 rounded-full text-[11px] sm:text-xs md:text-sm font-bold shadow-lg">
             🏙️ SMART CITIES &amp; 🚚 SUPPLY CHAIN
           </span>
-          <span className="bg-black/85 backdrop-blur-md border border-white/20 text-[#ffb0c4] px-3.5 py-1.5 rounded-full text-[11px] sm:text-xs md:text-sm font-bold shadow-lg">
+          <span className="bg-black/88 border border-white/20 text-[#ffb0c4] px-3.5 py-1.5 rounded-full text-[11px] sm:text-xs md:text-sm font-bold shadow-lg">
             🚀 OPEN INNOVATION • FRONTIER TECH
           </span>
         </div>

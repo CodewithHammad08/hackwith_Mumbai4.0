@@ -131,7 +131,7 @@ const NavBar = ({ onOpenRegister }) => {
       {/* ─────────────────────────────────────────────────────────────
           MOBILE & TABLET TOP BAR (< lg / < 1024px)
       ───────────────────────────────────────────────────────────── */}
-      <div className="flex lg:hidden fixed top-3.5 left-3 right-3 z-[110] items-center justify-between gap-2 bg-[rgba(10,8,20,0.92)] backdrop-blur-xl border border-white/15 rounded-full px-3 sm:px-5 py-2 sm:py-2.5 shadow-[0_14px_34px_rgba(0,0,0,0.82)]">
+      <div className="flex lg:hidden fixed top-3.5 left-3 right-3 z-[110] items-center justify-between gap-2 bg-[rgba(10,8,20,0.94)] backdrop-blur-md border border-white/15 rounded-full px-3 sm:px-5 py-2 sm:py-2.5 shadow-[0_14px_34px_rgba(0,0,0,0.82)]">
         <button
           type="button"
           onClick={() => setMobileMenuOpen((prev) => !prev)}
@@ -196,7 +196,7 @@ const NavBar = ({ onOpenRegister }) => {
       ───────────────────────────────────────────────────────────── */}
       <header
         aria-hidden={!isHeroDone}
-        className={`hidden lg:flex fixed top-5 left-1/2 -translate-x-1/2 z-[110] w-[96vw] max-w-[1440px] items-center justify-between gap-3 xl:gap-6 rounded-full bg-[rgba(10,8,20,0.88)] backdrop-blur-2xl backdrop-saturate-150 border border-white/15 shadow-[inset_0_1px_1px_rgba(255,255,255,0.16),0_20px_50px_rgba(0,0,0,0.82)] px-5 xl:px-7 py-2.5 xl:py-3.5 select-none transition-all duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] ${
+        className={`hidden lg:flex fixed top-5 left-1/2 -translate-x-1/2 z-[110] w-[96vw] max-w-[1440px] items-center justify-between gap-3 xl:gap-6 rounded-full bg-[rgba(10,8,20,0.92)] backdrop-blur-md border border-white/15 shadow-[inset_0_1px_1px_rgba(255,255,255,0.16),0_20px_50px_rgba(0,0,0,0.82)] px-5 xl:px-7 py-2.5 xl:py-3.5 select-none transition-all duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] ${
           isHeroDone
             ? "opacity-100 translate-y-0 pointer-events-auto"
             : "opacity-0 -translate-y-4 pointer-events-none"

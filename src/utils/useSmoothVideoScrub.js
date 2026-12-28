@@ -45,8 +45,8 @@ export function useSmoothVideoScrub(videoRef, containerRef, options = {}) {
       ("ontouchstart" in window) ||
       (typeof window !== "undefined" && window.innerWidth < 768)
     );
-    const lerpFactor = isLowEnd ? 0.24 : 0.16;
-    const minSeekDelta = isLowEnd ? 0.012 : 0.008;
+    const lerpFactor = isLowEnd ? 0.25 : 0.2;
+    const minSeekDelta = isLowEnd ? 0.024 : 0.016;
 
     // Configure video attributes for optimal scrubbing without saturating initial mobile network
     video.pause();

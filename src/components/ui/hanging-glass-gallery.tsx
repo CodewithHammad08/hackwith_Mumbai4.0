@@ -222,7 +222,7 @@ export default function HangingGlassGallery({
     } catch {
       return
     }
-    gl.setPixelRatio(Math.min(window.devicePixelRatio || 1, isNarrow ? 1.25 : 2))
+    gl.setPixelRatio(Math.min(window.devicePixelRatio || 1, isNarrow ? 1 : 1.5))
     gl.outputColorSpace = THREE.SRGBColorSpace
     gl.setClearColor(0x000000, 0)
     gl.toneMapping = THREE.ACESFilmicToneMapping
@@ -259,7 +259,7 @@ export default function HangingGlassGallery({
     const textures = list.map((im) => {
       const t = loader.load(im.src, fitTextureCover)
       t.colorSpace = THREE.SRGBColorSpace
-      t.anisotropy = Math.min(8, gl.capabilities.getMaxAnisotropy())
+      t.anisotropy = Math.min(4, gl.capabilities.getMaxAnisotropy())
       return t
     })
     const n = textures.length
@@ -270,7 +270,7 @@ export default function HangingGlassGallery({
     const outerH = PANE.h + PANE.rim * 2
     const ringShape = roundedRect(outerW, outerH, PANE.round) as THREE.Shape
     ringShape.holes.push(roundedRect(PANE.w, PANE.h, 0.02, new THREE.Path()) as THREE.Path)
-    const bevel = { bevelEnabled: true, bevelSize: 0.035, bevelThickness: 0.035, bevelSegments: 3 }
+    const bevel = { bevelEnabled: true, bevelSize: 0.035, bevelThickness: 0.035, bevelSegments: 2 }
     const ringGeo = keep(new THREE.ExtrudeGeometry(ringShape, { depth: PANE.d, ...bevel, curveSegments: 6 }))
     ringGeo.translate(0, 0, -PANE.d / 2)
     const ringMat = keep(

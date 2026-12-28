@@ -312,10 +312,10 @@ const RulesAndFaq = () => {
       {/* Subtle Ambient Orange-Pink-Purple Atmospheric Glows on Black Backdrop */}
       <div className="pointer-events-none absolute inset-0 z-0 overflow-hidden" aria-hidden="true">
         <div
-          className="absolute left-1/2 top-[52%] -translate-x-1/2 -translate-y-1/2 w-[920px] h-[580px] rounded-full opacity-35 blur-3xl"
+          className="absolute left-1/2 top-[52%] -translate-x-1/2 -translate-y-1/2 w-[920px] h-[580px] rounded-full opacity-45"
           style={{
             background:
-              "radial-gradient(circle, rgba(255,61,139,0.28) 0%, rgba(255,138,61,0.2) 38%, rgba(106,61,240,0.22) 70%, transparent 100%)",
+              "radial-gradient(circle, rgba(255,61,139,0.24) 0%, rgba(255,138,61,0.16) 36%, rgba(106,61,240,0.14) 62%, transparent 78%)",
           }}
         />
       </div>
@@ -372,10 +372,10 @@ const RulesAndFaq = () => {
               }}
             />
             <div
-              className="absolute left-1/2 bottom-[8%] -translate-x-1/2 w-[780px] h-[500px] rounded-full blur-3xl opacity-55"
+              className="absolute left-1/2 bottom-[8%] -translate-x-1/2 w-[780px] h-[500px] rounded-full opacity-65"
               style={{
                 background:
-                  "radial-gradient(circle, rgba(255,138,61,0.34) 0%, rgba(255,61,139,0.24) 45%, rgba(106,61,240,0.22) 75%, transparent 100%)",
+                  "radial-gradient(circle, rgba(255,138,61,0.3) 0%, rgba(255,61,139,0.2) 42%, rgba(106,61,240,0.16) 66%, transparent 80%)",
               }}
             />
           </div>
