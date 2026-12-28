@@ -84,7 +84,7 @@ const PastSponsors = () => {
                 <div className="w-full h-20 sm:h-24 flex items-center justify-center p-1.5 overflow-hidden">
                   <img
                     src={sponsor.logo}
-                    alt={`${sponsor.name} — Past Sponsor`}
+                    alt={`${sponsor.name} — HackWithMumbai Past Sponsor`}
                     loading="lazy"
                     className="max-h-full max-w-full object-contain group-hover:scale-105 transition-transform duration-300"
                   />

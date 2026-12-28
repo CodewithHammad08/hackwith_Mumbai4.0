@@ -23,7 +23,7 @@ const RulebookAndProblems = () => {
       <div className="absolute inset-0 z-0 pointer-events-none select-none overflow-hidden bg-[#0b0914]">
         <img
           src="/images/rulebook-bg.jpg"
-          alt="GTA Rulebook & Problems Backdrop"
+          alt="HackWithMumbai 4.0 Rulebook and Innovation Tracks backdrop"
           className="w-full aspect-video md:aspect-auto md:h-full object-contain md:object-cover object-top md:object-[center_12%] max-md:[mask-image:linear-gradient(to_bottom,black_55%,transparent_100%)] max-md:[-webkit-mask-image:linear-gradient(to_bottom,black_55%,transparent_100%)]"
         />
         <div

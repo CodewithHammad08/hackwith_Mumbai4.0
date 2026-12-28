@@ -1078,7 +1078,7 @@ const Domains = ({ onOpenRegister }) => {
             {/* Bugatti Cutout Image */}
             <img
               src="/images/blue-car-reveal.png"
-              alt="Blue supercar"
+              alt="HackWithMumbai 4.0 Track Reveal Supercar Visual"
               className="w-full h-auto object-contain relative z-10"
               draggable="false"
             />

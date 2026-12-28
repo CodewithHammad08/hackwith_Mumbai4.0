@@ -32,10 +32,10 @@ const Lucia = () => {
       <section ref={sectionRef} className="lucia-life">
       <div className="flex flex-col gap-5 items-end img-box w-full lg:w-1/2 lg:ps-10 mt-4 lg:mt-96 z-10">
         <div className="lucia-1">
-          <img src="/images/lucia-1.webp" alt="Team Lead Persona" />
+          <img src="/images/lucia-1.webp" alt="HackWithMumbai 4.0 squad leader building prototypes at BVUDET Navi Mumbai" />
         </div>
         <div className="lucia-3">
-          <img src="/images/lucia-3.webp" alt="Collaboration" />
+          <img src="/images/lucia-3.webp" alt="Student hackathon team collaborating across disciplines" />
         </div>
       </div>
 
@@ -89,7 +89,7 @@ const Lucia = () => {
         </div>
 
         <div ref={finalPhotoBoxRef} className="lucia-2 overflow-hidden">
-          <img ref={finalPhotoImgRef} src="/images/lucia-2.webp" alt="Coding Squad" />
+          <img ref={finalPhotoImgRef} src="/images/lucia-2.webp" alt="HackWithMumbai 4.0 student engineering squad coding" />
         </div>
 
         <p className="max-w-xl lg:ps-32 ps-0 sm:ps-4 mt-6 text-sm text-gray-300">
@@ -103,7 +103,7 @@ const Lucia = () => {
         photoBoxRef={finalPhotoBoxRef}
         photoImgRef={finalPhotoImgRef}
         imageSrc="/images/lucia-2.webp"
-        imageAlt="Coding Squad"
+        imageAlt="HackWithMumbai 4.0 student engineering squad coding"
         nextSectionSelector="#timeline"
       />
     </>

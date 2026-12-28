@@ -61,6 +61,35 @@ if (htmlContent) {
         const graphNodes = Array.isArray(parsed['@graph']) ? parsed['@graph'] : [parsed];
         passed.push(`JSON-LD block #${idx + 1} valid JSON (${graphNodes.length} graph node(s))`);
 
+        const titleMatch = htmlContent.match(/<title>([^<]+)<\/title>/i);
+        if (titleMatch) {
+          const titleLen = titleMatch[1].trim().length;
+          if (titleLen > 65) warnings.push(`<title> is ${titleLen} chars (Google truncates ~60 chars).`);
+          else passed.push(`<title> optimal Google SERP length (${titleLen} chars)`);
+        }
+
+        const descMatch = htmlContent.match(/<meta\s+name=["']description["']\s+content=["']([^"']+)["']/i);
+        if (descMatch) {
+          const descLen = descMatch[1].trim().length;
+          if (descLen > 165) warnings.push(`meta description is ${descLen} chars (Google truncates ~155–160 chars).`);
+          else passed.push(`meta description optimal Google SERP length (${descLen} chars)`);
+        }
+
+        const websiteNode = graphNodes.find((n) => n['@type'] === 'WebSite');
+        const ogSiteMatch = htmlContent.match(/<meta\s+property=["']og:site_name["']\s+content=["']([^"']+)["']/i);
+        if (websiteNode && ogSiteMatch && websiteNode.name === ogSiteMatch[1]) {
+          passed.push(`Site Name aligned: "${websiteNode.name}" (WebSite.name === og:site_name)`);
+        } else {
+          warnings.push('WebSite.name and og:site_name do not match.');
+        }
+
+        const bcNode = graphNodes.find((n) => n['@type'] === 'BreadcrumbList');
+        if (bcNode && Array.isArray(bcNode.itemListElement)) {
+          const offOrigin = bcNode.itemListElement.some((el) => !String(el.item || '').startsWith(CANONICAL_ORIGIN));
+          if (offOrigin) errors.push('BreadcrumbList contains cross-origin URL.');
+          else passed.push('BreadcrumbList uses same-origin canonical URLs');
+        }
+
         const eventNode = graphNodes.find((n) => {
           const types = Array.isArray(n['@type']) ? n['@type'] : [n['@type']];
           return types.includes('Event');
@@ -127,6 +156,11 @@ if (sitemapXml) {
     if (!fs.existsSync(localFile)) {
       errors.push(`sitemap.xml points to missing public file: ${rawPath}`);
     }
+  }
+  if (sitemapXml.includes(`${CANONICAL_ORIGIN}/intro`)) {
+    errors.push('sitemap.xml contains non-canonical /intro duplicate URL');
+  } else {
+    passed.push('sitemap.xml excludes duplicate canonical /intro route');
   }
   passed.push(`sitemap.xml verified ${assetUrls.length} canonical URLs & media assets`);
 }

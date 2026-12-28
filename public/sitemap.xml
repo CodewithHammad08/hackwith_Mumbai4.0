@@ -6,13 +6,16 @@
 >
   <url>
     <loc>https://hack-with-mumbai-40.vercel.app/</loc>
-    <lastmod>2026-12-28</lastmod>
+    <lastmod>2026-12-29</lastmod>
     <changefreq>daily</changefreq>
     <priority>1.0</priority>
 
     <!-- Primary Brand & Event Visuals for Google Image Search -->
     <image:image>
       <image:loc>https://hack-with-mumbai-40.vercel.app/images/hwi-og-preview.png</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://hack-with-mumbai-40.vercel.app/images/hero-bg.webp</image:loc>
     </image:image>
     <image:image>
       <image:loc>https://hack-with-mumbai-40.vercel.app/images/hackwithindia-bvudet-logo.png</image:loc>
@@ -75,15 +78,8 @@
   </url>
 
   <url>
-    <loc>https://hack-with-mumbai-40.vercel.app/intro</loc>
-    <lastmod>2026-12-28</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.7</priority>
-  </url>
-
-  <url>
     <loc>https://hack-with-mumbai-40.vercel.app/readme/HWI%20BROCHERS%20.pdf</loc>
-    <lastmod>2026-12-28</lastmod>
+    <lastmod>2026-12-29</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
