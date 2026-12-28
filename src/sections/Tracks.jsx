@@ -1280,6 +1280,7 @@ const Domains = ({ onOpenRegister }) => {
             {filteredDomains.map((domain, idx) => (
               <div
                 key={domain.id}
+                id={`track-${domain.id}`}
                 className={
                   activeFilter === "ALL TRACKS" && idx === filteredDomains.length - 1 && filteredDomains.length === 7
                     ? "md:col-span-2 lg:col-span-3"

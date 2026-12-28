@@ -90,6 +90,17 @@ if (htmlContent) {
           else passed.push('BreadcrumbList uses same-origin canonical URLs');
         }
 
+        const itemListNode = graphNodes.find((n) => n['@type'] === 'ItemList');
+        if (itemListNode && Array.isArray(itemListNode.itemListElement)) {
+          const urls = itemListNode.itemListElement.map((el) => el.url).filter(Boolean);
+          const uniqueUrls = new Set(urls);
+          if (urls.length === itemListNode.itemListElement.length && uniqueUrls.size === urls.length) {
+            passed.push(`ItemList has ${urls.length} unique canonical URLs`);
+          } else {
+            errors.push('ItemList contains missing or duplicate URLs (causes Google Carousels non-critical issue).');
+          }
+        }
+
         const eventNode = graphNodes.find((n) => {
           const types = Array.isArray(n['@type']) ? n['@type'] : [n['@type']];
           return types.includes('Event');
