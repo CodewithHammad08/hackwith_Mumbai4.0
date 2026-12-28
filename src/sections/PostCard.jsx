@@ -8,23 +8,23 @@ const PostCard = ({ onOpenRegister }) => {
   const perks = [
     {
       icon: <Wifi className="w-5 h-5 text-cyan-400" />,
-      title: "1Gbps Low-Latency Mesh",
-      desc: "Unrestricted gigabit bandwidth for neural model downloads and heavy builds.",
+      title: "High-Speed Wi-Fi & Power",
+      desc: "On-campus workspace with power sockets, extension boards, high-speed Wi-Fi and technical support.",
     },
     {
       icon: <Coffee className="w-5 h-5 text-yellow" />,
-      title: "Midnight Refuel Stations",
-      desc: "Unlimited coffee, energy drinks, and hot midnight meals delivered to your table.",
+      title: "8 Meals Included + Outstation Stay",
+      desc: "Day 1: breakfast, lunch, evening snacks, dinner & midnight snacks. Day 2: early breakfast, lunch & evening snacks. Free 1-night pre-event stay for other-state teams (own food for that stay).",
     },
     {
       icon: <Terminal className="w-5 h-5 text-green-400" />,
-      title: "24/7 Mentor War Room",
-      desc: "Hands-on senior engineering leaders ready to debug and review architectures.",
+      title: "Pre-Event & On-Site Mentorship",
+      desc: "Mentoring rounds before the hackathon plus industry mentors guiding teams through all 4 Feature Drops.",
     },
     {
       icon: <Trophy className="w-5 h-5 text-pink" />,
-      title: "Metal Hacker Badges & Swag",
-      desc: "Custom serialized metal credentials, stickers, hoodies, and sponsor swag.",
+      title: "Goodies, AI Credits & .xyz Domains",
+      desc: "Participant benefits include exclusive goodies, AI credits, .xyz domains and certificates.",
     },
   ];
 

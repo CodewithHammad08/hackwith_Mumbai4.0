@@ -1,6 +1,6 @@
 {
   "version": "1.0",
-  "generatedAt": "2026-12-26T23:32:00+05:30",
+  "generatedAt": "2026-12-28T23:50:00+05:30",
   "siteName": "Hack With Mumbai 4.0",
   "canonicalUrl": "https://hack-with-mumbai-40.vercel.app/",
   "sitemapUrl": "https://hack-with-mumbai-40.vercel.app/sitemap.xml",
@@ -38,7 +38,7 @@
       "id": "home",
       "url": "https://hack-with-mumbai-40.vercel.app/",
       "title": "Hack With Mumbai 4.0 (2027) | 36-Hour National Hackathon • BVUDET Navi Mumbai",
-      "description": "36-hour continuous national-level offline hackathon on 27–28 February 2027 at BVUDET, Kharghar, Navi Mumbai. ₹1,50,000 prize pool. Register teams (2–4) on Unstop.",
+      "description": "Build for Bharat 36-hour national-level offline hackathon on 27–28 February 2027 at BVUDET, Kharghar, Navi Mumbai. 7 tracks, 4 Feature Drops, ₹1,50,000 prize pool (6 cash awards). Register teams (2–4) on Unstop.",
       "keywords": ["Hack With Mumbai 4.0", "Hack With India", "27 February 2027", "BVUDET", "Unstop"]
     },
     {
@@ -50,14 +50,14 @@
     {
       "id": "domains",
       "url": "https://hack-with-mumbai-40.vercel.app/#domains",
-      "title": "Hackathon Domains — Open Innovation (Single National Leaderboard)",
-      "description": "Choose any domain: AI/ML & Agentic Systems, Web & Full-Stack Apps, Mobile & Cross-Platform Apps, Cloud Infra & Cybersecurity, Web3 & Blockchain, or Open Innovation / Wildcard."
+      "title": "7 Official Innovation Tracks — Build for Bharat",
+      "description": "AgriTech, HealthTech, FinTech, IndustrialTech & Manufacturing, Smart Cities & Mobility, Supply Chain & Logistics, and Open Innovation: Frontier Tech & Overlooked India."
     },
     {
       "id": "timeline",
       "url": "https://hack-with-mumbai-40.vercel.app/#timeline",
-      "title": "36-Hour Event Timeline — 27–28 February 2027",
-      "description": "Check-in at 09:30, Opening Ceremony & problem release at 10:00, Build Mode at 10:30, Checkpoint Reviews, Final Submission Lock, and ₹1,50,000 Grand Finale Awards."
+      "title": "36-Hour Schedule & 4 Feature Drops — 27–28 February 2027",
+      "description": "Day 1 check-in 7:00 AM, hacking 10:00 AM, Feature Drops at Hours 6 (4 PM), 12 (10 PM), 18 (4 AM), and 24 (10 AM), parallel judging, Top 10 pitches, and ₹1,50,000 finale awards."
     },
     {
       "id": "venue",
@@ -68,8 +68,8 @@
     {
       "id": "prizes",
       "url": "https://hack-with-mumbai-40.vercel.app/#prizes",
-      "title": "₹1,50,000 Podium Prize Pool, Internships & University Incubation",
-      "description": "Top 3 teams earn cash awards from the ₹1,50,000 pool, championship trophies, internship opportunities for all team members, merchandise, and university incubation."
+      "title": "₹1,50,000 Prize Pool — 6 Cash Awards & Participant Benefits",
+      "description": "Overall Winner ₹60,000, First Runner-Up ₹40,000, Second Runner-Up ₹20,000, Best Innovation ₹10,000, Best Technical Implementation ₹10,000, Best Social Impact ₹10,000 + certificates, goodies, AI credits & .xyz domains."
     },
     {
       "id": "rulebook",

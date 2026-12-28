@@ -62,9 +62,9 @@ const Jason = () => {
 
         {/* Section Headline & Mission */}
         <h2 className="section-h1">ABOUT HWI</h2>
-        <h3 className="section-h2">BRIDGING ACADEMIC THEORY WITH REAL-WORLD ENGINEERING.</h3>
+        <h3 className="section-h2">BUILD FOR THE INDIA THAT EXISTS.</h3>
         <p>
-          <strong>Hack With India (HWI)</strong> is a premier nationwide developer collective dedicated to dismantling the gap between classroom textbooks and battle-tested production engineering. We empower student builders, researchers, and innovators to solve critical real-world challenges through <strong>high-octane hackathons</strong>, <strong>1-on-1 industry mentorship</strong>, <strong>deep-dive technical workshops</strong>, and <strong>hands-on technical innovation</strong>.
+          <strong>HackWithMumbai 4.0</strong> is a national-level, offline open innovation hackathon organised by <strong>HackWithIndia – BVUDET Student Chapter</strong>. India needs solutions that keep working when the network drops, the budget is tight, and the user speaks a different language. Teams pick from <strong>7 innovation tracks</strong>, tackle <strong>4 mandatory Feature Drops</strong>, and turn real Bharat challenges into working prototypes in 36 continuous hours — with <strong>zero preliminary elimination round</strong>.
         </p>
 
         {/* GTA-Style Comic Blueprint Card */}

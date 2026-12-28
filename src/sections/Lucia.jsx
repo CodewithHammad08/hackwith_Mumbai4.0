@@ -49,9 +49,9 @@ const Lucia = () => {
           </div>
 
           <h2 className="section-h1">THE SYNDICATE</h2>
-          <h3 className="section-h2">Bring your squad. Dominate the 36-hour national leaderboard.</h3>
+          <h3 className="section-h2">500+ builders. 100+ teams. Zero elimination round.</h3>
           <p>
-            Life in tech moves fast. When two to four focused engineers unite—frontend virtuoso, backend architect, AI specialist, and pitch lead—groundbreaking products are shipped in record time. Form your squad of 2 to 4 members for <strong>HackWithMumbai 4.0</strong>, combine brainpower, and compete offline for the <strong>₹1,50,000 Total Cash Prize Pool</strong> at BVUDET, Navi Mumbai.
+            Whether this is your first hackathon or your tenth, bring a squad of 2 to 4 students from engineering, technology, or allied streams across India. Choose one of <strong>7 Build for Bharat tracks</strong>, adapt to <strong>4 mandatory Feature Drops</strong>, and compete offline for <strong>₹1,50,000 across 6 cash awards</strong> at BVUDET, Kharghar, Navi Mumbai.
           </p>
         </div>
 
@@ -60,7 +60,7 @@ const Lucia = () => {
           <div className="flex items-center justify-between border-b-2 border-black pb-3 mb-3">
             <div>
               <span className="text-[10px] font-black uppercase text-[#e63946] tracking-wider block">
-                NATIONAL REGISTRATION TIER
+                DIRECT ENTRY • NO SHORTLISTING ROUND
               </span>
               <h3 className="font-round-bold text-xl font-black uppercase leading-tight">
                 TEAM SQUAD PASS
@@ -68,22 +68,22 @@ const Lucia = () => {
             </div>
             <div className="text-right">
               <span className="text-xl sm:text-2xl font-round-bold font-black text-[#e63946]">₹2,000</span>
-              <span className="text-[10px] font-bold block text-neutral-700">Per Team (2–4)</span>
+              <span className="text-[10px] font-bold block text-neutral-700">Per Team of 4</span>
             </div>
           </div>
 
           <ul className="text-xs space-y-1.5 font-bold">
             <li className="flex items-center gap-2">
               <Check className="w-4 h-4 text-green-700 shrink-0" />
-              <span>Accommodation, Food, Goodies &amp; Certificates Included</span>
+              <span>8 Meals Included + Free 1-Night Outstation Accommodation</span>
             </li>
             <li className="flex items-center gap-2">
               <Check className="w-4 h-4 text-green-700 shrink-0" />
-              <span>Eligible for ₹1,50,000 Total Cash Prize Pool &amp; Trophies</span>
+              <span>₹1,50,000 Pool (6 Cash Awards: ₹60k / ₹40k / ₹20k + 3×₹10k)</span>
             </li>
             <li className="flex items-center gap-2">
               <Check className="w-4 h-4 text-green-700 shrink-0" />
-              <span>Internships for Top 3 Teams &amp; University Incubation</span>
+              <span>Certificates, Goodies, AI Credits &amp; .xyz Domains</span>
             </li>
           </ul>
         </div>
@@ -93,7 +93,7 @@ const Lucia = () => {
         </div>
 
         <p className="max-w-xl lg:ps-32 ps-0 sm:ps-4 mt-6 text-sm text-gray-300">
-          Open to UG, PG, and Diploma student innovators from across India, Nepal, and Bhutan. Inter-college, inter-branch, and inter-specialisation teams are welcome.
+          Open to students from engineering, technology and allied streams across India. Cross-college and interdisciplinary teams are encouraged. Carry your valid college ID card and personal laptop.
         </p>
       </div>
     </section>

@@ -33,14 +33,14 @@ const PRIZE_TIERS: PrizePortalTier[] = [
     badge: "2ND PLACE",
     tierTag: "PODIUM SILVER",
     title: "FIRST RUNNER-UP",
-    amount: 0,
-    formattedAmount: "TBA",
+    amount: 40000,
+    formattedAmount: "₹40,000",
     perks: [
-      "Cash Prize (from ₹1,50,000 Total Pool — TBA)",
-      "Trophy for Winning Team",
-      "Internship Opportunities for All Team Members",
-      "Goodies & Exclusive Event Merchandise",
-      "Participation Certificates & Incubation Opportunity",
+      "₹40,000 Cash Prize (from ₹1,50,000 Total Pool)",
+      "First Runner-Up Trophy & Recognition",
+      "Certificates, Goodies, AI Credits & .xyz Domains",
+      "Industry Mentorship & Jury Evaluation",
+      "8 Meals Included Across 36 Hours",
     ],
     theme: {
       primary: "#05d9e8",
@@ -54,17 +54,17 @@ const PRIZE_TIERS: PrizePortalTier[] = [
   {
     id: "first",
     rankLabel: "FIRST PLACE",
-    badge: "NATIONAL CHAMPION",
+    badge: "OVERALL WINNER",
     tierTag: "GRAND PRIZE",
-    title: "GRAND CHAMPION",
-    amount: 0,
-    formattedAmount: "TBA",
+    title: "OVERALL WINNER",
+    amount: 60000,
+    formattedAmount: "₹60,000",
     perks: [
-      "Cash Prize (from ₹1,50,000 Total Pool — TBA)",
-      "Championship Trophy for Winning Team",
-      "Internship Opportunities for All Team Members",
-      "Goodies & Exclusive Event Merchandise",
-      "Participation Certificates & University Incubation",
+      "₹60,000 Cash Prize (from ₹1,50,000 Total Pool)",
+      "Championship Trophy & National Stage Recognition",
+      "Certificates, Goodies, AI Credits & .xyz Domains",
+      "Industry Mentorship & Jury Evaluation",
+      "8 Meals Included Across 36 Hours",
     ],
     theme: {
       primary: "#ffd23f",
@@ -81,14 +81,14 @@ const PRIZE_TIERS: PrizePortalTier[] = [
     badge: "3RD PLACE",
     tierTag: "PODIUM BRONZE",
     title: "SECOND RUNNER-UP",
-    amount: 0,
-    formattedAmount: "TBA",
+    amount: 20000,
+    formattedAmount: "₹20,000",
     perks: [
-      "Cash Prize (from ₹1,50,000 Total Pool — TBA)",
-      "Trophy for Winning Team",
-      "Internship Opportunities for All Team Members",
-      "Goodies & Exclusive Event Merchandise",
-      "Participation Certificates & Incubation Opportunity",
+      "₹20,000 Cash Prize (from ₹1,50,000 Total Pool)",
+      "Second Runner-Up Trophy & Recognition",
+      "Certificates, Goodies, AI Credits & .xyz Domains",
+      "Industry Mentorship & Jury Evaluation",
+      "8 Meals Included Across 36 Hours",
     ],
     theme: {
       primary: "#ff2a6d",
@@ -98,6 +98,27 @@ const PRIZE_TIERS: PrizePortalTier[] = [
       coreHex: "#ffb3cc",
       textHex: "#ff6699",
     },
+  },
+]
+
+const SPECIAL_AWARDS = [
+  {
+    title: "Best Innovation",
+    amount: "₹10,000",
+    desc: "Original thinking & India-first problem framing",
+    color: "#ffd23f",
+  },
+  {
+    title: "Best Technical Implementation",
+    amount: "₹10,000",
+    desc: "Engineering quality & Feature Drop execution",
+    color: "#05d9e8",
+  },
+  {
+    title: "Best Social Impact",
+    amount: "₹10,000",
+    desc: "Meaningful, measurable community change",
+    color: "#ff3d8b",
   },
 ]
 
@@ -113,7 +134,7 @@ const PARTICLES = [
 ]
 
 export function GtaPrizePortals() {
-  const sectionRef = useRef<HTMLElement>(null)
+  const sectionRef = useRef<HTMLDivElement>(null)
   const portalRefs = useRef<(HTMLDivElement | null)[]>([])
   const beamRefs = useRef<(HTMLDivElement | null)[]>([])
   const glowRefs = useRef<(HTMLDivElement | null)[]>([])
@@ -141,7 +162,7 @@ export function GtaPrizePortals() {
       window.matchMedia("(prefers-reduced-motion: reduce)").matches
 
     if (prefersReduced) {
-      setCounts({ second: 50000, first: 75000, third: 25000 })
+      setCounts({ second: 40000, first: 60000, third: 20000 })
       setRewardsRevealed(true)
       setSpotlightActive(true)
       return
@@ -234,9 +255,9 @@ export function GtaPrizePortals() {
       tl.to(
         countProxy,
         {
-          second: 50000,
-          first: 75000,
-          third: 25000,
+          second: 40000,
+          first: 60000,
+          third: 20000,
           duration: 0.32,
           ease: "power2.out",
           onUpdate: () => {
@@ -250,7 +271,7 @@ export function GtaPrizePortals() {
         0.22
       )
 
-      // ── STAGE 3 (0.52 -> 0.78): Grand Prize ₹75,000 Golden Overhead Spotlight ──
+      // ── STAGE 3 (0.52 -> 0.78): Grand Prize ₹60,000 Golden Overhead Spotlight ──
       if (spotlightRef.current) {
         tl.to(
           spotlightRef.current,
@@ -344,9 +365,9 @@ export function GtaPrizePortals() {
         .to(
           countProxy,
           {
-            second: 50000,
-            first: 75000,
-            third: 25000,
+            second: 40000,
+            first: 60000,
+            third: 20000,
             duration: 1.1,
             ease: "power2.out",
             onUpdate: () => {
@@ -385,9 +406,8 @@ export function GtaPrizePortals() {
   return (
     <section
       id="prizes"
-      ref={sectionRef}
       aria-label="The Prize Pool — ₹1,50,000 GTA Portal Reveal"
-      className="relative w-full md:h-[260vh] z-30 bg-[#07060d]"
+      className="relative w-full z-30 bg-[#07060d]"
     >
       {/* Keyframes for ascending light sparks inside cylinder beams */}
       <style>{`
@@ -403,7 +423,8 @@ export function GtaPrizePortals() {
         }
       `}</style>
 
-      {/* Sticky Viewport Stage (desktop sticky scroll choreography, static stack on small screens) */}
+      {/* Scroll-driven Sticky Viewport Stage */}
+      <div ref={sectionRef} className="relative w-full md:h-[260vh]">
       <div
         ref={arenaRef}
         onMouseMove={handleArenaMouseMove}
@@ -446,12 +467,12 @@ export function GtaPrizePortals() {
             </h2>
 
             <p className="font-inter text-[#ffb0c4] text-xs sm:text-sm md:text-base font-bold uppercase tracking-[0.16em] mt-2">
-              TOTAL CASH PRIZE POOL: ₹1,50,000 • DISTRIBUTION TO BE ANNOUNCED
+              ₹1,50,000 TOTAL CASH PRIZE POOL • 6 CASH AWARDS
             </p>
 
             <div className="mt-2.5 inline-block bg-[#151226]/90 border border-white/15 px-3.5 sm:px-4 py-2 sm:py-1.5 rounded-2xl sm:rounded-full text-[11px] sm:text-xs font-inter text-neutral-300 backdrop-blur-sm max-w-2xl">
-              ★ <strong className="text-yellow">Top 3 Teams:</strong>{" "}
-              Internship opportunities for all members • Trophies, goodies, certificates &amp; university incubation opt-in!
+              ★ <strong className="text-yellow">Podium + 3 Special Awards:</strong>{" "}
+              ₹60k / ₹40k / ₹20k + 3×₹10k • Certificates, goodies, AI credits &amp; .xyz domains!
             </div>
           </div>
 
@@ -677,7 +698,7 @@ export function GtaPrizePortals() {
                           {tier.title}
                         </h3>
 
-                        {/* Prize Amount Display (honest TBA pending official distribution announcement) */}
+                        {/* Live animated Prize Amount Display */}
                         <div
                           className={`d font-black tracking-tight my-2 ${
                             isFirst
@@ -763,6 +784,46 @@ export function GtaPrizePortals() {
           </div>
         </div>
       </div>
+      </div>
+
+      {/* ── 3 SPECIAL CATEGORY AWARDS (₹10,000 EACH = ₹30,000) ── */}
+      <div className="relative z-10 py-12 sm:py-16 px-4 sm:px-6 md:px-12 bg-[#07060d] border-t border-white/10">
+        <div className="max-w-5xl mx-auto">
+          <div className="text-center mb-5">
+            <span className="font-mono text-[10px] sm:text-xs font-black uppercase tracking-[0.22em] text-[#ffd23f] block mb-1">
+              + 3 SPECIAL CATEGORY AWARDS (₹30,000)
+            </span>
+            <h3 className="d text-2xl sm:text-4xl text-white tracking-tight">
+              EXCELLENCE <span className="g">AWARDS</span>
+            </h3>
+          </div>
+          <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 sm:gap-5">
+            {SPECIAL_AWARDS.map((award) => (
+              <div
+                key={award.title}
+                className="rounded-2xl bg-[#120f24]/95 border-2 border-black p-5 text-center shadow-[6px_6px_0px_#000] hover:-translate-y-1 transition-transform"
+                style={{ borderTop: `4px solid ${award.color}` }}
+              >
+                <div
+                  className="d text-3xl sm:text-4xl leading-none mb-1.5"
+                  style={{ color: award.color }}
+                >
+                  {award.amount}
+                </div>
+                <div className="font-round-bold text-sm sm:text-base font-black uppercase text-white">
+                  {award.title}
+                </div>
+                <p className="font-inter text-xs text-zinc-300 mt-1.5 leading-snug">
+                  {award.desc}
+                </p>
+              </div>
+            ))}
+          </div>
+          <p className="text-center font-inter text-xs text-zinc-400 mt-5">
+            All 6 cash awards total <strong className="text-[#ffd23f]">₹1,50,000</strong> • Participant benefits include certificates, goodies, AI credits &amp; <strong className="text-white">.xyz domains</strong>.
+          </p>
+        </div>
+      </div>
 
       {/* Interactive GTA Portal Details Modal when Clicking Any Cylinder */}
       {selectedTier && (
@@ -812,7 +873,7 @@ export function GtaPrizePortals() {
             </div>
 
             <p className="text-xs font-sans text-zinc-300 mb-4">
-              Part of the ₹1,50,000 total cash prize pool — detailed distribution to be announced by the organising committee.
+              Part of the ₹1,50,000 total cash prize pool across 6 awards (Overall Winner ₹60,000, First Runner-Up ₹40,000, Second Runner-Up ₹20,000, plus ₹10,000 each for Best Innovation, Best Technical Implementation, and Best Social Impact).
             </p>
 
             <ul className="space-y-2.5 border-t border-white/15 pt-4">

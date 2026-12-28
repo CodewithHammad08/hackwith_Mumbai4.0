@@ -87,8 +87,8 @@ const HackVerseHero = ({ onOpenRegister }) => {
             </h1>
 
             {/* Subtitle */}
-            <p className="font-inter text-xs xs:text-sm sm:text-base md:text-lg text-[#f6efe2] max-w-[92%] sm:max-w-lg leading-snug sm:leading-relaxed mb-28 xs:mb-32 sm:mb-4 drop-shadow-[0_2px_12px_rgba(0,0,0,0.98)]">
-              36 hours. Limitless innovation. Real-world impact. 27–28 February 2027 • Offline – BVUDET, Navi Mumbai.
+            <p className="font-inter text-xs xs:text-sm sm:text-base md:text-lg text-[#f6efe2] max-w-[92%] sm:max-w-xl leading-snug sm:leading-relaxed mb-28 xs:mb-32 sm:mb-4 drop-shadow-[0_2px_12px_rgba(0,0,0,0.98)]">
+              <strong className="text-[#ffd23f]">BUILD. ADAPT. ENGINEER. VALIDATE. DEFEND.</strong> Build for Bharat • 27–28 Feb 2027 • 7 Tracks • 4 Feature Drops • Offline – BVUDET, Navi Mumbai.
             </p>
 
             {/* 5 Wanted Level Stars */}
@@ -148,20 +148,20 @@ const HackVerseHero = ({ onOpenRegister }) => {
         {/* Feature Stat Band Across Bottom */}
         <div className="mt-6 sm:mt-16 grid grid-cols-4 border-2 sm:border-3 border-[#1a1612] bg-[#f6efe2] text-[#1a1612] shadow-[4px_4px_0px_#19b5a5] sm:shadow-[5px_5px_0px_#19b5a5] rounded-md overflow-hidden select-none">
           <div className="p-2.5 sm:p-5 text-center border-r-2 border-[#cfc2ab]">
-            <b className="d g text-2xl sm:text-4xl block leading-none">36</b>
-            <small className="font-inter text-[8px] sm:text-[10px] tracking-[0.08em] sm:tracking-[0.2em] text-[#6f6455] uppercase block mt-1 font-bold">HOURS NON-STOP</small>
+            <b className="d g text-2xl sm:text-4xl block leading-none">36H</b>
+            <small className="font-inter text-[8px] sm:text-[10px] tracking-[0.08em] sm:tracking-[0.2em] text-[#6f6455] uppercase block mt-1 font-bold">CONTINUOUS</small>
           </div>
           <div className="p-2.5 sm:p-5 text-center border-r-2 border-[#cfc2ab]">
-            <b className="d g text-2xl sm:text-4xl block leading-none">2–4</b>
-            <small className="font-inter text-[8px] sm:text-[10px] tracking-[0.08em] sm:tracking-[0.2em] text-[#6f6455] uppercase block mt-1 font-bold">MEMBERS / SQUAD</small>
+            <b className="d g text-2xl sm:text-4xl block leading-none">7</b>
+            <small className="font-inter text-[8px] sm:text-[10px] tracking-[0.08em] sm:tracking-[0.2em] text-[#6f6455] uppercase block mt-1 font-bold">TRACKS</small>
           </div>
           <div className="p-2.5 sm:p-5 text-center border-r-2 border-[#cfc2ab]">
             <b className="d g text-2xl sm:text-4xl block leading-none">₹1.5L</b>
-            <small className="font-inter text-[8px] sm:text-[10px] tracking-[0.08em] sm:tracking-[0.2em] text-[#6f6455] uppercase block mt-1 font-bold">PODIUM PRIZES</small>
+            <small className="font-inter text-[8px] sm:text-[10px] tracking-[0.08em] sm:tracking-[0.2em] text-[#6f6455] uppercase block mt-1 font-bold">6 CASH AWARDS</small>
           </div>
           <div className="p-2.5 sm:p-5 text-center">
-            <b className="d g text-2xl sm:text-4xl block leading-none">ALL</b>
-            <small className="font-inter text-[8px] sm:text-[10px] tracking-[0.08em] sm:tracking-[0.2em] text-[#6f6455] uppercase block mt-1 font-bold">TECH DOMAINS</small>
+            <b className="d g text-2xl sm:text-4xl block leading-none">500+</b>
+            <small className="font-inter text-[8px] sm:text-[10px] tracking-[0.08em] sm:tracking-[0.2em] text-[#6f6455] uppercase block mt-1 font-bold">PARTICIPANTS</small>
           </div>
         </div>
 

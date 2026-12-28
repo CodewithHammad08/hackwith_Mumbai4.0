@@ -10,7 +10,7 @@ const ComingSoonPopup = ({ isOpen, onClose }) => {
     phone: "",
     college: "",
     teamSize: "4 Members",
-    domain: "AI / ML & Agentic Systems",
+    domain: "AgriTech: Precision Farming and Rural Resilience",
   });
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [vipPass, setVipPass] = useState(null);
@@ -234,7 +234,7 @@ const ComingSoonPopup = ({ isOpen, onClose }) => {
 
                 <div>
                   <label className="block text-[11px] font-bold text-gray-300 mb-1">
-                    Preferred Domain (Choose ANY Domain!)
+                    Preferred Innovation Track (Choose 1 of 7)
                   </label>
                   <select
                     name="domain"
@@ -242,15 +242,14 @@ const ComingSoonPopup = ({ isOpen, onClose }) => {
                     onChange={handleInputChange}
                     className="w-full bg-[#181525] border-2 border-neutral-700 focus:border-pink rounded-lg px-3 py-2 text-xs md:text-sm text-white outline-none"
                   >
-                    <option value="AI / ML & Agentic Systems">Domain 01: AI / ML & Agentic Systems</option>
-                    <option value="Web & Full-Stack Apps">Domain 02: Web & Full-Stack Apps</option>
-                    <option value="Mobile & Cross-Platform">Domain 03: Mobile & Cross-Platform</option>
-                    <option value="Cloud Infra & Cybersecurity">Domain 04: Cloud Infra & Cybersecurity</option>
-                    <option value="Web3 & Decentralized Tech">Domain 05: Web3 & Decentralized Tech</option>
-                    <option value="Open Innovation / Wildcard">Domain 06: Open Innovation / Wildcard (Any Domain)</option>
+                    {HACKATHON_DETAILS.domains.map((track) => (
+                      <option key={track.id} value={track.title}>
+                        {track.number}: {track.title}
+                      </option>
+                    ))}
                   </select>
                   <span className="text-[10px] text-yellow font-bold mt-1 block">
-                    ★ All domains compete for the ONE single unified ₹1,50,000 Podium Prize Pool!
+                    ★ ₹1,50,000 Pool across 6 cash awards • 4 mandatory Feature Drops!
                   </span>
                 </div>
 

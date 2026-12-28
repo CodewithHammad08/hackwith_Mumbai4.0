@@ -6,7 +6,7 @@ import { HACKATHON_DETAILS } from "../constants/hackathonData";
 
 const NAV_LINKS = [
   { id: "about", label: "ABOUT", href: "#about" },
-  { id: "domains", label: "DOMAINS", href: "#domains" },
+  { id: "domains", label: "TRACKS", href: "#domains" },
   { id: "timeline", label: "TIMELINE", href: "#timeline" },
   { id: "prizes", label: "PRIZES", href: "#prizes" },
   { id: "rulebook", label: "RULEBOOK", href: "#rulebook" },
@@ -85,7 +85,7 @@ const NavBar = ({ onOpenRegister }) => {
     };
   }, [mobileMenuOpen]);
 
-  const handleScrollToSection = (e, href, offset = -85) => {
+  const handleScrollToSection = (e, href, offset = -96) => {
     if (e) {
       e.preventDefault();
       e.stopPropagation();
@@ -131,38 +131,38 @@ const NavBar = ({ onOpenRegister }) => {
       {/* ─────────────────────────────────────────────────────────────
           MOBILE & TABLET TOP BAR (< lg / < 1024px)
       ───────────────────────────────────────────────────────────── */}
-      <div className="flex lg:hidden fixed top-3 left-2.5 right-2.5 z-[110] items-center justify-between gap-1.5 bg-[rgba(10,8,20,0.9)] backdrop-blur-xl border border-white/15 rounded-full px-2.5 sm:px-4 py-1.5 shadow-[0_12px_30px_rgba(0,0,0,0.8),0_0_20px_rgba(230,26,86,0.28)]">
+      <div className="flex lg:hidden fixed top-3.5 left-3 right-3 z-[110] items-center justify-between gap-2 bg-[rgba(10,8,20,0.92)] backdrop-blur-xl border border-white/15 rounded-full px-3 sm:px-5 py-2 sm:py-2.5 shadow-[0_14px_34px_rgba(0,0,0,0.82)]">
         <button
           type="button"
           onClick={() => setMobileMenuOpen((prev) => !prev)}
           aria-label="Toggle navigation menu"
-          className="flex items-center gap-2 cursor-pointer min-w-0 touch-manipulation text-left"
+          className="flex items-center gap-2.5 cursor-pointer min-w-0 touch-manipulation text-left"
         >
-          <div className="w-8 h-8 rounded-full overflow-hidden border border-[#e61a56]/60 shadow-[0_0_12px_rgba(230,26,86,0.5)] flex items-center justify-center shrink-0">
+          <div className="w-9 h-9 sm:w-10 sm:h-10 rounded-full overflow-hidden border border-[#e61a56]/60 shadow-[0_0_12px_rgba(230,26,86,0.45)] flex items-center justify-center shrink-0">
             <img
               src="/images/hackwithindia-bvudet-logo.png"
               alt="Hack With India BVUDET Navi Mumbai Chapter Official Logo"
               className="w-full h-full object-cover rounded-full"
             />
           </div>
-          <span className="hidden xs:inline-flex items-center gap-1 text-[11px] sm:text-xs font-anton text-white uppercase tracking-wider whitespace-nowrap truncate">
-            <b className="d g text-sm font-normal">HWI</b>
+          <span className="hidden xs:inline-flex items-center gap-1.5 text-xs sm:text-sm font-anton text-white uppercase tracking-wider whitespace-nowrap truncate">
+            <b className="d g text-sm sm:text-base font-normal">HWI</b>
             <span className="hidden sm:inline">· HWM 4.0</span>
           </span>
         </button>
 
-        <div className="flex items-center gap-1 sm:gap-1.5 shrink-0">
+        <div className="flex items-center gap-1.5 sm:gap-2 shrink-0">
           {/* Sponsors Quick Button */}
           <button
             type="button"
             onClick={(e) => handleScrollToSection(e, "#past-sponsors")}
-            className={`min-h-[36px] px-2.5 sm:px-3 py-1 rounded-full border text-[10px] sm:text-[11px] font-inter font-extrabold uppercase tracking-wider inline-flex items-center gap-1 cursor-pointer touch-manipulation transition-colors ${
+            className={`min-h-[40px] sm:min-h-[42px] px-3 sm:px-3.5 py-1.5 rounded-full border text-[11px] sm:text-xs font-inter font-extrabold uppercase tracking-wider inline-flex items-center gap-1.5 cursor-pointer touch-manipulation transition-colors ${
               activeSection === "past-sponsors"
                 ? "bg-[#ffd23f] text-black border-[#ffd23f]"
                 : "bg-[#ffd23f]/12 active:bg-[#ffd23f] text-[#ffd23f] active:text-black border-[#ffd23f]/45"
             }`}
           >
-            <Award className="w-3 h-3 shrink-0" />
+            <Award className="w-3.5 h-3.5 shrink-0" />
             <span>SPONSORS</span>
           </button>
 
@@ -170,10 +170,10 @@ const NavBar = ({ onOpenRegister }) => {
           <button
             type="button"
             onClick={() => onOpenRegister?.("team")}
-            className="bg-[#e61a56] active:bg-[#d4154d] text-white text-[10px] sm:text-[11px] font-round-bold font-black uppercase px-2.5 sm:px-3.5 min-h-[36px] py-1 rounded-full flex items-center gap-1 shadow-[0_0_12px_rgba(230,26,86,0.5)] cursor-pointer touch-manipulation"
+            className="bg-[#e61a56] active:bg-[#d4154d] text-white text-[11px] sm:text-xs font-round-bold font-black uppercase px-3 sm:px-4 min-h-[40px] sm:min-h-[42px] py-1.5 rounded-full flex items-center gap-1 shadow-[0_0_12px_rgba(230,26,86,0.45)] cursor-pointer touch-manipulation"
           >
             <span>UNSTOP</span>
-            <ArrowUpRight className="w-3 h-3 stroke-[3]" />
+            <ArrowUpRight className="w-3.5 h-3.5 stroke-[3]" />
           </button>
 
           <AudioToggle />
@@ -183,39 +183,33 @@ const NavBar = ({ onOpenRegister }) => {
             onClick={() => setMobileMenuOpen((prev) => !prev)}
             aria-expanded={mobileMenuOpen}
             aria-controls="mobile-nav-drawer"
-            className="min-w-[36px] min-h-[36px] p-1.5 rounded-full bg-white/10 active:bg-white/25 text-white border border-white/15 flex items-center justify-center cursor-pointer touch-manipulation"
+            className="min-w-[40px] min-h-[40px] sm:min-w-[42px] sm:min-h-[42px] p-2 rounded-full bg-white/10 active:bg-white/25 text-white border border-white/15 flex items-center justify-center cursor-pointer touch-manipulation"
             aria-label={mobileMenuOpen ? "Close mobile menu" : "Open mobile menu"}
           >
-            {mobileMenuOpen ? <X className="w-4 h-4" /> : <Menu className="w-4 h-4" />}
+            {mobileMenuOpen ? <X className="w-4 h-4 sm:w-5 sm:h-5" /> : <Menu className="w-4 h-4 sm:w-5 sm:h-5" />}
           </button>
         </div>
       </div>
 
       {/* ─────────────────────────────────────────────────────────────
-          CLEAN FULL FLOATING GLASS NAVBAR (DESKTOP >= lg / >= 1024px)
+          CLEAN, SPACIOUS FLOATING GLASS NAVBAR (DESKTOP >= lg)
       ───────────────────────────────────────────────────────────── */}
       <header
         aria-hidden={!isHeroDone}
-        className={`hidden lg:flex fixed top-4 xl:top-5 left-1/2 -translate-x-1/2 z-[110] w-[95vw] max-w-7xl items-center justify-between gap-2 xl:gap-4 rounded-full bg-[rgba(10,8,20,0.84)] backdrop-blur-2xl backdrop-saturate-150 border border-white/15 shadow-[inset_0_1px_1px_rgba(255,255,255,0.18),0_18px_45px_rgba(0,0,0,0.8),0_0_24px_rgba(230,26,86,0.22)] px-3.5 xl:px-5 py-2 select-none transition-all duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] ${
+        className={`hidden lg:flex fixed top-5 left-1/2 -translate-x-1/2 z-[110] w-[96vw] max-w-[1440px] items-center justify-between gap-3 xl:gap-6 rounded-full bg-[rgba(10,8,20,0.88)] backdrop-blur-2xl backdrop-saturate-150 border border-white/15 shadow-[inset_0_1px_1px_rgba(255,255,255,0.16),0_20px_50px_rgba(0,0,0,0.82)] px-5 xl:px-7 py-2.5 xl:py-3.5 select-none transition-all duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] ${
           isHeroDone
             ? "opacity-100 translate-y-0 pointer-events-auto"
             : "opacity-0 -translate-y-4 pointer-events-none"
         }`}
       >
-        {/* Top Specular Edge */}
-        <div
-          aria-hidden="true"
-          className="pointer-events-none absolute top-0 left-1/2 -translate-x-1/2 w-2/3 h-[1px] bg-gradient-to-r from-transparent via-white/30 to-transparent"
-        />
-
         {/* Brand Identity (Left) */}
         <a
           href="#hackverse-hero"
           onClick={(e) => handleScrollToSection(e, "#hackverse-hero", -20)}
-          className="flex items-center gap-2.5 shrink-0 group cursor-pointer"
-          title="Hack With Mumbai 4.0 • Hack With India BVUDET"
+          className="flex items-center gap-3 shrink-0 group cursor-pointer"
+          title="HackWithMumbai 4.0 • HackWithIndia BVUDET"
         >
-          <div className="w-9 h-9 xl:w-10 xl:h-10 rounded-full overflow-hidden border border-[#e61a56]/70 bg-[#141220] shadow-[0_0_16px_rgba(230,26,86,0.45)] group-hover:scale-105 transition-transform duration-200 shrink-0">
+          <div className="w-11 h-11 xl:w-12 xl:h-12 rounded-full overflow-hidden border border-[#e61a56]/70 bg-[#141220] shadow-[0_0_18px_rgba(230,26,86,0.45)] group-hover:scale-105 transition-transform duration-200 shrink-0">
             <img
               src="/images/hackwithindia-bvudet-logo.png"
               alt="Hack With India - BVUDET Navi Mumbai"
@@ -223,17 +217,17 @@ const NavBar = ({ onOpenRegister }) => {
             />
           </div>
           <div className="leading-none">
-            <span className="block font-anton text-sm xl:text-base tracking-wider text-white group-hover:text-[#fff9cb] transition-colors whitespace-nowrap">
+            <span className="block font-anton text-lg xl:text-xl tracking-wider text-white group-hover:text-[#fff9cb] transition-colors whitespace-nowrap">
               HWM <span className="text-[#e63946]">4.0</span>
             </span>
-            <span className="block font-mono text-[9px] tracking-[0.18em] text-zinc-400 uppercase whitespace-nowrap">
+            <span className="block font-mono text-[10px] tracking-[0.2em] text-zinc-400 uppercase whitespace-nowrap mt-0.5">
               HWI • BVUDET
             </span>
           </div>
         </a>
 
         {/* Primary Section Links (Center) */}
-        <nav aria-label="Primary Navigation" className="flex items-center justify-center gap-0.5 xl:gap-1 min-w-0">
+        <nav aria-label="Primary Navigation" className="flex items-center justify-center gap-1 xl:gap-2 min-w-0">
           {NAV_LINKS.map((link) => {
             const isActive = activeSection === link.id;
             return (
@@ -241,17 +235,17 @@ const NavBar = ({ onOpenRegister }) => {
                 key={link.id}
                 href={link.href}
                 onClick={(e) => handleScrollToSection(e, link.href)}
-                className={`relative px-2 xl:px-3 py-1.5 rounded-full text-[11px] xl:text-xs font-inter font-bold uppercase tracking-[0.08em] xl:tracking-[0.11em] whitespace-nowrap transition-all duration-200 cursor-pointer ${
+                className={`relative px-2.5 xl:px-4 py-2 xl:py-2.5 rounded-full text-xs xl:text-[13px] font-inter font-bold uppercase tracking-[0.1em] xl:tracking-[0.12em] whitespace-nowrap transition-colors duration-200 cursor-pointer ${
                   isActive
-                    ? "bg-white/12 text-[#ffd23f] shadow-[inset_0_1px_1px_rgba(255,255,255,0.2)]"
-                    : "text-zinc-300 hover:text-white hover:bg-white/[0.08]"
+                    ? "text-[#ffd23f]"
+                    : "text-zinc-300 hover:text-white hover:bg-white/[0.07]"
                 }`}
               >
                 {link.label}
                 {isActive && (
                   <span
                     aria-hidden="true"
-                    className="absolute bottom-0.5 left-1/2 -translate-x-1/2 w-4 h-[2px] rounded-full bg-[#ffd23f]"
+                    className="absolute bottom-1 left-1/2 -translate-x-1/2 w-5 h-[2px] rounded-full bg-[#ffd23f]"
                   />
                 )}
               </a>
@@ -259,18 +253,18 @@ const NavBar = ({ onOpenRegister }) => {
           })}
         </nav>
 
-        {/* Action Buttons (Right): Sponsors + Audio + Unstop CTA */}
-        <div className="flex items-center gap-2 shrink-0">
+        {/* Action Buttons (Right): Sponsors + Audio + Register CTA */}
+        <div className="flex items-center gap-2.5 xl:gap-3 shrink-0">
           <button
             type="button"
             onClick={(e) => handleScrollToSection(e, "#past-sponsors")}
-            className={`inline-flex items-center gap-1.5 px-3 xl:px-3.5 py-1.5 rounded-full border text-[11px] xl:text-xs font-inter font-extrabold uppercase tracking-[0.1em] whitespace-nowrap cursor-pointer transition-all duration-200 ${
+            className={`inline-flex items-center gap-2 px-4 xl:px-5 py-2 xl:py-2.5 rounded-full border text-xs xl:text-[13px] font-inter font-extrabold uppercase tracking-[0.1em] whitespace-nowrap cursor-pointer transition-all duration-200 ${
               activeSection === "past-sponsors"
-                ? "bg-[#ffd23f] text-black border-[#ffd23f] shadow-[0_0_18px_rgba(255,210,63,0.45)]"
-                : "bg-[#ffd23f]/12 hover:bg-[#ffd23f] text-[#ffd23f] hover:text-black border-[#ffd23f]/50 hover:border-[#ffd23f] shadow-[0_0_14px_rgba(255,210,63,0.14)]"
+                ? "bg-[#ffd23f] text-black border-[#ffd23f] shadow-[0_0_20px_rgba(255,210,63,0.42)]"
+                : "bg-[#ffd23f]/12 hover:bg-[#ffd23f] text-[#ffd23f] hover:text-black border-[#ffd23f]/55 hover:border-[#ffd23f]"
             }`}
           >
-            <Award className="w-3.5 h-3.5 shrink-0" />
+            <Award className="w-4 h-4 shrink-0" />
             <span>SPONSORS</span>
           </button>
 
@@ -286,12 +280,11 @@ const NavBar = ({ onOpenRegister }) => {
                 onOpenRegister("team");
               }
             }}
-            className="bg-[#e61a56] hover:bg-[#d4154d] text-white px-3.5 xl:px-4 py-1.5 rounded-full font-round-bold font-black text-[11px] xl:text-xs uppercase tracking-wider inline-flex items-center gap-1.5 cursor-pointer transition-all duration-200 hover:scale-[1.03] active:scale-95 shadow-[0_0_16px_rgba(230,26,86,0.5)] border border-white/20 whitespace-nowrap"
+            className="bg-[#e61a56] hover:bg-[#d4154d] text-white px-4 xl:px-6 py-2 xl:py-2.5 rounded-full font-round-bold font-black text-xs xl:text-[13px] uppercase tracking-wider inline-flex items-center gap-2 cursor-pointer transition-all duration-200 hover:scale-[1.03] active:scale-95 shadow-[0_0_18px_rgba(230,26,86,0.48)] border border-white/20 whitespace-nowrap"
           >
-            <span className="w-2 h-2 rounded-full bg-[#fff9cb] animate-ping" />
             <span className="xl:hidden">REGISTER</span>
-            <span className="hidden xl:inline">REGISTER ON UNSTOP</span>
-            <ArrowUpRight className="w-3.5 h-3.5 stroke-[3]" />
+            <span className="hidden xl:inline">REGISTER NOW</span>
+            <ArrowUpRight className="w-4 h-4 stroke-[3]" />
           </a>
         </div>
       </header>
@@ -333,7 +326,7 @@ const NavBar = ({ onOpenRegister }) => {
                   HACK WITH INDIA
                 </span>
                 <span className="text-[11px] uppercase tracking-widest text-[#ff2a6d] font-black mt-1">
-                  BVUDET NAVI MUMBAI • HACK WITH MUMBAI 4.0
+                  BVUDET NAVI MUMBAI • HACKWITHMUMBAI 4.0
                 </span>
               </div>
 
@@ -378,7 +371,7 @@ const NavBar = ({ onOpenRegister }) => {
 
               <div className="mt-6 text-center">
                 <p className="text-[11px] text-neutral-400 font-bold uppercase tracking-widest">
-                  ORGANISED BY HACK WITH INDIA • BVUDET NAVI MUMBAI
+                  ORGANISED BY HACKWITHINDIA • BVUDET NAVI MUMBAI
                 </p>
               </div>
             </div>

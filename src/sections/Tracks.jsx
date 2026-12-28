@@ -1,6 +1,6 @@
 import { useState, useRef, useEffect } from "react";
 import { HACKATHON_DETAILS } from "../constants/hackathonData";
-import { Sparkles, Trophy, Radio, LayoutGrid, Rotate3D } from "lucide-react";
+import { Sparkles, Trophy, Radio, LayoutGrid, Rotate3D, CheckCircle2, X, ExternalLink } from "lucide-react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/all";
 import { useGSAP } from "@gsap/react";
@@ -8,27 +8,29 @@ import { Domain3DCard } from "../components/ui/domain-3d-card";
 import { Domain3DOrbit } from "../components/ui/domain-3d-orbit";
 
 const previewPills = [
-  { label: "AI & ML", sub: "Intelligent Systems", accent: "#05d9e8" },
-  { label: "WEB / APP DEV", sub: "Modern Full-Stack", accent: "#ffd23f" },
-  { label: "BLOCKCHAIN", sub: "Web3 & Smart Contracts", accent: "#ff3d8b" },
-  { label: "CLOUD & CYBER", sub: "Infra & Security", accent: "#6a3df0" },
+  { label: "AGRITECH • HEALTHTECH", sub: "Rural & Frontline Care", accent: "#22c55e" },
+  { label: "FINTECH • MSME", sub: "Trust, Credit & Inclusion", accent: "#ffd23f" },
+  { label: "INDUSTRIAL • CITIES", sub: "Automation & Mobility", accent: "#05d9e8" },
+  { label: "LOGISTICS • OPEN", sub: "Cold-Chain & Frontier", accent: "#ff3d8b" },
 ];
 
 const filterTabs = [
-  "ALL DOMAINS",
-  "AI & ML",
-  "WEB DEVELOPMENT",
-  "APP DEVELOPMENT",
-  "CLOUD & CYBER",
-  "BLOCKCHAIN",
+  "ALL TRACKS",
+  "AGRITECH",
+  "HEALTHTECH",
+  "FINTECH",
+  "INDUSTRIALTECH",
+  "SMART CITIES",
+  "SUPPLY CHAIN",
   "OPEN INNOVATION",
 ];
 
 // ─── Main Domains Section with 3D GTA Car Wipe Reveal ────────────────────────
-const Domains = () => {
-  const [activeFilter, setActiveFilter] = useState("ALL DOMAINS");
+const Domains = ({ onOpenRegister }) => {
+  const [activeFilter, setActiveFilter] = useState("ALL TRACKS");
   const [viewMode, setViewMode] = useState("orbit"); // "orbit" | "grid"
   const [orbitIndex, setOrbitIndex] = useState(0);
+  const [selectedTrack, setSelectedTrack] = useState(null);
   const orbitControllerRef = useRef(null);
 
   const sectionRef = useRef(null);
@@ -553,11 +555,12 @@ const Domains = () => {
   const allDomains = HACKATHON_DETAILS.domains || [];
 
   const filteredDomains =
-    activeFilter === "ALL DOMAINS"
+    activeFilter === "ALL TRACKS"
       ? allDomains
       : allDomains.filter(
           (d) =>
             (d.category && d.category.toUpperCase().includes(activeFilter)) ||
+            (d.title && d.title.toUpperCase().includes(activeFilter)) ||
             (Array.isArray(d.tags) &&
               d.tags.some((tag) => tag.toUpperCase().includes(activeFilter)))
         );
@@ -590,7 +593,7 @@ const Domains = () => {
         end: "bottom 20%",
         scrub: true,
         onUpdate: (self) => {
-          if (hasInteractedFilterRef.current && activeFilter !== "ALL DOMAINS") return;
+          if (hasInteractedFilterRef.current && activeFilter !== "ALL TRACKS") return;
           const mapped = self.progress * (allDomains.length - 1);
           orbitControllerRef.current?.setScrollProgress(mapped);
           const rounded = Math.round(mapped);
@@ -638,14 +641,16 @@ const Domains = () => {
 
   const handleSelectFilter = (tab) => {
     setActiveFilter(tab);
-    if (tab === "ALL DOMAINS") {
+    if (tab === "ALL TRACKS") {
       hasInteractedFilterRef.current = false;
       setOrbitIndex(0);
     } else {
       hasInteractedFilterRef.current = true;
       orbitControllerRef.current?.setScrollProgress(null);
       const matchIdx = allDomains.findIndex(
-        (d) => d.category && d.category.toUpperCase().includes(tab)
+        (d) =>
+          (d.category && d.category.toUpperCase().includes(tab)) ||
+          (d.title && d.title.toUpperCase().includes(tab))
       );
       if (matchIdx >= 0) {
         setOrbitIndex(matchIdx);
@@ -1131,12 +1136,12 @@ const Domains = () => {
           <div className="inline-block mb-4">
             <span className="tag !rotate-0 mb-0 text-xs md:text-sm px-4 py-1.5 uppercase font-bold inline-flex items-center gap-2 bg-[#ffd23f] text-black border-2 border-black shadow-[4px_4px_0px_#e63946]">
               <Sparkles className="w-4 h-4 text-[#e63946]" />
-              OPEN INNOVATION • ORGANISED BY HACK WITH INDIA
+              BUILD FOR BHARAT • 7 INNOVATION TRACKS
             </span>
           </div>
           <div className="mb-2">
             <small className="font-inter text-[11px] md:text-xs tracking-[0.32em] text-[#ffd23f] px-3.5 py-1 rounded-full bg-black/70 border border-[#ffd23f]/35 backdrop-blur-xs inline-block font-bold uppercase shadow-md">
-              DIMENSION / DOMAINS
+              7 TRACKS • 4 FEATURE DROPS
             </small>
           </div>
           <h2
@@ -1146,16 +1151,16 @@ const Domains = () => {
                 "0 6px 28px rgba(0,0,0,0.92), 3px 3px 0px rgba(0,0,0,0.75)",
             }}
           >
-            CHOOSE ANY{" "}
+            ALL 7{" "}
             <span className="bg-gradient-to-r from-[#ffd23f] via-[#ff6b35] to-[#ff3d8b] bg-clip-text text-transparent drop-shadow-[0_4px_14px_rgba(0,0,0,0.75)]">
-              DOMAIN
+              TRACKS
             </span>
           </h2>
           <p
             className="font-inter text-[#ffe9b3] text-xs md:text-lg font-extrabold uppercase tracking-[0.16em] mt-3 inline-block px-4 py-1.5 rounded-full bg-black/55 border border-white/15 backdrop-blur-xs"
             style={{ textShadow: "0 2px 10px rgba(0,0,0,0.9)" }}
           >
-            BUILD IN ANY DOMAIN YOU WANT • THE PRIZE IS ONLY ONE!
+            BUILD. ADAPT. ENGINEER. VALIDATE. DEFEND.
           </p>
         </div>
 
@@ -1171,17 +1176,15 @@ const Domains = () => {
             </div>
             <div className="text-center sm:text-left">
               <span className="text-[10px] md:text-xs font-black uppercase text-[#ffd23f] tracking-widest block">
-                NO TRACK RESTRICTIONS • ONE UNIFIED PRIZE POOL
+                BUILD FOR THE INDIA THAT EXISTS • ZERO STACK RESTRICTIONS
               </span>
               <h3 className="font-round-bold text-lg md:text-xl font-black uppercase leading-tight mt-0.5 text-white">
-                Every Domain Competes on One Single National Leaderboard
+                7 Innovation Tracks • ₹1,50,000 Pool • 6 Cash Awards
               </h3>
               <p className="text-xs md:text-sm font-sans text-zinc-200 mt-1 leading-relaxed">
-                You have <strong className="text-[#ffd23f]">100% freedom</strong> to choose{" "}
-                <strong className="text-white">any domain</strong> or combine multiple technologies
-                together. There are no segregated track budgets — every project
-                contends head-to-head for the{" "}
-                <strong className="text-[#ffd23f]">₹1,50,000 Podium Prize Pool</strong>!
+                Choose one of seven tracks after registration, combine software, hardware, AI/ML, IoT, robotics, cloud or data science with{" "}
+                <strong className="text-[#ffd23f]">zero tech stack limits</strong>, and survive{" "}
+                <strong className="text-white">4 mandatory Feature Drops</strong> (Hours 6, 12, 18 &amp; 24).
               </p>
             </div>
           </div>
@@ -1234,7 +1237,7 @@ const Domains = () => {
               type="button"
               onClick={() => {
                 hasInteractedFilterRef.current = false;
-                setActiveFilter("ALL DOMAINS");
+                setActiveFilter("ALL TRACKS");
                 setViewMode("orbit");
               }}
               className={`px-3.5 py-1.5 rounded-lg font-mono text-[10px] sm:text-xs font-bold uppercase tracking-wider inline-flex items-center gap-1.5 transition-all cursor-pointer ${
@@ -1262,58 +1265,201 @@ const Domains = () => {
             domains={allDomains}
             activeIndex={orbitIndex}
             controllerRef={orbitControllerRef}
+            onInspectDomain={(domain) => setSelectedTrack(domain)}
             onSelectIndex={(idx) => {
               hasInteractedFilterRef.current = true;
               orbitControllerRef.current?.setScrollProgress(null);
               setOrbitIndex(idx);
               const selectedCat = allDomains[idx]?.category?.toUpperCase();
-              if (selectedCat && activeFilter !== "ALL DOMAINS") {
+              if (selectedCat && activeFilter !== "ALL TRACKS") {
                 setActiveFilter(selectedCat);
               }
             }}
           />
         </div>
       ) : (
-        <div className="max-w-7xl mx-auto px-6 md:px-16 relative z-20">
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-7">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 md:px-16 relative z-20">
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
             {filteredDomains.map((domain, idx) => (
-              <Domain3DCard
+              <div
                 key={domain.id}
-                domain={domain}
-                index={idx}
-                cardRef={(el) => {
-                  domainCardRefs.current[idx] = el;
-                }}
-              />
+                className={
+                  activeFilter === "ALL TRACKS" && idx === filteredDomains.length - 1 && filteredDomains.length === 7
+                    ? "md:col-span-2 lg:col-span-3"
+                    : ""
+                }
+              >
+                <Domain3DCard
+                  domain={domain}
+                  index={idx}
+                  onInspect={(d) => setSelectedTrack(d)}
+                  cardRef={(el) => {
+                    domainCardRefs.current[idx] = el;
+                  }}
+                />
+              </div>
             ))}
           </div>
         </div>
       )}
 
       <div className="max-w-7xl mx-auto px-6 md:px-16 relative z-20">
-        {/* Single Prize Banner */}
+        {/* 5-Pillar HackWithMumbai 4.0 Approach Strip */}
+        <div className="mt-12 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3">
+          {(HACKATHON_DETAILS.approachPillars || []).map((pillar, idx) => (
+            <div
+              key={pillar.title}
+              className="rounded-xl bg-[#120e1e]/90 border border-white/15 p-4 backdrop-blur-md shadow-[4px_4px_0px_#000]"
+            >
+              <span className="font-mono text-[10px] font-black text-[#ffd23f] tracking-widest block">
+                0{idx + 1} // PRINCIPLE
+              </span>
+              <h4 className="font-round-bold text-sm font-black uppercase text-white mt-1 leading-tight">
+                {pillar.title}
+              </h4>
+              <p className="font-inter text-[11px] text-zinc-300 mt-1 leading-snug">
+                {pillar.desc}
+              </p>
+            </div>
+          ))}
+        </div>
+
+        {/* Bottom Banner */}
         <div
           ref={bottomBannerRef}
-          className="mt-14 bg-[#120e1e]/88 backdrop-blur-md border-2 border-[#ffd23f]/65 p-6 md:p-8 rounded-2xl text-center shadow-[8px_8px_0px_#e63946] will-change-transform"
+          className="mt-8 bg-[#120e1e]/88 backdrop-blur-md border-2 border-[#ffd23f]/65 p-6 md:p-8 rounded-2xl text-center shadow-[8px_8px_0px_#e63946] will-change-transform"
         >
           <div className="flex flex-col md:flex-row items-center justify-between gap-6">
             <div className="text-left">
               <span className="comic-badge text-xs px-3 py-1 font-black bg-[#ffd23f] text-black border border-black">
-                ONE OVERALL CHAMPIONSHIP • ₹1,50,000 PODIUM PRIZE POOL
+                6 CASH AWARDS • ₹1,50,000 TOTAL PRIZE POOL
               </span>
               <h4 className="font-round-bold text-2xl md:text-3xl font-black uppercase text-white mt-2.5">
-                HACK IN ANY DOMAIN. WIN THE ULTIMATE PRIZE.
+                TECHNOLOGY IS THE ENABLER. REAL-WORLD IMPACT IS THE OBJECTIVE.
               </h4>
-              <p className="text-xs md:text-sm text-zinc-300 mt-1 max-w-xl">
-                Whether you build an autonomous AI agent, a full-stack SaaS, a
-                cross-platform mobile app, or a hardware hack — all domains
-                compete equally for the grand cash prize, trophies, internships
-                for Top 3 teams, and university incubation support!
+              <p className="text-xs md:text-sm text-zinc-300 mt-1 max-w-2xl">
+                We value solutions designed around India&apos;s constraints: affordable, accessible, offline-resilient, vernacular-first and scalable. Pick any of the 7 tracks — no restrictions on languages, frameworks or technology stacks.
               </p>
             </div>
+            <button
+              type="button"
+              onClick={() => onOpenRegister?.("team")}
+              className="shrink-0 comic-box bg-[#e63946] hover:bg-[#d62839] text-white px-6 py-3 rounded-lg font-round-bold text-xs sm:text-sm font-black uppercase tracking-wider inline-flex items-center gap-2 cursor-pointer shadow-[4px_4px_0px_#fff9cb] transition-transform hover:-translate-y-0.5"
+            >
+              <span>REGISTER ON UNSTOP</span>
+              <ExternalLink className="w-4 h-4" />
+            </button>
           </div>
         </div>
       </div>
+
+      {/* Full Track Dossier Modal */}
+      {selectedTrack && (
+        <div
+          className="fixed inset-0 z-[220] flex items-center justify-center p-3 sm:p-4 bg-black/85 backdrop-blur-md"
+          onClick={() => setSelectedTrack(null)}
+        >
+          <div
+            onClick={(e) => e.stopPropagation()}
+            className="relative max-w-2xl w-full max-h-[90dvh] overflow-y-auto overscroll-contain rounded-2xl bg-[#0e0c1a] text-white p-5 sm:p-7 border-2 shadow-2xl"
+            style={{
+              borderColor: selectedTrack.color,
+              boxShadow: `0 24px 70px rgba(0,0,0,0.92), 0 0 42px ${selectedTrack.color}44`,
+            }}
+          >
+            <button
+              type="button"
+              onClick={() => setSelectedTrack(null)}
+              aria-label="Close track details"
+              className="sticky top-0 ml-auto float-right w-10 h-10 flex items-center justify-center rounded-md text-zinc-300 hover:bg-white/10 hover:text-white transition-colors cursor-pointer"
+            >
+              <X className="w-5 h-5" />
+            </button>
+
+            <div className="flex flex-wrap items-center gap-2 mb-3">
+              <span
+                className="text-xs px-3 py-1 font-black uppercase tracking-wider rounded text-black border border-black"
+                style={{ backgroundColor: selectedTrack.color }}
+              >
+                {selectedTrack.number}
+              </span>
+              <span className="text-[11px] font-mono font-black bg-[#ffd23f] text-black px-2.5 py-1 rounded border border-black">
+                ★ {selectedTrack.prize}
+              </span>
+            </div>
+
+            <span
+              className="text-xs font-black uppercase tracking-[0.18em] flex items-center gap-1.5"
+              style={{ color: selectedTrack.color }}
+            >
+              <span>{selectedTrack.icon}</span>
+              <span>{selectedTrack.badge}</span>
+            </span>
+
+            <h3 className="font-round-bold text-2xl sm:text-3xl font-black uppercase text-white mt-1 leading-tight">
+              {selectedTrack.title}
+            </h3>
+
+            <p className="text-sm text-zinc-200 leading-relaxed mt-3">
+              {selectedTrack.description}
+            </p>
+
+            {selectedTrack.focusAreas && selectedTrack.focusAreas.length > 0 && (
+              <div className="mt-5 bg-black/55 border border-white/15 rounded-xl p-4">
+                <h4 className="font-mono text-xs font-black uppercase tracking-wider text-[#ffd23f] mb-2.5">
+                  OFFICIAL FOCUS AREAS
+                </h4>
+                <ul className="space-y-2">
+                  {selectedTrack.focusAreas.map((area) => (
+                    <li key={area} className="flex items-start gap-2.5 text-xs sm:text-sm text-zinc-100">
+                      <CheckCircle2
+                        className="w-4 h-4 shrink-0 mt-0.5"
+                        style={{ color: selectedTrack.color }}
+                      />
+                      <span>{area}</span>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            )}
+
+            {selectedTrack.tags && selectedTrack.tags.length > 0 && (
+              <div className="mt-4">
+                <h4 className="font-mono text-[11px] font-black uppercase tracking-wider text-zinc-400 mb-2">
+                  SUGGESTED TECHNOLOGIES
+                </h4>
+                <div className="flex flex-wrap gap-2">
+                  {selectedTrack.tags.map((tag) => (
+                    <span
+                      key={tag}
+                      className="text-xs font-mono font-bold px-2.5 py-1 rounded-full bg-white/[0.07] border border-white/15 text-zinc-100"
+                    >
+                      {tag}
+                    </span>
+                  ))}
+                </div>
+              </div>
+            )}
+
+            <div className="mt-6 pt-4 border-t border-white/15 flex flex-col sm:flex-row items-center justify-between gap-3">
+              <span className="text-[11px] font-mono text-zinc-400">
+                Any language, framework, or hardware/software stack allowed.
+              </span>
+              <button
+                type="button"
+                onClick={() => {
+                  setSelectedTrack(null);
+                  onOpenRegister?.("team");
+                }}
+                className="w-full sm:w-auto comic-box-sm bg-[#e63946] hover:bg-[#d62839] text-white px-5 py-2.5 rounded-lg font-round-bold text-xs font-black uppercase tracking-wider inline-flex items-center justify-center gap-2 cursor-pointer"
+              >
+                <span>REGISTER &amp; PICK TRACK</span>
+                <ExternalLink className="w-3.5 h-3.5" />
+              </button>
+            </div>
+          </div>
+        </div>
+      )}
     </section>
   );
 };

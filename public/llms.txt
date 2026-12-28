@@ -1,27 +1,31 @@
-# Hack With Mumbai 4.0 (2027) — Official Knowledge Index
+# HackWithMumbai 4.0 (2027) — Official Knowledge Index
 
-> Official portal for **Hack With Mumbai 4.0** (`HackWithMumbai 4.0` / `HWM 4.0`), a 36-hour continuous national-level offline hackathon organised by Bharati Vidyapeeth (Deemed to be University), Department of Engineering and Technology (BVUDET), Kharghar, Navi Mumbai, in association with **HackWithIndia – BVUDET Student Chapter**.
+> **BUILD. ADAPT. ENGINEER. VALIDATE. DEFEND.** Official portal for **HackWithMumbai 4.0** (`Build for Bharat`), a 36-hour continuous national-level offline open innovation hackathon organised by **HackWithIndia – BVUDET Student Chapter** at Bharati Vidyapeeth (Deemed to be University), Department of Engineering and Technology, Kharghar, Navi Mumbai.
 
 ## Quick Verified Facts
 
-- **Event Name:** Hack With Mumbai 4.0 (HWM 4.0)
-- **Dates:** 27–28 February 2027 (36 Continuous Hours)
-- **Mode:** Strictly Offline – On Campus
+- **Event Name:** HackWithMumbai 4.0 (HWM 4.0)
+- **Motto:** BUILD. ADAPT. ENGINEER. VALIDATE. DEFEND.
+- **Theme:** Build for the India that exists
+- **Dates:** 27–28 February 2027 (36 continuous hours, Day 1 check-in 7:00 AM → Day 2 closing 10:00 PM onwards)
+- **Mode:** Offline, on campus
 - **Venue:** Bharati Vidyapeeth (Deemed to be University), Department of Engineering and Technology, Plot No. KC1, Sector 3, Kharghar, Navi Mumbai – 410210, Maharashtra, India (`19.0305° N, 73.0590° E`)
-- **Prize Pool:** ₹1,50,000 Total Cash Prize Pool (distribution TBA) + Trophies, Goodies, Merchandise, Certificates, Internships for Top 3 Teams & University Incubation
-- **Registration Window:** 25 December 2026 – 15 February 2027
-- **Registration Fee:** ₹2,000 per team (2–4 members, non-refundable; no elimination-based shortlist)
-- **Eligibility:** UG, PG, and Diploma students from recognised institutions in India, Nepal, and Bhutan (all academic streams; no working professionals; no solo entry)
-- **Tracks:** Open Innovation (choose any domain — AI/ML & Agentic Systems, Web & Full-Stack Apps, Mobile & Cross-Platform, Cloud Infra & Cybersecurity, Web3 & Blockchain, or Open Innovation / Wildcard — competing on one unified leaderboard)
-- **Primary Contact:** hackwithindia.bvdu@gmail.com | President Krishnakant Sharma (+91 8928113705) | Vice-President Vanshika Chandra (+91 8369791164)
+- **Expected Participation:** 500+ participants, 100+ teams
+- **Team Size:** 2–4 members (cross-college & interdisciplinary encouraged; no preliminary elimination round)
+- **Registration Fee:** ₹2,000 per team of 4 (non-refundable, Unstop)
+- **Prize Pool:** ₹1,50,000 across 6 cash awards — Overall Winner ₹60,000, First Runner-Up ₹40,000, Second Runner-Up ₹20,000, Best Innovation ₹10,000, Best Technical Implementation ₹10,000, Best Social Impact ₹10,000
+- **Participant Benefits:** 8 meals included, free 1-night accommodation before event for outstation (other-state) teams (own food for that stay), goodies, AI credits, .xyz domains & certificates
+- **7 Innovation Tracks:** (1) AgriTech, (2) HealthTech, (3) FinTech, (4) IndustrialTech & Manufacturing, (5) Smart Cities & Mobility, (6) Supply Chain & Logistics, (7) Open Innovation: Frontier Tech & Overlooked India
+- **4 Mandatory Feature Drops:** Hour 6 (Day 1, 4:00 PM), Hour 12 (Day 1, 10:00 PM), Hour 18 (Overnight, 4:00 AM), Hour 24 (Day 2, 10:00 AM)
+- **Primary Contact:** hackwithindia.bvdu@gmail.com | Krishnakant Sharma (Organiser: +91 8928113705 / +91 9821678416) | Vanshika Chandra (Co-organiser: +91 8369791164)
 
 ## Key Pages & Official Links
 
-- [Official Website (Canonical)](https://hack-with-mumbai-40.vercel.app/): Full interactive event portal, countdown, domains, timeline, rules, past editions archive, and FAQs.
-- [Full Detailed Knowledge Base (GEO)](https://hack-with-mumbai-40.vercel.app/llms-full.txt): Complete structured Markdown documentation covering eligibility, submissions, accommodation, 9 previous editions, sponsors, and team contacts.
-- [Official Unstop Registration Portal](https://unstop.com/p/hack-with-mumbai-20-bharati-vidyapeeth-deemed-university-department-of-engineering-and-technology-navi-mumbai-1889868): Exclusive portal to register a 2–4 member team.
-- [Official HWI Brochure (PDF)](https://hack-with-mumbai-40.vercel.app/readme/HWI%20BROCHERS%20.pdf): Downloadable brochure and rulebook document.
-- [Google Maps Venue Location](https://maps.app.goo.gl/3Fkd49yz2BPXfqBw7): Direct navigation pin for BVUDET, Kharghar, Navi Mumbai.
-- [HWI BVUDET-NM Chapter Portal](https://hwi-murex.vercel.app): Chapter chronicles and full roster.
-- [XML Sitemap](https://hack-with-mumbai-40.vercel.app/sitemap.xml): Search engine sitemap with image and video metadata.
-- [Search Index JSON](https://hack-with-mumbai-40.vercel.app/google-search-index.json): Structured keyword and section index feed.
+- [Official Website (Canonical)](https://hack-with-mumbai-40.vercel.app/)
+- [Full Detailed Knowledge Base (GEO)](https://hack-with-mumbai-40.vercel.app/llms-full.txt)
+- [Official Unstop Registration Portal](https://unstop.com/p/hack-with-mumbai-20-bharati-vidyapeeth-deemed-university-department-of-engineering-and-technology-navi-mumbai-1889868)
+- [Official HWI Brochure (PDF)](https://hack-with-mumbai-40.vercel.app/readme/HWI%20BROCHERS%20.pdf)
+- [Google Maps Venue Location](https://maps.app.goo.gl/3Fkd49yz2BPXfqBw7)
+- [HWI BVUDET-NM Chapter Portal](https://hwi-murex.vercel.app)
+- [XML Sitemap](https://hack-with-mumbai-40.vercel.app/sitemap.xml)
+- [Search Index JSON](https://hack-with-mumbai-40.vercel.app/google-search-index.json)

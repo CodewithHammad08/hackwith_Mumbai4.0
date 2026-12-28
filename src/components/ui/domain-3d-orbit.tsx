@@ -14,6 +14,7 @@ export interface Domain3DOrbitProps {
   /** Zero-rerender imperative controller ref for scroll-driven orbit ticks */
   controllerRef?: React.MutableRefObject<Domain3DOrbitController | null>;
   onSelectIndex?: (index: number) => void;
+  onInspectDomain?: (domain: DomainItem) => void;
 }
 
 /**
@@ -29,6 +30,7 @@ export const Domain3DOrbit: React.FC<Domain3DOrbitProps> = ({
   scrollOrbitProgress = null,
   controllerRef,
   onSelectIndex,
+  onInspectDomain,
 }) => {
   const cardCount = domains.length;
   const containerRef = useRef<HTMLDivElement | null>(null);
@@ -378,7 +380,13 @@ export const Domain3DOrbit: React.FC<Domain3DOrbitProps> = ({
                 ref={(el) => {
                   cardsRefs.current[i] = el;
                 }}
-                onClick={() => onSelectIndex?.(i)}
+                onClick={() => {
+                  if (i === activeIndex && onInspectDomain) {
+                    onInspectDomain(domain);
+                  } else {
+                    onSelectIndex?.(i);
+                  }
+                }}
                 className="absolute inset-0 pointer-events-auto cursor-pointer"
                 style={{
                   width: `${metrics.cardW}px`,
@@ -453,13 +461,37 @@ export const Domain3DOrbit: React.FC<Domain3DOrbitProps> = ({
                         </div>
 
                         <div className="bg-black/65 p-2 sm:p-3 rounded-xl border border-white/15">
-                          <span className="text-[9px] font-black uppercase text-[#ff8c38] tracking-wider flex items-center gap-1 mb-0.5">
-                            <Sparkles className="w-3 h-3" />
-                            <span>DOMAIN SCOPE &amp; CHALLENGE</span>
+                          <span className="text-[9px] font-black uppercase text-[#ff8c38] tracking-wider flex items-center justify-between gap-1 mb-0.5">
+                            <span className="flex items-center gap-1">
+                              <Sparkles className="w-3 h-3" />
+                              <span>SCOPE &amp; TECH STACK</span>
+                            </span>
+                            {onInspectDomain && (
+                              <span className="text-[#ffd23f] text-[8px] sm:text-[9px]">
+                                TAP TO EXPAND ↗
+                              </span>
+                            )}
                           </span>
                           <p className="text-[10px] sm:text-[11px] text-zinc-200 italic line-clamp-2">
                             &ldquo;{domain.challenge}&rdquo;
                           </p>
+                          {domain.tags && domain.tags.length > 0 && (
+                            <div className="flex flex-wrap gap-1 mt-1.5">
+                              {domain.tags.slice(0, 5).map((tag) => (
+                                <span
+                                  key={tag}
+                                  className="text-[8px] sm:text-[9px] font-mono px-1.5 py-0.5 rounded bg-white/10 text-zinc-200"
+                                >
+                                  {tag}
+                                </span>
+                              ))}
+                              {domain.tags.length > 5 && (
+                                <span className="text-[8px] sm:text-[9px] font-mono px-1.5 py-0.5 rounded bg-white/5 text-[#ffd23f]">
+                                  +{domain.tags.length - 5}
+                                </span>
+                              )}
+                            </div>
+                          )}
                         </div>
                       </div>
                     );
@@ -523,7 +555,7 @@ export const Domain3DOrbit: React.FC<Domain3DOrbitProps> = ({
                   : "bg-black/75 md:bg-black/45 text-zinc-300 border-white/15 hover:text-white hover:border-white/40"
               }`}
             >
-              {d.number.replace("DOMAIN ", "D")} • {d.category}
+              {d.number.replace("TRACK ", "T").replace("DOMAIN ", "D")} • {d.shortLabel || d.category}
             </button>
           );
         })}

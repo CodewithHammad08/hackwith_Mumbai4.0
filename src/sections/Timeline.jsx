@@ -130,6 +130,7 @@ const Timeline = () => {
   const [activePhase, setActivePhase] = useState(-1);
   const [soundEnabled, setSoundEnabled] = useState(false);
   const [reducedMotion, setReducedMotion] = useState(false);
+  const [scheduleTab, setScheduleTab] = useState("drops");
 
   // Detect prefers-reduced-motion cleanly
   useEffect(() => {
@@ -765,8 +766,21 @@ const Timeline = () => {
   }, [reducedMotion]);
 
   const schedule = HACKATHON_DETAILS.schedule;
+  const detailed = HACKATHON_DETAILS.detailedSchedule;
+  const featureDrops = HACKATHON_DETAILS.featureDrops || [];
+  const journey = HACKATHON_DETAILS.participantJourney || [];
+
+  const activeScheduleRows =
+    scheduleTab === "day1"
+      ? detailed?.day1 || []
+      : scheduleTab === "overnight"
+      ? detailed?.overnight || []
+      : scheduleTab === "day2"
+      ? detailed?.day2 || []
+      : [];
 
   return (
+    <>
     <section
       id="timeline"
       ref={sectionRef}
@@ -1043,6 +1057,145 @@ const Timeline = () => {
         )}
       </div>
     </section>
+
+    {/* ═══════════════════════════════════════════════════════════════
+        FULL 36-HOUR SCHEDULE, 4 FEATURE DROPS & 10-STEP JOURNEY DOSSIER
+       ═══════════════════════════════════════════════════════════════ */}
+    <section
+      id="full-schedule"
+      aria-label="Official 36-Hour Schedule, 4 Feature Drops and Participant Journey"
+      className="relative z-30 bg-[#08070d] border-t border-white/10 py-14 sm:py-20 px-4 sm:px-6 md:px-12"
+    >
+      <div className="max-w-6xl mx-auto">
+        <div className="text-center mb-8">
+          <span className="tag !rotate-0 mb-2 text-[10px] sm:text-xs px-3.5 py-1 uppercase font-bold inline-flex items-center gap-2 bg-[#ffd23f] text-black shadow-[3px_3px_0px_#000]">
+            27–28 FEBRUARY 2027 • 36 CONTINUOUS HOURS
+          </span>
+          <h2 className="d text-3xl sm:text-5xl text-white tracking-tight mt-2">
+            FULL SCHEDULE &amp; <span className="g">FEATURE DROPS</span>
+          </h2>
+          <p className="font-inter text-xs sm:text-sm text-zinc-300 mt-2 max-w-2xl mx-auto">
+            Every team receives <strong className="text-[#ffd23f]">4 mandatory Feature Drops</strong> shaped around its own project — keep your architecture modular, divide work clearly, and leave room for change.
+          </p>
+        </div>
+
+        {/* Interactive Tabs */}
+        <div className="flex flex-wrap items-center justify-center gap-2 mb-8">
+          {[
+            { id: "drops", label: "4 FEATURE DROPS" },
+            { id: "day1", label: "DAY 1 • 27 FEB" },
+            { id: "overnight", label: "OVERNIGHT" },
+            { id: "day2", label: "DAY 2 • 28 FEB" },
+            { id: "journey", label: "10-STEP JOURNEY" },
+          ].map((tab) => (
+            <button
+              key={tab.id}
+              type="button"
+              onClick={() => setScheduleTab(tab.id)}
+              className={`px-3.5 sm:px-4 py-2 rounded-full font-mono text-[11px] font-bold uppercase tracking-wider border transition-all cursor-pointer ${
+                scheduleTab === tab.id
+                  ? "bg-[#e63946] text-white border-black shadow-[3px_3px_0px_#ffd23f]"
+                  : "bg-[#12101f] text-zinc-300 border-white/15 hover:text-white hover:border-white/40"
+              }`}
+            >
+              {tab.label}
+            </button>
+          ))}
+        </div>
+
+        {/* Tab Panel Content */}
+        {scheduleTab === "drops" && (
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+            {featureDrops.map((fd, idx) => (
+              <div
+                key={fd.id}
+                className="rounded-xl bg-[#131022] border-2 border-black p-5 shadow-[5px_5px_0px_#e63946] flex flex-col justify-between"
+              >
+                <div>
+                  <span className="inline-block font-mono text-[10px] font-black uppercase tracking-widest bg-[#ffd23f] text-black px-2 py-0.5 rounded mb-3">
+                    {fd.hour} • MANDATORY
+                  </span>
+                  <h3 className="font-round-bold text-xl font-black uppercase text-white">
+                    {fd.drop}
+                  </h3>
+                  <p className="font-mono text-xs text-[#ff3d8b] font-bold mt-1">
+                    {fd.time}
+                  </p>
+                </div>
+                <p className="font-inter text-sm text-zinc-200 mt-4 pt-3 border-t border-white/10">
+                  <strong className="text-[#fff9cb]">0{idx + 1}.</strong> {fd.ask}
+                </p>
+              </div>
+            ))}
+          </div>
+        )}
+
+        {scheduleTab === "journey" && (
+          <div className="space-y-4">
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3">
+              {journey.map((item) => (
+                <div
+                  key={item.step}
+                  className="rounded-xl bg-[#131022] border border-white/15 p-4 shadow-[4px_4px_0px_#000]"
+                >
+                  <span className="font-anton text-2xl text-[#ffd23f] leading-none block">
+                    {item.step}
+                  </span>
+                  <h3 className="font-round-bold text-sm font-black uppercase text-white mt-1.5">
+                    {item.title}
+                  </h3>
+                  <p className="font-inter text-xs text-zinc-300 mt-1 leading-snug">
+                    {item.desc}
+                  </p>
+                </div>
+              ))}
+            </div>
+            <p className="text-center text-xs font-inter text-zinc-400 bg-white/[0.04] border border-white/10 rounded-xl px-4 py-3 max-w-3xl mx-auto">
+              <strong className="text-[#ffd23f]">About pre-event submissions:</strong> The presentation and progress video are expected from every team and both carry marks in the final evaluation. Missing either will <strong>not</strong> disqualify your team, but you will lose the marks attached to it.
+            </p>
+          </div>
+        )}
+
+        {(scheduleTab === "day1" || scheduleTab === "overnight" || scheduleTab === "day2") && (
+          <div className="max-w-4xl mx-auto rounded-2xl bg-[#110e1d] border-2 border-black overflow-hidden shadow-[8px_8px_0px_#e63946]">
+            <div className="divide-y divide-white/10">
+              {activeScheduleRows.map((row) => (
+                <div
+                  key={`${row.time}-${row.activity}`}
+                  className={`flex flex-col sm:flex-row sm:items-center gap-1 sm:gap-4 px-4 sm:px-6 py-3.5 ${
+                    row.highlight === "drop"
+                      ? "bg-[#e63946]/18 border-l-4 border-[#e63946]"
+                      : row.highlight === "milestone"
+                      ? "bg-[#ffd23f]/10 border-l-4 border-[#ffd23f]"
+                      : row.highlight === "meal"
+                      ? "bg-[#19b5a5]/10 border-l-4 border-[#19b5a5]"
+                      : "border-l-4 border-transparent"
+                  }`}
+                >
+                  <span className="font-mono text-xs sm:text-sm font-black text-[#ffd23f] sm:w-44 shrink-0">
+                    {row.time}
+                  </span>
+                  <span className="font-inter text-xs sm:text-sm text-zinc-100 font-medium flex-1">
+                    {row.activity}
+                  </span>
+                  {row.highlight === "drop" && (
+                    <span className="self-start sm:self-auto text-[10px] font-mono font-black uppercase px-2 py-0.5 rounded bg-[#e63946] text-white shrink-0">
+                      FEATURE DROP
+                    </span>
+                  )}
+                  {row.highlight === "meal" && (
+                    <span className="self-start sm:self-auto text-[10px] font-mono font-black uppercase px-2 py-0.5 rounded bg-[#19b5a5]/25 text-[#4ade80] border border-[#19b5a5]/40 shrink-0">
+                      MEAL INCLUDED
+                    </span>
+                  )}
+                </div>
+              ))}
+            </div>
+          </div>
+        )}
+      </div>
+    </section>
+    </>
   );
 };
 

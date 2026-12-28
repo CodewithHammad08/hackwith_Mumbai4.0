@@ -1,118 +1,124 @@
-# Hack With Mumbai 4.0 — Complete Official Knowledge Base (GEO)
+# HackWithMumbai 4.0 — Complete Official Knowledge Base (GEO)
 
-> Last Updated: 2026-12-27
+> Last Updated: 2026-12-28 (Synced with Official Brochure Content Draft of 28 Dec 2026)
 > Canonical URL: https://hack-with-mumbai-40.vercel.app/
 > Chapter Portal: https://hwi-murex.vercel.app
 
 ## 1. Event Overview & Identity
 
-- **Title:** Hack With Mumbai 4.0 (`HACKWITHMUMBAI 4.0` / `HWM 4.0`)
-- **Tagline:** 36 Hours. Limitless Innovation. Real-World Impact.
-- **Edition Distinction:** Hack With Mumbai 4.0 takes place on **27–28 February 2027** (prior editions were Hack With Mumbai 1.0 on 21 September 2025 and Hack With Mumbai 2.0 on 7–8 February 2026). Note: the Unstop listing URL uses the slug `/p/hack-with-mumbai-20-...-1889868`, which is the official registration portal for Hack With Mumbai 4.0 (2027).
-- **Host Institution:** Bharati Vidyapeeth (Deemed to be University), Department of Engineering and Technology (BVUDET), Navi Mumbai
-- **Associated Student Chapter:** HackWithIndia – BVUDET Student Chapter (`HWI BVUDET-NM Chapter`)
-- **Event Dates:** 27–28 February 2027 (36 Continuous Hours)
-- **Prior-Arrival Date:** 26 February 2027 (separate registration required for prior-arrival accommodation)
-- **Attendance Mode:** Strictly Offline – On Campus
-- **Exact Venue Address:** Bharati Vidyapeeth (Deemed to be University), Department of Engineering and Technology, Plot No. KC1, Sector 3, Kharghar, Navi Mumbai – 410210, Maharashtra, India
-- **Geographic Coordinates:** `19.0305° N, 73.0590° E` (Kharghar, Navi Mumbai, Maharashtra `IN-MH`)
-- **Google Maps Link:** https://maps.app.goo.gl/3Fkd49yz2BPXfqBw7
+- **Title:** HACKWITHMUMBAI 4.0 (`Hack With Mumbai 4.0` / `HWM 4.0`)
+- **Motto:** BUILD. ADAPT. ENGINEER. VALIDATE. DEFEND.
+- **Tagline:** Build for Bharat: 36-Hour National Level Open Innovation Hackathon
+- **Theme:** *Build for the India that exists* — solutions that keep working when the network drops, the budget is tight, and the user speaks a different language (a farmer protecting a harvest, a health worker serving a remote village, a street vendor seeking credit).
+- **Dates:** 27–28 February 2027 (36 continuous hours, Day 1 check-in 7:00 AM → Day 2 closing 10:00 PM onwards)
+- **Mode:** Offline, on campus
+- **Venue:** Bharati Vidyapeeth (Deemed to be University), Department of Engineering and Technology, Plot No. KC1, Sector 3, Kharghar, Navi Mumbai – 410210, Maharashtra, India (`19.0305° N, 73.0590° E`)
+- **Expected Participation:** 500+ participants, 100+ teams
+- **Pre-event Gathering:** Mumbai, date to be announced
+- **No Elimination Round:** There is no preliminary elimination or shortlisting round. Eligible teams register and come directly to build.
 
-## 2. Registration, Fee & Team Formation
+## 2. Registration, Eligibility & Participant Journey
 
-- **Exclusive Registration Portal:** Unstop (https://unstop.com/p/hack-with-mumbai-20-bharati-vidyapeeth-deemed-university-department-of-engineering-and-technology-navi-mumbai-1889868)
-- **Registration Opens:** 25 December 2026
-- **Registration Deadline:** 15 February 2027
-- **Registration Fee:** ₹2,000 per team (non-refundable; flat fee applies identically to teams of 2, 3, or 4 members)
-- **Shortlisting Policy:** No elimination-based shortlist — all eligible registered teams participate offline.
-- **Team Size:** Strictly 2–4 student members per squad (solo participation is not permitted). Teams must nominate one Team Leader.
-- **Cross-Institution Teams:** Inter-college, inter-branch, and inter-specialisation teams are allowed.
-- **Eligibility:** Open to Undergraduate, Postgraduate, and Diploma students across Engineering, Management, Arts, Commerce, Sciences, Law, Medical, and other academic streams from recognised institutions across **India, Nepal, and Bhutan**. Working professionals are not eligible.
-- **Mandatory Documents:** Valid college ID card and government-issued photo ID are compulsory for every participant.
+- **Platform:** Unstop (https://unstop.com/p/hack-with-mumbai-20-bharati-vidyapeeth-deemed-university-department-of-engineering-and-technology-navi-mumbai-1889868)
+- **Team Size:** 2–4 members (cross-college and interdisciplinary teams encouraged; no member replacement after registration)
+- **Registration Fee:** ₹2,000 per team of 4 (non-refundable)
+- **Who Can Participate:** Students from engineering, technology and allied streams across India. Beginners, intermediate and advanced builders are welcome. Valid college ID card and personal laptop required.
+- **10-Step Journey:**
+  1. Register (2–4 members on Unstop)
+  2. Choose a track (1 of 7 innovation tracks after registration)
+  3. Submit your presentation (carries marks; missing won't disqualify, loses marks)
+  4. Attend mentoring rounds (before the hackathon begins)
+  5. Submit a progress video (carries marks; missing won't disqualify, loses marks)
+  6. Join the pre-event (Mumbai, date TBA)
+  7. Check in and build (36 hours on campus with industry mentors)
+  8. Adapt (implement 4 mandatory Feature Drops)
+  9. Demonstrate (present working solution to judges)
+  10. Celebrate (winners announced & recognised)
 
-## 3. Prizes, Rewards & Judging
+## 3. All 7 Official Innovation Tracks
 
-- **Total Cash Prize Pool:** ₹1,50,000 (1st Place Grand Champion, 2nd Place First Runner-Up, 3rd Place Second Runner-Up — exact cash split to be announced by the organising committee).
-- **Additional Rewards:**
-  - Championship Trophies for Top 3 winning teams
-  - Internship opportunities for all Top 3 team members
-  - University incubation opportunities
-  - Exclusive event merchandise, goodies, and participation certificates for participants
-- **Required Deliverables / Submissions:**
-  1. GitHub Repository (source code and project implementation)
-  2. Working Prototype (functional live demonstration)
-  3. Presentation (PPT covering problem, solution, implementation, and impact)
-  4. Demo Video (demonstration of the working project)
-  5. Technical Documentation
-- **Code & IP Policy:** Projects must be developed during the 36-hour hackathon. AI tools, open-source libraries, APIs, and frameworks are permitted; plagiarism, copying, and pre-built projects result in disqualification. Participants must remain on campus for all 36 hours. Intellectual Property developed during HackWithMumbai 4.0 belongs to Bharati Vidyapeeth (Deemed to be University), subject to applicable university policies and participant terms.
+1. **Track 01 — AgriTech: Precision Farming and Rural Resilience**
+   - Focus areas: Offline-first crop disease detection & predictive pest alerts; smart irrigation, soil health monitoring & climate-resilient farming; dairy/poultry/fisheries health & yield monitoring; transparent finance & verifiable credit assessment for small/tenant farmers; low-cost robotics, drones & edge AI tools for small landholdings; post-harvest preservation, storage & resource optimisation.
+   - Suggested tech: AI/ML, Computer Vision, IoT, GIS, Satellite Imagery, Drones, Embedded Systems, Edge AI, Predictive Analytics.
 
-## 4. Open Innovation Domains (Single Unified Leaderboard)
+2. **Track 02 — HealthTech: Frontline Diagnostics and Care Execution**
+   - Focus areas: Low-cost point-of-care diagnostics & AI-assisted screening; vernacular prescription interpretation, discharge summaries & medication adherence; emergency coordination, ambulance routing & resource management; assistive tech & accessible interfaces for persons with disabilities; maternal & child health monitoring and preventive care; disease surveillance & community health monitoring.
+   - Suggested tech: AI/ML, Medical Image Processing, Computer Vision, IoT, Wearables, Biomedical Sensors, Edge AI, Secure Health Data Systems.
 
-HackWithMumbai 4.0 follows an Open Innovation format. Official tracks and problem statements will be released before the 15 February 2027 registration deadline. Teams may build across any domain, including:
+3. **Track 03 — FinTech: Next-Gen Trust, Credit and MSME Intelligence**
+   - Focus areas: AI-assisted detection of deepfake, voice-clone & payment fraud; alternative credit assessment for street vendors, MSMEs & gig workers; vernacular bookkeeping, tax compliance & cash-flow forecasting; affordable micro-insurance & automated claim verification; financial literacy, savings & responsible planning; digital finance tools for underserved people & small businesses.
+   - Suggested tech: AI/ML, Data Science, Financial Modelling, Secure APIs, Cryptography, Blockchain, Cloud, Privacy-Preserving Systems.
 
-1. **AI / ML & Agentic Systems** — Generative AI, autonomous multi-agent workflows, lightweight fine-tuned models, computer vision (PyTorch, LangChain, HuggingFace).
-2. **Web & Full-Stack Apps** — High-concurrency collaborative SaaS tools, next-gen browser systems (React, Next.js, Node.js, TypeScript, GraphQL, WebSockets).
-3. **Mobile & Cross-Platform Apps** — Offline-first mobile utilities and native experiences (Flutter, React Native, Swift, Kotlin, PWA).
-4. **Cloud Infra & Cybersecurity** — Zero-trust architectures, container orchestration, threat detection, edge infrastructure (Kubernetes, Docker, Rust, Go, AWS/GCP).
-5. **Web3 & Decentralized Tech** — Smart contracts, verifiable credentials, zero-knowledge proofs, decentralized applications (Solidity, Ethereum, Polygon, IPFS).
-6. **Open Innovation / Wildcard** — Hardware, IoT, HealthTech, EdTech, FinTech, AgriTech, Robotics, and ClimateTech.
+4. **Track 04 — IndustrialTech and Manufacturing: Smart Industry and Automation**
+   - Focus areas: AI-powered quality inspection & defect detection; affordable automation & robotics for MSMEs; predictive maintenance & equipment failure detection; smart production planning & process optimisation; worker safety & hazardous environment monitoring; energy & resource efficiency; digital twins & real-time industrial monitoring.
+   - Suggested tech: AI/ML, Computer Vision, IoT, Robotics, PLC/SCADA Integration, Embedded Systems, Digital Twins, Edge Computing, Industrial Automation.
 
-## 5. Schedule Highlights
+5. **Track 05 — Smart Cities and Mobility: Predictive Infrastructure and Civic Resilience**
+   - Focus areas: Pothole, water leak & streetlight fault detection; public transit optimisation & safe last-mile connectivity; hyperlocal flood, heatwave & air quality alerts; smart waste management, recycling & circular sanitation; traffic prediction, pedestrian safety & crowd management; disaster preparedness & emergency response.
+   - Suggested tech: IoT, GIS, Geospatial Analytics, Computer Vision, AI/ML, Digital Twins, Edge Computing, Sensors, Predictive Analytics.
 
-- **09:30** — Check-In & Badge Pickup (Registration desk, welcome swag, breakfast)
-- **10:00** — Opening Ceremony & Portal Activation (Keynote, problem statement brief)
-- **10:30** — Build Mode Engaged (36-hour on-campus sprint starts; Mentorship Round 1)
-- **13:00** — Checkpoint & Architecture Review
-- **15:00** — Final Push & Submission Lock (GitHub lock, video demo upload, pitch deck)
-- **16:00** — Grand Finale Pitches & ₹1,50,000 Podium Award Ceremony
+6. **Track 06 — Supply Chain and Logistics: Cold-Chain and Freight Intelligence**
+   - Focus areas: Low-cost IoT spoilage monitoring & cold-chain optimisation; freight load pooling & empty-mile reduction; surplus food recovery from restaurants, hotels & events; inventory management & demand forecasting for MSMEs; farm-to-market connectivity & post-harvest transport; reverse logistics, recycling & industrial waste recovery.
+   - Suggested tech: AI/ML, IoT, RFID, GPS, GIS, Computer Vision, Predictive Analytics, Cloud, Distributed Systems, Digital Twins.
 
-## 6. Accommodation, Facilities & Venue Logistics
+7. **Track 07 — Open Innovation: Frontier Tech and Overlooked India**
+   - Focus areas: Autonomous AI agents for complex real-world workflows; robotics & hardware for hazardous or repetitive work; SpaceTech, satellite data & geospatial intelligence; cybersecurity, digital accessibility & consumer protection; XR, advanced computing & embedded intelligence; any original, high-impact solution to an underserved India-first challenge.
+   - Suggested tech: Generative AI, Agentic AI, Robotics, Cybersecurity, SpaceTech, Satellite Systems, AR/VR/XR, Embedded Systems, Advanced Computing.
 
-- Included with official registration: separate accommodation arrangements for male and female participants during the official hackathon, food & refreshments throughout the 36 hours, high-speed campus workspace Wi-Fi & charging stations, mentorship, and workshops.
-- Prior-arrival accommodation on **26 February 2027** is available via separate registration (participants arrange their own meals before official facilities commence).
-- No travel reimbursement is provided. Outstation teams must notify the organising committee in advance.
+*(No restrictions on languages, frameworks, or technology stacks.)*
 
-## 7. Frequently Asked Questions (FAQ)
+## 4. Approach & The 4 Mandatory Feature Drops
 
-- **Q: What is the prize pool and how is it distributed?**
-  A: The total cash prize pool is ₹1,50,000, with detailed prize distribution to be announced by the organising committee. Rewards also include trophies, goodies, exclusive merchandise, participation certificates, internships for all Top 3 team members, and university incubation opportunities.
-- **Q: What are the tracks and problem statements?**
-  A: HackWithMumbai 4.0 follows an Open Innovation approach. Official tracks and problem statements will be released before the registration deadline (15 February 2027) through official channels.
-- **Q: What are the registration fee, dates and process?**
-  A: Registration is exclusively on Unstop for ₹2,000 per team (non-refundable, same for 2, 3, or 4 members). Opens 25 December 2026 and closes 15 February 2027. Hackathon: 27–28 February 2027. All eligible registered teams participate offline — no elimination-based shortlist.
-- **Q: Is the hackathon online, offline, or hybrid?**
-  A: Strictly Offline – On Campus at Bharati Vidyapeeth (Deemed to be University), Dept. of Engineering & Technology, Plot No. KC1, Sector 3, Kharghar, Navi Mumbai – 410210. Separate accommodation & food are included; prior arrival on 26 Feb 2027 requires separate registration.
-- **Q: Who is eligible to participate?**
-  A: UG, PG, and Diploma students from recognised institutions across India, Nepal, and Bhutan (all academic streams). Working professionals are not eligible. Valid college ID and government-issued photo ID are compulsory.
-- **Q: What are the team formation and key rules?**
-  A: Teams must have 2–4 members (no solo entry) with one nominated Team Leader. Inter-college, inter-branch, and inter-specialisation teams are allowed. AI tools and open-source libraries are permitted. Participants must remain on campus for the full 36 hours.
-- **Q: What must teams submit and how are projects judged?**
-  A: Every team must submit a GitHub repository, working prototype, presentation (PPT), demo video, and technical documentation. Projects are evaluated across multiple checkpoints and a final presentation by industry, startup, and academia experts. Judges' decisions are final.
+- **5 Evaluation Pillars:** Solve real problems • Build with purpose • Design for India • Prove feasibility • Create measurable impact.
+- **4 Mandatory Feature Drops:**
+  - Feature Drop 01 — Hour 6 (Day 1, 4:00 PM): Extend your early build
+  - Feature Drop 02 — Hour 12 (Day 1, 10:00 PM): Adapt to a new requirement
+  - Feature Drop 03 — Hour 18 (Overnight, 4:00 AM): Engineer a stronger solution
+  - Feature Drop 04 — Hour 24 (Day 2, 10:00 AM): Refine and repeat
 
-## 8. Hack With India BVUDET-NM Track Record & Previous Events (9 Editions)
+## 5. Official Event Schedule
 
-At the national community level, HackWithIndia has generated 1,20,000+ applications, 35,000+ hackers, 20+ hackathons in 10 months, 200+ partner communities, 140+ mentors & judges, and 150+ sponsors. At BVUDET Navi Mumbai, previous chapter events include:
+- **Day 1 (27 Feb 2027):** 7:00–8:00 AM Arrival, QR check-in, ID cards, welcome kits & breakfast; 8:00–9:00 AM Inauguration; 9:00–10:00 AM Rules & judging criteria; 10:00 AM Hacking begins; 1:00–2:00 PM Lunch; 2:00–4:00 PM Mentor interactions; 4:00 PM Feature Drop 01; 4:00–5:00 PM Evening snacks; 5:00–6:00 PM Mentor interactions; 6:00–6:45 PM Fun break; 8:00–9:00 PM Dinner; 10:00 PM Feature Drop 02.
+- **Overnight:** 10:00 PM–12:00 AM Development & mentors; 12:00–1:00 AM Midnight snacks; 4:00 AM Feature Drop 03; 4:00–6:00 AM Debugging & integration; 6:00–7:00 AM Early morning breakfast; 7:00–10:00 AM Development.
+- **Day 2 (28 Feb 2027):** 10:00 AM Feature Drop 04; 10:00 AM–12:00 PM Final feature implementation; 12:00–1:00 PM Lunch; 1:00–4:00 PM First-round parallel judging; 4:00–5:00 PM Evening snacks; 5:00–6:00 PM Final integration; 6:00–7:30 PM Final submission & technical verification; 8:00 PM Hacking closes & submissions locked; 8:00–8:15 PM Top 10 announcement; 8:15–9:45 PM Top 10 final pitches & demos; 9:45–10:00 PM Jury decision & winners; 10:00 PM onwards Prizes, certificates & closing.
 
-1. **Hack With Mumbai 1.0** (Sep 21, 2025): 24-hour founding hackathon; 247 builders across 12 institutions, 58 teams, 42 prototypes, 18 judges (Winners: PulseMesh, CivicSense, ZeroAudit).
-2. **Build IT Tour 2.0** (Sep 27, 2025): Hosted at Microsoft Office Mumbai; 120 innovators exploring AR-3D fashion-tech (Bootee) & global pathways (Zain Global UK).
-3. **Hack With Mumbai 2.0** (Feb 7–8, 2026): 30-hour National-Level Hackathon; 280 builders, 80 teams (55 finalists), 40+ colleges across 5 states, ₹64,000+ prize pool, SP Jain Title Sponsor + 14 partnering organizations.
-4. **Zero2Web3 Workshop & Build-a-thon** (Mar 5, 2026): 5.5-hour sprint in CC Lab BVUDET NM; 120 builders, 32 deployed DApps.
-5. **RocketRide Buildathon – Mumbai Edition** (Aug 29, 2026): 6-hour offline inter-college buildathon; 183 participants, 47 teams, mentored by Rod & Ryan Christensen (RocketRide, San Francisco).
-6. **Zero Internet CTF** (Oct 12, 2026): 6-hour air-gapped LAN cybersecurity CTF on self-hosted CTFd; 150–240 operatives across ~50–80 teams of 3, 7 domains, strict zero-internet & anti-AI policy.
-7. **HWI BVUDET NM Orientation** (Aug 23, 2025): 350+ campus students inducted with Replit AI hands-on workshop.
-8. **Pre-Event HackWithMumbai** (Sep 15, 2025): Product & AI leadership strategy briefing.
-9. **HackWithIndia – BVUDET Learn IT Tour** (Jul 16, 2025): 220 Maharashtra engineering students in collaboration with Devnovate.
+## 6. Prize Pool & Rewards (₹1,50,000 Total — 6 Cash Awards)
 
-Past sponsors across chapter editions include: Civora Nexus, GMC, InterviewBuddy, SP Jain School of Global Management, Unstop, Adapts, Vaygo Travels, Quality Softech, and College Rivals.
+- Overall Winner: **₹60,000**
+- First Runner-Up: **₹40,000**
+- Second Runner-Up: **₹20,000**
+- Best Innovation: **₹10,000**
+- Best Technical Implementation: **₹10,000**
+- Best Social Impact: **₹10,000**
+- **Participant Benefits:** Certificates, goodies, AI credits & `.xyz` domains.
 
-## 9. Core Organising Command (2026–27 Tenure) & Official Channels
+## 7. Infrastructure, Food & Accommodation
 
-- **Krishnakant Sharma** — President, Chapter Leadership (`+91 8928113705` / `+91 9821678416`)
-- **Vanshika Chandra** — Vice-President, Chapter Leadership (`+91 8369791164`)
+- On-campus workspace, power sockets, extension boards, high-speed Wi-Fi & tech support.
+- **8 Meals Included:** Day 1 (breakfast, lunch, evening snacks, dinner, midnight snacks) + Day 2 (early morning breakfast, lunch, evening snacks).
+- **Outstation Accommodation:** Free accommodation for 1 night before the event for participants travelling from other states (own food for that stay).
+- **Bring:** Laptop, charger, hardware needed (extension board recommended).
+
+## 8. Rules (Do's & Don'ts)
+
+- **Do:** Carry college ID & personal laptop; follow timelines & organiser instructions; keep work original; respect participants, mentors, judges & organisers.
+- **Don't:** Submit pre-built or plagiarised projects; replace team members after registration; rely on AI-generated work without your own original contribution (may lead to disqualification); behave unethically or break event rules.
+
+## 9. Legacy & Previous Editions
+
+- **HackWithMumbai 1.0** (21 Sep 2025): 12 hours — 55 teams, 60 volunteers.
+- **HackWithMumbai 2.0** (7–8 Feb 2026): 30 hours — 280 participants, 80 teams, 40+ colleges, 5 states, 14 sponsors, 70 volunteers.
+- **HackWithMumbai 3.0: RocketRide Buildathon** (29 Aug 2026): 6 hours — 183 participants, 47 teams.
+- Plus chapter editions: Build IT Tour 2.0 (Microsoft Office Mumbai), Zero2Web3 Workshop & Build-a-thon, Zero Internet CTF, HWI Orientation, Pre-Event HackWithMumbai, Learn IT Tour.
+- HackWithIndia Network Stats: 1,20,000+ applications, 35,000+ hackers, 200+ communities, 140+ mentors & judges, 150+ sponsors, $25K in prizes.
+
+## 10. Contact & Official Channels
+
+- **Krishnakant Sharma** — Organiser / President (`+91 8928113705` / `+91 9821678416`)
+- **Vanshika Chandra** — Co-organiser / Vice-President (`+91 8369791164`)
 - **Arham Khan** — Technical Head (`+91 7016861554`)
 - **Aaryan Patil** — Technical Co-Head (`+91 9082571549`)
-- **Official Email:** hackwithindia.bvdu@gmail.com
+- **Email:** hackwithindia.bvdu@gmail.com
 - **Instagram:** https://www.instagram.com/hwi_bvudet_nm/
 - **LinkedIn:** https://www.linkedin.com/company/hackwithindia-bvudet-nm-chapter/
 - **GitHub:** https://github.com/CodewithHammad08/hackwith_Mumbai4.0
-- **WhatsApp Community:** https://chat.whatsapp.com/KZ43GI9u32kLV6Gt24FQN4?mode=hq2tswa

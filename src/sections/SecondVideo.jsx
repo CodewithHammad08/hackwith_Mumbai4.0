@@ -75,22 +75,22 @@ const SecondVideo = () => {
         {/* Tech Domain Pills */}
         <div className="flex items-center justify-center gap-2 sm:gap-3 flex-wrap mt-4 sm:mt-6 max-w-4xl">
           <span className="bg-black/85 backdrop-blur-md border border-white/20 text-[#fff9cb] px-3.5 py-1.5 rounded-full text-[11px] sm:text-xs md:text-sm font-bold shadow-lg">
-            🤖 AI & AGENTIC SYSTEMS
+            🌾 AGRITECH &amp; 🩺 HEALTHTECH
           </span>
           <span className="bg-black/85 backdrop-blur-md border border-white/20 text-white px-3.5 py-1.5 rounded-full text-[11px] sm:text-xs md:text-sm font-bold shadow-lg">
-            ⚡ FULL-STACK WEB & APPS
+            💳 FINTECH &amp; 🏭 INDUSTRIALTECH
           </span>
           <span className="bg-black/85 backdrop-blur-md border border-white/20 text-cyan-300 px-3.5 py-1.5 rounded-full text-[11px] sm:text-xs md:text-sm font-bold shadow-lg">
-            🛡️ CLOUD & CYBERSECURITY
+            🏙️ SMART CITIES &amp; 🚚 SUPPLY CHAIN
           </span>
           <span className="bg-black/85 backdrop-blur-md border border-white/20 text-[#ffb0c4] px-3.5 py-1.5 rounded-full text-[11px] sm:text-xs md:text-sm font-bold shadow-lg">
-            ⛓️ WEB3 & OPEN INNOVATION
+            🚀 OPEN INNOVATION • FRONTIER TECH
           </span>
         </div>
 
         {/* Bottom Tagline */}
         <p className="text-neutral-300 text-[10px] sm:text-xs font-mono uppercase tracking-widest mt-4 drop-shadow-md">
-          ★ EXPERT MENTORSHIP • OFFLINE – ON CAMPUS ARENA
+          ★ 7 INNOVATION TRACKS • 4 MANDATORY FEATURE DROPS • OFFLINE ON CAMPUS
         </p>
       </div>
     </section>

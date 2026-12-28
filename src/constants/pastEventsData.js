@@ -299,10 +299,10 @@ export const PAST_EVENTS = [
   },
   {
     id: "rocketride-buildathon",
-    code: "ROCKETRIDE",
+    code: "HWM 3.0",
     folderName: "RocketRide Buildathon",
-    edition: "EDITION 06 • BUILDATHON",
-    title: "ROCKETRIDE BUILDATHON – MUMBAI EDITION",
+    edition: "EDITION 03 • HWM 3.0",
+    title: "HACKWITHMUMBAI 3.0: ROCKETRIDE BUILDATHON",
     subtitle: "AI Trends, Rapid Product Prototyping & Technology Solutions",
     badge: "OFFLINE BUILDATHON",
     date: "AUG 29, 2026",

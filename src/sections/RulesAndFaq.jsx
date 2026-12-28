@@ -20,7 +20,7 @@ const BUBBLE_LAYOUT = [
     rotate: [-2.5, 1.8, -2.5],
     duration: 5.2,
     delay: 0,
-    shortLabel: "PRIZE POOL?",
+    shortLabel: "PRIZE BREAKDOWN?",
   },
   {
     desktopPos: "top-[2%] left-[19%]",
@@ -31,7 +31,7 @@ const BUBBLE_LAYOUT = [
     rotate: [1.8, -2.2, 1.8],
     duration: 5.8,
     delay: 0.4,
-    shortLabel: "TRACKS & OPEN INNOVATION?",
+    shortLabel: "7 TRACKS?",
   },
   {
     desktopPos: "top-[2%] right-[19%]",
@@ -42,7 +42,7 @@ const BUBBLE_LAYOUT = [
     rotate: [2.2, -1.5, 2.2],
     duration: 4.9,
     delay: 0.7,
-    shortLabel: "FEE & DATES?",
+    shortLabel: "FEE & NO SHORTLIST?",
   },
   {
     desktopPos: "top-[42%] left-[1.5%]",
@@ -53,7 +53,7 @@ const BUBBLE_LAYOUT = [
     rotate: [-1.8, 2.4, -1.8],
     duration: 5.5,
     delay: 0.25,
-    shortLabel: "OFFLINE OR ONLINE?",
+    shortLabel: "4 FEATURE DROPS?",
   },
   {
     desktopPos: "top-[15%] right-[2%]",
@@ -75,7 +75,7 @@ const BUBBLE_LAYOUT = [
     rotate: [-2.1, 2.0, -2.1],
     duration: 5.4,
     delay: 0.85,
-    shortLabel: "TEAM & RULES?",
+    shortLabel: "FOOD & STAY?",
   },
   {
     desktopPos: "bottom-[6%] right-[6%]",
@@ -86,7 +86,7 @@ const BUBBLE_LAYOUT = [
     rotate: [1.6, -2.5, 1.6],
     duration: 5.9,
     delay: 0.15,
-    shortLabel: "SUBMISSIONS & JUDGING?",
+    shortLabel: "RULES & AI POLICY?",
   },
 ];
 

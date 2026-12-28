@@ -112,7 +112,7 @@ const RulebookAndProblems = () => {
 
             <div className="absolute top-0 right-0 bg-[#ffd23f] text-black text-[11px] font-black uppercase px-3 py-1 border-b-2 border-l-2 border-black tracking-wider flex items-center gap-1 transition-transform duration-300 group-hover:-translate-x-0.5 group-hover:translate-y-0.5">
               <Lock className="w-3 h-3 text-black" />
-              LOCKED & EMBARGOED
+              7 TRACKS LIVE • 4 DROPS
             </div>
 
             <div className="relative z-10">
@@ -121,24 +121,23 @@ const RulebookAndProblems = () => {
               </div>
 
               <h3 className="font-round-bold text-2xl md:text-3xl font-black uppercase text-white leading-tight mb-2 transition-colors duration-300 group-hover:text-[#ffd23f]">
-                DOMAIN PROBLEM STATEMENTS
+                7 TRACKS &amp; 4 FEATURE DROPS
               </h3>
               
               <p className="text-xs md:text-sm text-gray-300 mb-6 leading-relaxed">
-                HackWithMumbai 4.0 follows an Open Innovation approach. Official tracks and problem statements will be released before the registration deadline (15 February 2027) through official channels.
+                All <strong className="text-white">7 Build for Bharat innovation tracks</strong> (AgriTech, HealthTech, FinTech, IndustrialTech, Smart Cities, Supply Chain &amp; Open Innovation) are live in the Domains section. Your <strong className="text-[#ffd23f]">4 mandatory Feature Drops</strong> unlock live at Hours 6, 12, 18 &amp; 24!
               </p>
             </div>
 
             <div className="relative z-10">
-              <button
-                disabled
-                className="w-full comic-box-sm bg-neutral-800/80 text-neutral-400 py-3 px-4 text-xs md:text-sm font-round-bold font-black uppercase tracking-wider flex items-center justify-center gap-2 cursor-not-allowed border-2 border-neutral-700 select-none transition-all duration-300 group-hover:border-[#ffd23f]/45 group-hover:text-neutral-200 group-hover:bg-neutral-800/95"
+              <a
+                href="#domains"
+                className="w-full comic-box-sm bg-[#ffd23f] hover:bg-white text-black py-3 px-4 text-xs md:text-sm font-round-bold font-black uppercase tracking-wider flex items-center justify-center gap-2 border-2 border-black shadow-[3px_3px_0px_#000] transition-all duration-200 hover:-translate-y-0.5"
               >
-                <Lock className="w-4 h-4 text-neutral-400 transition-colors duration-300 group-hover:text-[#ffd23f]" />
-                <span>PROBLEM STATEMENTS LOCKED (DROPS AT KICKOFF)</span>
-              </button>
-              <div className="text-[11px] text-center text-neutral-400 mt-2 font-medium transition-colors duration-300 group-hover:text-neutral-200">
-                ★ Register your squad on Unstop to receive instant problem statement notification.
+                <span>EXPLORE ALL 7 TRACKS &amp; FOCUS AREAS →</span>
+              </a>
+              <div className="text-[11px] text-center text-neutral-300 mt-2 font-medium">
+                ★ No preliminary elimination round • No tech stack restrictions.
               </div>
             </div>
           </div>

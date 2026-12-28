@@ -8,7 +8,7 @@ const RegisterModal = ({ isOpen, onClose }) => {
     email: "",
     phone: "",
     college: "",
-    track: "AI / ML & Agentic Systems",
+    track: "AgriTech: Precision Farming and Rural Resilience",
     github: "",
     teamName: "",
     teamSize: "4",
@@ -130,7 +130,7 @@ const RegisterModal = ({ isOpen, onClose }) => {
               <div className="bg-[#1b1926] border border-pink/30 p-3 rounded-lg flex items-start gap-3 text-xs md:text-sm text-gray-300">
                 <Sparkles className="w-5 h-5 text-yellow shrink-0 mt-0.5" />
                 <span>
-                  <strong>BVUDET, Navi Mumbai • Offline – On Campus:</strong> ₹2,000 per team (non-refundable, 2–4 members). Includes accommodation, food &amp; refreshments, goodies &amp; merchandise, participation certificates, workspace access, mentorship, and eligibility for the <strong>₹1,50,000 Total Cash Prize Pool</strong>.
+                  <strong>BVUDET, Navi Mumbai • Offline – On Campus:</strong> ₹2,000 per team of 4 (non-refundable, 2–4 members). Includes 8 meals, free 1-night outstation stay before event, goodies, AI credits, .xyz domains, certificates, mentorship, and eligibility for <strong>₹1,50,000 across 6 cash awards</strong>.
                 </span>
               </div>
 
@@ -240,7 +240,7 @@ const RegisterModal = ({ isOpen, onClose }) => {
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
                   <div>
                     <label className="block text-xs font-bold text-gray-300 mb-1">
-                      Chosen Domain (Any Domain Permitted) *
+                      Chosen Innovation Track (1 of 7) *
                     </label>
                     <select
                       name="track"
@@ -248,12 +248,11 @@ const RegisterModal = ({ isOpen, onClose }) => {
                       onChange={handleInputChange}
                       className="w-full bg-[#181622] border-2 border-neutral-700 focus:border-pink rounded-md px-3 py-2.5 text-sm text-white outline-none"
                     >
-                      <option value="AI / ML & Agentic Systems">Domain 01: AI/ML & Agentic Systems</option>
-                      <option value="Web & Full-Stack Apps">Domain 02: Web & Full-Stack Apps</option>
-                      <option value="Mobile & Cross-Platform">Domain 03: Mobile & Cross-Platform</option>
-                      <option value="Cloud Infra & Cybersecurity">Domain 04: Cloud Infra & Cybersecurity</option>
-                      <option value="Web3 & Blockchain">Domain 05: Web3 & Blockchain</option>
-                      <option value="Open Innovation / Any Domain">Domain 06: Open Innovation / Any Domain</option>
+                      {HACKATHON_DETAILS.domains.map((track) => (
+                        <option key={track.id} value={track.title}>
+                          {track.number}: {track.title}
+                        </option>
+                      ))}
                     </select>
                   </div>
 
