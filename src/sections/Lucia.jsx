@@ -32,10 +32,10 @@ const Lucia = () => {
       <section ref={sectionRef} className="lucia-life">
       <div className="flex flex-col gap-5 items-end img-box w-full lg:w-1/2 lg:ps-10 mt-4 lg:mt-96 z-10">
         <div className="lucia-1">
-          <img src="/images/lucia-1.webp" alt="HackWithMumbai 4.0 squad leader building prototypes at BVUDET Navi Mumbai" />
+          <img src="/images/lucia-bvudet-1.jpg" alt="BVUDET Navi Mumbai presenter on GTA VI inspired stage" />
         </div>
         <div className="lucia-3">
-          <img src="/images/lucia-3.webp" alt="Student hackathon team collaborating across disciplines" />
+          <img src="/images/lucia-bvudet-2.jpg" alt="BVUDET Navi Mumbai speaker addressing hackathon participants" />
         </div>
       </div>
 
@@ -89,7 +89,7 @@ const Lucia = () => {
         </div>
 
         <div ref={finalPhotoBoxRef} className="lucia-2 overflow-hidden">
-          <img ref={finalPhotoImgRef} src="/images/lucia-2.webp" alt="HackWithMumbai 4.0 student engineering squad coding" />
+          <img ref={finalPhotoImgRef} src="/images/lucia-bvudet-3.jpg" alt="BVUDET Navi Mumbai organiser speaking at GTA VI podium" />
         </div>
 
         <p className="max-w-xl lg:ps-32 ps-0 sm:ps-4 mt-6 text-sm text-gray-300">
@@ -102,8 +102,8 @@ const Lucia = () => {
         sectionRef={sectionRef}
         photoBoxRef={finalPhotoBoxRef}
         photoImgRef={finalPhotoImgRef}
-        imageSrc="/images/lucia-2.webp"
-        imageAlt="HackWithMumbai 4.0 student engineering squad coding"
+        imageSrc="/images/lucia-bvudet-3.jpg"
+        imageAlt="BVUDET Navi Mumbai organiser speaking at GTA VI podium"
         nextSectionSelector="#timeline"
       />
     </>

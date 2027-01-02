@@ -332,7 +332,7 @@ export const SyndicateZoomStage = ({
             src={imageSrc}
             alt={imageAlt}
             className="w-full h-full object-cover will-change-transform"
-            style={{ objectPosition: "50% 50%" }}
+            style={{ objectPosition: "50% 45%" }}
           />
         </div>
         <div

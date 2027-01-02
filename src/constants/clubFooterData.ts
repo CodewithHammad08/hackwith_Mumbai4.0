@@ -9,7 +9,7 @@ export interface OrganizerProfile {
   department: string;
   tenure: string;
   initials: string;
-  image: string;
+  image?: string;
   imagePosition?: string;
   imageScale?: number;
   bio: string;
@@ -27,7 +27,7 @@ export interface QuickNavItem {
 }
 
 /**
- * 2026–27 Core Leadership & Technical Wing (HWI BVUDET-NM Chapter)
+ * 2026–27 Core Leadership (HWI BVUDET-NM Chapter)
  * Sourced directly from the official chapter roster (https://hwi-murex.vercel.app/team).
  */
 export const ORGANIZER_DIRECTORY: OrganizerProfile[] = [
@@ -40,9 +40,6 @@ export const ORGANIZER_DIRECTORY: OrganizerProfile[] = [
     department: "Chapter Leadership",
     tenure: "2026–27",
     initials: "KS",
-    image: "/images/organizers/krishnakant-sharma.png",
-    imagePosition: "50% 15%",
-    imageScale: 1.32,
     bio: "Spearheads chapter vision, national partnerships, and overall community growth at BVUDET-NM.",
     accentColor: "#e63946",
     phone: "+91 8928113705",
@@ -59,50 +56,11 @@ export const ORGANIZER_DIRECTORY: OrganizerProfile[] = [
     department: "Chapter Leadership",
     tenure: "2026–27",
     initials: "VC",
-    image: "/images/organizers/vanshika-chandra.png",
-    imagePosition: "49% 14%",
-    imageScale: 1.44,
     bio: "Oversees internal chapter execution, student initiatives, and strategic ecosystem alliances.",
     accentColor: "#ff3d8b",
     phone: "+91 8369791164",
     primaryContactLabel: "Chat",
     primaryContactUrl: "https://wa.me/918369791164",
-  },
-  {
-    id: "arham-khan",
-    code: "TECH 001",
-    accreditedLabel: "HWI ACCREDITED",
-    name: "Arham Khan",
-    role: "Technical Head",
-    department: "Technical Team",
-    tenure: "2026–27",
-    initials: "AK",
-    image: "/images/organizers/arham-khan.png",
-    imagePosition: "47% 32%",
-    imageScale: 1,
-    bio: "Leads platform engineering, hackathon infrastructure, and chapter technical curriculum.",
-    accentColor: "#05d9e8",
-    phone: "+91 7016861554",
-    primaryContactLabel: "Chat",
-    primaryContactUrl: "https://wa.me/917016861554",
-  },
-  {
-    id: "aaryan-patil",
-    code: "TECH 002",
-    accreditedLabel: "HWI ACCREDITED",
-    name: "Aaryan Patil",
-    role: "Technical Co-Head",
-    department: "Technical Team",
-    tenure: "2026–27",
-    initials: "AP",
-    image: "/images/organizers/aaryan-patil.png",
-    imagePosition: "50% 24%",
-    imageScale: 1.06,
-    bio: "Co-leads open-source projects, developer workshops, and hands-on technical sessions.",
-    accentColor: "#fff9cb",
-    phone: "+91 9082571549",
-    primaryContactLabel: "Chat",
-    primaryContactUrl: "https://wa.me/919082571549",
   },
 ];
 

@@ -73,7 +73,7 @@ export const ClubFooter: React.FC<ClubFooterProps> = ({ onOpenRegister }) => {
       />
 
       {/* ─────────────────────────────────────────────────────────────
-          1. ORGANIZER DIRECTORY — 2026–27 CORE LEADERSHIP & TECH WING
+          1. ORGANIZER DIRECTORY — 2026–27 CORE LEADERSHIP
       ───────────────────────────────────────────────────────────── */}
       <section
         id="organizers"
@@ -99,8 +99,8 @@ export const ClubFooter: React.FC<ClubFooterProps> = ({ onOpenRegister }) => {
               MEET THE <span className="g">CORE</span>
             </h2>
             <p className="font-inter text-xs sm:text-sm text-zinc-400 mt-2 max-w-xl leading-relaxed">
-              The 2026–27 President, Vice-President, and Technical Wing leads
-              architecting HackWithIndia BVUDET-NM and powering Hack With Mumbai 4.0.
+              The 2026–27 President and Vice-President leading HackWithIndia
+              BVUDET-NM and powering Hack With Mumbai 4.0.
             </p>
           </div>
 
@@ -116,8 +116,8 @@ export const ClubFooter: React.FC<ClubFooterProps> = ({ onOpenRegister }) => {
           </a>
         </motion.div>
 
-        {/* 4-Card Organizer Grid */}
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+        {/* 2-Card Organizer Grid */}
+        <div className="grid grid-cols-1 sm:grid-cols-2 gap-5 sm:gap-6 max-w-4xl mx-auto">
           {ORGANIZER_DIRECTORY.map((organizer, idx) => (
             <OrganizerCard key={organizer.id} organizer={organizer} index={idx} />
           ))}

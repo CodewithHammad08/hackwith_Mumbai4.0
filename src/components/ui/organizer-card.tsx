@@ -1,4 +1,4 @@
-import React, { useState } from "react";
+import React from "react";
 import { motion } from "framer-motion";
 import { ArrowUpRight, MessageCircle, Phone, ShieldCheck } from "lucide-react";
 import type { OrganizerProfile } from "../../constants/clubFooterData";
@@ -12,7 +12,6 @@ export const OrganizerCard: React.FC<OrganizerCardProps> = ({
   organizer,
   index = 0,
 }) => {
-  const [imgError, setImgError] = useState(false);
   const telHref = organizer.phone
     ? `tel:${organizer.phone.replace(/\s+/g, "")}`
     : undefined;
@@ -85,48 +84,15 @@ export const OrganizerCard: React.FC<OrganizerCardProps> = ({
         </span>
       </div>
 
-      {/* Centered Portrait / Avatar + Identity */}
-      <div className="relative z-10 flex flex-col items-center text-center pt-6 pb-4">
-        <div className="relative mb-4">
-          {/* Outer Neon Halo */}
-          <div
-            className="absolute -inset-1 rounded-full opacity-35 group-hover:opacity-90 blur-sm transition-opacity duration-300"
-            style={{
-              background: `linear-gradient(135deg, ${organizer.accentColor}, #fff9cb55)`,
-            }}
-            aria-hidden="true"
-          />
-          <div className="relative w-24 h-24 sm:w-28 sm:h-28 rounded-full overflow-hidden border-2 border-white/20 group-hover:border-[var(--org-accent)] bg-[#141222] flex items-center justify-center transition-colors duration-300">
-            {!imgError && organizer.image ? (
-              <div className="w-full h-full transition-transform duration-500 ease-out group-hover:scale-110">
-                <img
-                  src={organizer.image}
-                  alt={`${organizer.name} — ${organizer.role}`}
-                  loading="lazy"
-                  decoding="async"
-                  onError={() => setImgError(true)}
-                  style={{
-                    objectPosition: organizer.imagePosition || "50% 22%",
-                    transform: `scale(${organizer.imageScale ?? 1})`,
-                    transformOrigin: organizer.imagePosition || "50% 22%",
-                  }}
-                  className="w-full h-full object-cover"
-                />
-              </div>
-            ) : (
-              <span className="font-anton text-2xl sm:text-3xl tracking-wider text-zinc-200 select-none">
-                {organizer.initials}
-              </span>
-            )}
-          </div>
-          {/* Tenure Pill */}
-          <span className="absolute -bottom-1.5 left-1/2 -translate-x-1/2 px-2 py-0.5 rounded-full bg-[#131120] border border-white/15 font-mono text-[9px] font-bold tracking-widest text-[#fff9cb] whitespace-nowrap">
-            {organizer.tenure}
-          </span>
-        </div>
+      {/* Text-Only Organizer Identity & Details */}
+      <div className="relative z-10 flex flex-col items-center text-center pt-5 pb-5">
+        {/* Tenure Pill */}
+        <span className="px-2.5 py-0.5 rounded-full bg-[#131120] border border-white/15 font-mono text-[10px] font-bold tracking-widest text-[#fff9cb] whitespace-nowrap mb-3">
+          {organizer.tenure}
+        </span>
 
         {/* Name */}
-        <h3 className="font-anton text-xl sm:text-2xl tracking-wide uppercase text-white group-hover:text-[#fff9cb] transition-colors leading-tight mt-1">
+        <h3 className="font-anton text-xl sm:text-2xl tracking-wide uppercase text-white group-hover:text-[#fff9cb] transition-colors leading-tight">
           {organizer.name}
         </h3>
 
