@@ -1,7 +1,7 @@
 import { useState, useEffect, useRef } from "react";
 import { HACKATHON_DETAILS } from "../constants/hackathonData";
 
-const HackVerseHero = ({ onOpenRegister }) => {
+const HackVerseHero = ({ onOpenRegister, onOpenSponsors }) => {
   const sectionRef = useRef(null);
   const videoRef = useRef(null);
 
@@ -158,8 +158,14 @@ const HackVerseHero = ({ onOpenRegister }) => {
               </a>
 
               <a
-                href="mailto:hackwithindia.bvdu@gmail.com?subject=Sponsorship%20Inquiry%20-%20Hack%20With%20Mumbai%204.0"
-                aria-label="Sponsor Hack With Mumbai 4.0 via HackWithIndia BVDU email"
+                href="/sponsors"
+                onClick={(e) => {
+                  if (onOpenSponsors) {
+                    e.preventDefault();
+                    onOpenSponsors();
+                  }
+                }}
+                aria-label="Open Hack With Mumbai 4.0 Sponsors Page"
                 className="inline-flex items-center justify-center min-h-[44px] bg-black/65 hover:bg-black/90 text-[#f6efe2] px-5 sm:px-7 py-3 border-3 border-[#1a1612] rounded-md font-inter font-bold text-xs sm:text-sm tracking-[0.08em] uppercase shadow-[4px_4px_0px_#ff3d8b] hover:shadow-[6px_6px_0px_#ff3d8b] hover:-translate-x-0.5 hover:-translate-y-0.5 transition-all cursor-pointer select-none"
               >
                 SPONSOR US?

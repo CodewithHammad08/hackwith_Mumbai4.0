@@ -1,10 +1,10 @@
 import { useRef } from "react";
 import gsap from "gsap";
 import { useGSAP } from "@gsap/react";
-import { Sparkles, Award, Mail, FileText } from "lucide-react";
+import { Sparkles, Award, Mail, FileText, ArrowUpRight } from "lucide-react";
 import { HACKATHON_DETAILS } from "../constants/hackathonData";
 
-const PastSponsors = () => {
+const PastSponsors = ({ onOpenSponsors }) => {
   const sectionRef = useRef(null);
   const gridRef = useRef(null);
 
@@ -127,13 +127,27 @@ const PastSponsors = () => {
             </p>
           </div>
 
-          <div className="flex flex-col sm:flex-row items-center gap-3 shrink-0 w-full md:w-auto">
+          <div className="flex flex-col sm:flex-row items-center gap-3 shrink-0 w-full md:w-auto flex-wrap">
             <a
-              href="mailto:hackwithindia.bvdu@gmail.com?subject=Sponsorship%20Inquiry%20-%20Hack%20With%20Mumbai%204.0"
+              href="/sponsors"
+              onClick={(e) => {
+                if (onOpenSponsors) {
+                  e.preventDefault();
+                  onOpenSponsors();
+                }
+              }}
               className="w-full sm:w-auto comic-box-sm bg-[#ffd23f] hover:bg-white text-black px-5 py-3 rounded-lg font-round-bold text-xs sm:text-sm font-black uppercase tracking-wider inline-flex items-center justify-center gap-2 cursor-pointer transition-transform hover:-translate-y-0.5 shadow-[4px_4px_0px_#e63946]"
             >
+              <span>SPONSOR PORTAL</span>
+              <ArrowUpRight className="w-4 h-4 shrink-0" />
+            </a>
+
+            <a
+              href="mailto:hackwithindia.bvdu@gmail.com?subject=Sponsorship%20Inquiry%20-%20Hack%20With%20Mumbai%204.0"
+              className="w-full sm:w-auto px-4 py-3 rounded-lg bg-[#e63946] hover:bg-[#d62839] text-white border border-black font-round-bold text-xs sm:text-sm font-black uppercase tracking-wider inline-flex items-center justify-center gap-2 cursor-pointer transition-colors"
+            >
               <Mail className="w-4 h-4 shrink-0" />
-              <span>SPONSOR US</span>
+              <span>EMAIL US</span>
             </a>
 
             <a
@@ -143,7 +157,7 @@ const PastSponsors = () => {
               className="w-full sm:w-auto px-4 py-3 rounded-lg bg-white/[0.06] hover:bg-white/[0.14] text-white border border-white/20 font-inter text-xs font-bold uppercase tracking-wider inline-flex items-center justify-center gap-2 transition-colors"
             >
               <FileText className="w-4 h-4 text-[#ffb0c4] shrink-0" />
-              <span>SPONSOR DECK</span>
+              <span>DECK</span>
             </a>
           </div>
         </div>

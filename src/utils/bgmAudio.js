@@ -1,10 +1,10 @@
 /**
- * Singleton background soundtrack controller for "Welcome To Los Santos".
+ * Singleton background soundtrack controller for "Flower In A Hurricane" (GTA VI).
  * Reuses the early-preloaded #hwi-bgm element in index.html so audio starts
  * buffering before JS executes, eliminates async autoplay race conditions, and
- * unmutes/starts reliably on page load or first browser gesture.
+ * unmutes/starts cleanly synced from the intro or first browser gesture.
  */
-const BGM_SRC = "/audio/welcome-to-los-santos.mp3";
+const BGM_SRC = "/audio/flower-in-a-hurricane.mp3";
 const INTRO_VOLUME = 0.28;
 const ARENA_VOLUME = 0.42;
 
@@ -16,6 +16,7 @@ class BgmAudioManager {
     this.awaitingGesture = false;
     this.initialized = false;
     this.hasUserGesture = false;
+    this.hasEverBeenAudible = false;
     this.introMode = true;
     this.targetVolume = INTRO_VOLUME;
     this.fadeRaf = null;
@@ -47,6 +48,7 @@ class BgmAudioManager {
     const audible = Boolean(this.audio && !this.audio.paused && !this.audio.muted);
     this.isPlaying = audible;
     if (audible) {
+      this.hasEverBeenAudible = true;
       this.awaitingGesture = false;
       this._removeGestureListeners();
     }
@@ -140,6 +142,13 @@ class BgmAudioManager {
     if (!audio) return;
 
     const myId = ++this._attemptId;
+    if (!this.hasEverBeenAudible) {
+      try {
+        audio.currentTime = 0;
+      } catch {
+        // Ignore currentTime reset before metadata loads
+      }
+    }
     audio.muted = false;
     audio.volume = this.targetVolume;
 

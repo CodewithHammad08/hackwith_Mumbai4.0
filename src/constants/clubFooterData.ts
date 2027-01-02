@@ -73,6 +73,7 @@ export const CLUB_QUICK_NAV: QuickNavItem[] = [
   { label: "Previous Editions", href: "#past-events", sector: "06" },
   { label: "Rules & FAQ", href: "#rules", sector: "07" },
   { label: "Core Command", href: "#organizers", sector: "08" },
+  { label: "Sponsors & Partners", href: "/sponsors", sector: "09" },
 ];
 
 export const CLUB_FOOTER_DATA = {

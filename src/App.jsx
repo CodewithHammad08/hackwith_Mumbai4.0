@@ -24,16 +24,34 @@ import Final from './sections/Final';
 import Outro from './sections/Outro';
 import ComingSoonPopup from './components/ComingSoonPopup';
 import GtaIntroScreen from './components/GtaIntroScreen';
+import SponsorsPage from './pages/SponsorsPage';
 import { HACKATHON_DETAILS } from './constants/hackathonData';
 import { bgmAudio } from './utils/bgmAudio';
 
 gsap.registerPlugin(ScrollTrigger);
 
+const normalizeRoutePath = (path) => {
+  if (!path) return '/';
+  const cleaned = path.replace(/\/+$/, '') || '/';
+  return cleaned.toLowerCase();
+};
+
+const isSponsorsPath = (path) => {
+  const norm = normalizeRoutePath(path);
+  return norm === '/sponsors' || norm === '/sponsor';
+};
+
 const App = () => {
   const [popupOpen, setPopupOpen] = useState(false);
   const [selectedTier, setSelectedTier] = useState('team');
-  const isIntroRoute = typeof window !== 'undefined' && window.location.pathname === '/intro';
-  const [showIntro, setShowIntro] = useState(true);
+  const [currentPath, setCurrentPath] = useState(() =>
+    typeof window !== 'undefined' ? window.location.pathname : '/'
+  );
+  const isIntroRoute = normalizeRoutePath(currentPath) === '/intro';
+  const isSponsorsRoute = isSponsorsPath(currentPath);
+  const [showIntro, setShowIntro] = useState(() => !isSponsorsPath(
+    typeof window !== 'undefined' ? window.location.pathname : '/'
+  ));
   const lenisRef = useRef(null);
 
   useEffect(() => {
@@ -41,6 +59,29 @@ const App = () => {
   }, []);
 
   useEffect(() => {
+    if (typeof window === 'undefined') return;
+    const onPopState = () => {
+      const nextPath = window.location.pathname;
+      setCurrentPath(nextPath);
+      if (isSponsorsPath(nextPath)) {
+        setShowIntro(false);
+      }
+    };
+    window.addEventListener('popstate', onPopState);
+    return () => window.removeEventListener('popstate', onPopState);
+  }, []);
+
+  useEffect(() => {
+    if (isSponsorsRoute) {
+      if (lenisRef.current) {
+        lenisRef.current.stop();
+        lenisRef.current.destroy();
+        lenisRef.current = null;
+        delete window.lenis;
+      }
+      return;
+    }
+
     ScrollTrigger.config({ ignoreMobileResize: true });
 
     const lenis = new Lenis({
@@ -104,10 +145,11 @@ const App = () => {
       gsap.ticker.remove(updateLenis);
       lenis.destroy();
     };
-  }, []);
+  }, [isSponsorsRoute]);
 
   // Pause background page scroll while intro screen or popup is open
   useEffect(() => {
+    if (isSponsorsRoute) return;
     if (lenisRef.current) {
       if (popupOpen || showIntro) {
         lenisRef.current.stop();
@@ -119,7 +161,34 @@ const App = () => {
         });
       }
     }
-  }, [popupOpen, showIntro]);
+  }, [popupOpen, showIntro, isSponsorsRoute]);
+
+  const navigateToRoute = (targetPath) => {
+    if (typeof window === 'undefined') return;
+    if (normalizeRoutePath(window.location.pathname) !== normalizeRoutePath(targetPath)) {
+      window.history.pushState({}, '', targetPath);
+    }
+    setCurrentPath(targetPath);
+    setShowIntro(false);
+    setPopupOpen(false);
+    document.body.style.position = '';
+    document.body.style.top = '';
+    document.body.style.left = '';
+    document.body.style.right = '';
+    document.body.style.width = '';
+    document.body.style.height = '';
+    document.body.style.overflow = '';
+    document.body.style.overscrollBehavior = '';
+    window.scrollTo(0, 0);
+  };
+
+  const handleOpenSponsors = () => {
+    navigateToRoute('/sponsors');
+  };
+
+  const handleBackToHome = () => {
+    navigateToRoute('/');
+  };
 
   const handleIntroComplete = () => {
     if (isIntroRoute && typeof window !== 'undefined') {
@@ -144,19 +213,23 @@ const App = () => {
 
   const handleClosePopup = () => setPopupOpen(false);
 
+  if (isSponsorsRoute) {
+    return <SponsorsPage onBackToHome={handleBackToHome} />;
+  }
+
   return (
     <main className="relative selection:bg-pink selection:text-black">
       {showIntro && (
         <GtaIntroScreen onComplete={handleIntroComplete} stayOpen={isIntroRoute} />
       )}
 
-      <NavBar onOpenRegister={handleOpenRegister} />
+      <NavBar onOpenRegister={handleOpenRegister} onOpenSponsors={handleOpenSponsors} />
 
       {/* 1. Scroll-driven GTA text-cutout animation */}
       <Hero onOpenRegister={handleOpenRegister} />
 
       {/* 2. HackVerse Hero directly after scroll-driven GTA animation */}
-      <HackVerseHero onOpenRegister={handleOpenRegister} />
+      <HackVerseHero onOpenRegister={handleOpenRegister} onOpenSponsors={handleOpenSponsors} />
 
       {/* 3. Marquee ticker */}
       <Marquee />
@@ -208,7 +281,7 @@ const App = () => {
       <PreviousEvents onOpenRegister={handleOpenRegister} />
 
       {/* 14. Past Sponsors */}
-      <PastSponsors />
+      <PastSponsors onOpenSponsors={handleOpenSponsors} />
 
       {/* 15. Rules & FAQ */}
       <RulesAndFaq onOpenRegister={handleOpenRegister} />
@@ -217,7 +290,7 @@ const App = () => {
       <Final />
 
       {/* 16. Outro */}
-      <Outro onOpenRegister={handleOpenRegister} />
+      <Outro onOpenRegister={handleOpenRegister} onOpenSponsors={handleOpenSponsors} />
 
       {/* Registration popup modal */}
       <ComingSoonPopup 

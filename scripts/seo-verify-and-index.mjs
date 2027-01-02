@@ -162,7 +162,7 @@ if (sitemapXml) {
       continue;
     }
     const rawPath = decodeURIComponent(url.slice(CANONICAL_ORIGIN.length));
-    if (rawPath === '/' || rawPath === '/intro') continue;
+    if (rawPath === '/' || rawPath === '/intro' || rawPath === '/sponsors') continue;
     const localFile = path.join(publicDir, rawPath.replace(/^\//, ''));
     if (!fs.existsSync(localFile)) {
       errors.push(`sitemap.xml points to missing public file: ${rawPath}`);

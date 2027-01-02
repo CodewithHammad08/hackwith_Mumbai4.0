@@ -1,7 +1,12 @@
 import { ClubFooter } from "../components/ui/club-footer";
 
-const Outro = ({ onOpenRegister }) => {
-  return <ClubFooter onOpenRegister={onOpenRegister} />;
+const Outro = ({ onOpenRegister, onOpenSponsors }) => {
+  return (
+    <ClubFooter
+      onOpenRegister={onOpenRegister}
+      onOpenSponsors={onOpenSponsors}
+    />
+  );
 };
 
 export default Outro;

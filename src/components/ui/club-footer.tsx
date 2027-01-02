@@ -23,13 +23,24 @@ import { OrganizerCard } from "./organizer-card";
 
 export interface ClubFooterProps {
   onOpenRegister?: (tier?: string) => void;
+  onOpenSponsors?: () => void;
 }
 
-export const ClubFooter: React.FC<ClubFooterProps> = ({ onOpenRegister }) => {
+export const ClubFooter: React.FC<ClubFooterProps> = ({
+  onOpenRegister,
+  onOpenSponsors,
+}) => {
   const handleSmoothNav = (
     e: React.MouseEvent<HTMLAnchorElement>,
     href: string
   ) => {
+    if (href === "/sponsors" || href === "/sponsor") {
+      if (onOpenSponsors) {
+        e.preventDefault();
+        onOpenSponsors();
+      }
+      return;
+    }
     if (!href.startsWith("#")) return;
     const targetEl = document.querySelector(href);
     if (!targetEl) return;

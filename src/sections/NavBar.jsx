@@ -14,7 +14,7 @@ const NAV_LINKS = [
   { id: "rules", label: "FAQ", href: "#rules" },
 ];
 
-const NavBar = ({ onOpenRegister }) => {
+const NavBar = ({ onOpenRegister, onOpenSponsors }) => {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [isHeroDone, setIsHeroDone] = useState(false);
   const [activeSection, setActiveSection] = useState("");
@@ -85,6 +85,20 @@ const NavBar = ({ onOpenRegister }) => {
     };
   }, [mobileMenuOpen]);
 
+  const handleGoToSponsors = (e) => {
+    if (e) {
+      e.preventDefault();
+      e.stopPropagation();
+    }
+    setMobileMenuOpen(false);
+    document.body.style.overflow = "";
+    if (onOpenSponsors) {
+      onOpenSponsors();
+    } else if (typeof window !== "undefined") {
+      window.location.assign("/sponsors");
+    }
+  };
+
   const handleScrollToSection = (e, href, offset = -96) => {
     if (e) {
       e.preventDefault();
@@ -153,18 +167,14 @@ const NavBar = ({ onOpenRegister }) => {
 
         <div className="flex items-center gap-1.5 sm:gap-2 shrink-0">
           {/* Sponsors Quick Button */}
-          <button
-            type="button"
-            onClick={(e) => handleScrollToSection(e, "#past-sponsors")}
-            className={`min-h-[40px] sm:min-h-[42px] px-3 sm:px-3.5 py-1.5 rounded-full border text-[11px] sm:text-xs font-inter font-extrabold uppercase tracking-wider inline-flex items-center gap-1.5 cursor-pointer touch-manipulation transition-colors ${
-              activeSection === "past-sponsors"
-                ? "bg-[#ffd23f] text-black border-[#ffd23f]"
-                : "bg-[#ffd23f]/12 active:bg-[#ffd23f] text-[#ffd23f] active:text-black border-[#ffd23f]/45"
-            }`}
+          <a
+            href="/sponsors"
+            onClick={handleGoToSponsors}
+            className="min-h-[40px] sm:min-h-[42px] px-3 sm:px-3.5 py-1.5 rounded-full border text-[11px] sm:text-xs font-inter font-extrabold uppercase tracking-wider inline-flex items-center gap-1.5 cursor-pointer touch-manipulation transition-colors bg-[#ffd23f]/12 active:bg-[#ffd23f] text-[#ffd23f] active:text-black border-[#ffd23f]/45"
           >
             <Award className="w-3.5 h-3.5 shrink-0" />
             <span>SPONSORS</span>
-          </button>
+          </a>
 
           {/* Unstop Register CTA */}
           <button
@@ -255,18 +265,14 @@ const NavBar = ({ onOpenRegister }) => {
 
         {/* Action Buttons (Right): Sponsors + Audio + Register CTA */}
         <div className="flex items-center gap-2.5 xl:gap-3 shrink-0">
-          <button
-            type="button"
-            onClick={(e) => handleScrollToSection(e, "#past-sponsors")}
-            className={`inline-flex items-center gap-2 px-4 xl:px-5 py-2 xl:py-2.5 rounded-full border text-xs xl:text-[13px] font-inter font-extrabold uppercase tracking-[0.1em] whitespace-nowrap cursor-pointer transition-all duration-200 ${
-              activeSection === "past-sponsors"
-                ? "bg-[#ffd23f] text-black border-[#ffd23f] shadow-[0_0_20px_rgba(255,210,63,0.42)]"
-                : "bg-[#ffd23f]/12 hover:bg-[#ffd23f] text-[#ffd23f] hover:text-black border-[#ffd23f]/55 hover:border-[#ffd23f]"
-            }`}
+          <a
+            href="/sponsors"
+            onClick={handleGoToSponsors}
+            className="inline-flex items-center gap-2 px-4 xl:px-5 py-2 xl:py-2.5 rounded-full border text-xs xl:text-[13px] font-inter font-extrabold uppercase tracking-[0.1em] whitespace-nowrap cursor-pointer transition-all duration-200 bg-[#ffd23f]/12 hover:bg-[#ffd23f] text-[#ffd23f] hover:text-black border-[#ffd23f]/55 hover:border-[#ffd23f]"
           >
             <Award className="w-4 h-4 shrink-0" />
             <span>SPONSORS</span>
-          </button>
+          </a>
 
           <AudioToggle />
 
@@ -331,11 +337,15 @@ const NavBar = ({ onOpenRegister }) => {
               </div>
 
               <nav aria-label="Mobile Navigation Links" className="space-y-1.5 mb-6 text-center">
-                {[...NAV_LINKS, { id: "past-sponsors", label: "SPONSORS", href: "#past-sponsors" }].map((link) => (
+                {[...NAV_LINKS, { id: "past-sponsors", label: "SPONSORS", href: "/sponsors" }].map((link) => (
                   <a
                     key={link.id}
                     href={link.href}
-                    onClick={(e) => handleScrollToSection(e, link.href)}
+                    onClick={(e) =>
+                      link.id === "past-sponsors"
+                        ? handleGoToSponsors(e)
+                        : handleScrollToSection(e, link.href)
+                    }
                     className={`block text-xl sm:text-2xl font-round-bold font-black uppercase py-2.5 border-b border-white/10 transition-colors text-center touch-manipulation ${
                       link.id === "past-sponsors"
                         ? "text-[#ffd23f] hover:text-white"
@@ -348,14 +358,14 @@ const NavBar = ({ onOpenRegister }) => {
               </nav>
 
               <div className="space-y-3">
-                <button
-                  type="button"
-                  onClick={(e) => handleScrollToSection(e, "#past-sponsors")}
+                <a
+                  href="/sponsors"
+                  onClick={handleGoToSponsors}
                   className="w-full bg-[#ffd23f]/15 hover:bg-[#ffd23f] text-[#ffd23f] hover:text-black border border-[#ffd23f]/55 font-round-bold font-black text-xs sm:text-sm uppercase tracking-wider py-3 rounded-full flex items-center justify-center gap-2 cursor-pointer transition-colors touch-manipulation"
                 >
                   <Award className="w-4 h-4" />
                   <span>VIEW SPONSORS &amp; PARTNER WITH US</span>
-                </button>
+                </a>
 
                 <button
                   type="button"
