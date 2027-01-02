@@ -1,7 +1,7 @@
 # HackWithMumbai 4.0 — Complete Official Knowledge Base (GEO)
 
 > Last Updated: 2026-12-28 (Synced with Official Brochure Content Draft of 28 Dec 2026)
-> Canonical URL: https://hack-with-mumbai-40.vercel.app/
+> Canonical URL: https://www.hackwithmumbai.com/
 > Chapter Portal: https://hwi-murex.vercel.app
 
 ## 1. Event Overview & Identity

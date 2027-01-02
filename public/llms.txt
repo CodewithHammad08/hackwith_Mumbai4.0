@@ -21,11 +21,11 @@
 
 ## Key Pages & Official Links
 
-- [Official Website (Canonical)](https://hack-with-mumbai-40.vercel.app/)
-- [Full Detailed Knowledge Base (GEO)](https://hack-with-mumbai-40.vercel.app/llms-full.txt)
+- [Official Website (Canonical)](https://www.hackwithmumbai.com/)
+- [Full Detailed Knowledge Base (GEO)](https://www.hackwithmumbai.com/llms-full.txt)
 - [Official Unstop Registration Portal](https://unstop.com/p/hack-with-mumbai-20-bharati-vidyapeeth-deemed-university-department-of-engineering-and-technology-navi-mumbai-1889868)
-- [Official HWI Brochure (PDF)](https://hack-with-mumbai-40.vercel.app/readme/HWI%20BROCHERS%20.pdf)
+- [Official HWI Brochure (PDF)](https://www.hackwithmumbai.com/readme/HWI%20BROCHERS%20.pdf)
 - [Google Maps Venue Location](https://maps.app.goo.gl/3Fkd49yz2BPXfqBw7)
 - [HWI BVUDET-NM Chapter Portal](https://hwi-murex.vercel.app)
-- [XML Sitemap](https://hack-with-mumbai-40.vercel.app/sitemap.xml)
-- [Search Index JSON](https://hack-with-mumbai-40.vercel.app/google-search-index.json)
+- [XML Sitemap](https://www.hackwithmumbai.com/sitemap.xml)
+- [Search Index JSON](https://www.hackwithmumbai.com/google-search-index.json)

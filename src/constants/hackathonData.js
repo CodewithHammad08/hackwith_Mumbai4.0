@@ -31,7 +31,7 @@ export const HACKATHON_DETAILS = {
   venueFull:
     "Bharati Vidyapeeth (Deemed to be University), Department of Engineering and Technology, Plot No. KC1, Sector 3, Kharghar, Navi Mumbai – 410210, Maharashtra, India",
   unstopUrl: UNSTOP_REGISTRATION_URL,
-  officialWebsite: "https://hack-with-mumbai-40.vercel.app",
+  officialWebsite: "https://www.hackwithmumbai.com",
   officialInstagram: "@hwi_bvudet_nm",
   targetDate: "2027-02-27T07:00:00+05:30",
   prizePool: "₹1,50,000",
@@ -111,8 +111,8 @@ export const HACKATHON_DETAILS = {
     communication: {
       instagram: "@hwi_bvudet_nm",
       instagramUrl: "https://www.instagram.com/hwi_bvudet_nm/",
-      website: "hack-with-mumbai-40.vercel.app",
-      websiteUrl: "https://hack-with-mumbai-40.vercel.app",
+      website: "www.hackwithmumbai.com",
+      websiteUrl: "https://www.hackwithmumbai.com",
       channels: [
         "Official Unstop Hackathon Page",
         "Official Instagram page (@hwi_bvudet_nm)",

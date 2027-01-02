@@ -6,7 +6,7 @@ const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const rootDir = path.resolve(__dirname, '..');
 const publicDir = path.join(rootDir, 'public');
 const distDir = path.join(rootDir, 'dist');
-const CANONICAL_ORIGIN = 'https://hack-with-mumbai-40.vercel.app';
+const CANONICAL_ORIGIN = 'https://www.hackwithmumbai.com';
 
 const errors = [];
 const warnings = [];
@@ -31,14 +31,14 @@ if (htmlContent) {
     { name: 'meta description', regex: /<meta\s+name=["']description["']\s+content=["'][^"']+["']/i },
     { name: 'meta keywords', regex: /<meta\s+name=["']keywords["']\s+content=["'][^"']+["']/i },
     { name: 'meta robots', regex: /<meta\s+name=["']robots["']\s+content=["'][^"']*index,\s*follow/i },
-    { name: 'canonical link', regex: /<link\s+rel=["']canonical["']\s+href=["']https:\/\/hack-with-mumbai-40\.vercel\.app\/["']/i },
+    { name: 'canonical link', regex: /<link\s+rel=["']canonical["']\s+href=["']https:\/\/www\.hackwithmumbai\.com\/["']/i },
     { name: 'geo.region IN-MH', regex: /<meta\s+name=["']geo\.region["']\s+content=["']IN-MH["']/i },
     { name: 'geo.position', regex: /<meta\s+name=["']geo\.position["']\s+content=["']19\.0305;73\.0590["']/i },
     { name: 'og:url', regex: /<meta\s+property=["']og:url["']/i },
     { name: 'og:image', regex: /<meta\s+property=["']og:image["']/i },
     { name: 'twitter:card', regex: /<meta\s+name=["']twitter:card["']/i },
-    { name: 'llms.txt discovery link', regex: /href=["']https:\/\/hack-with-mumbai-40\.vercel\.app\/llms\.txt["']/i },
-    { name: 'sitemap discovery link', regex: /href=["']https:\/\/hack-with-mumbai-40\.vercel\.app\/sitemap\.xml["']/i },
+    { name: 'llms.txt discovery link', regex: /href=["']https:\/\/www\.hackwithmumbai\.com\/llms\.txt["']/i },
+    { name: 'sitemap discovery link', regex: /href=["']https:\/\/www\.hackwithmumbai\.com\/sitemap\.xml["']/i },
     { name: 'noscript fallback content', regex: /<noscript>[\s\S]*<h1>/i },
   ];
 

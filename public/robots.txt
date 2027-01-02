@@ -1,5 +1,5 @@
 # Hack With Mumbai 4.0 — Official Robots & Search Crawler Policy
-# Canonical URL: https://hack-with-mumbai-40.vercel.app/
+# Canonical URL: https://www.hackwithmumbai.com/
 # Venue: BVUDET, Plot No. KC1, Sector 3, Kharghar, Navi Mumbai – 410210, Maharashtra, India
 
 User-agent: *
@@ -68,4 +68,4 @@ User-agent: DuckAssistBot
 Allow: /
 
 # Sitemap & LLM Index Files
-Sitemap: https://hack-with-mumbai-40.vercel.app/sitemap.xml
+Sitemap: https://www.hackwithmumbai.com/sitemap.xml

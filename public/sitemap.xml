@@ -5,80 +5,80 @@
   xmlns:video="http://www.google.com/schemas/sitemap-video/1.1"
 >
   <url>
-    <loc>https://hack-with-mumbai-40.vercel.app/</loc>
+    <loc>https://www.hackwithmumbai.com/</loc>
     <lastmod>2026-12-29</lastmod>
     <changefreq>daily</changefreq>
     <priority>1.0</priority>
 
     <!-- Primary Brand & Event Visuals for Google Image Search -->
     <image:image>
-      <image:loc>https://hack-with-mumbai-40.vercel.app/images/hwi-og-preview.png</image:loc>
+      <image:loc>https://www.hackwithmumbai.com/images/hwi-link-preview.png</image:loc>
     </image:image>
     <image:image>
-      <image:loc>https://hack-with-mumbai-40.vercel.app/images/hero-bg.webp</image:loc>
+      <image:loc>https://www.hackwithmumbai.com/images/hero-bg.webp</image:loc>
     </image:image>
     <image:image>
-      <image:loc>https://hack-with-mumbai-40.vercel.app/images/hackwithindia-bvudet-logo.png</image:loc>
+      <image:loc>https://www.hackwithmumbai.com/images/hackwithindia-bvudet-logo.png</image:loc>
     </image:image>
     <image:image>
-      <image:loc>https://hack-with-mumbai-40.vercel.app/images/hero-text-cutout.png</image:loc>
+      <image:loc>https://www.hackwithmumbai.com/images/hero-text-cutout.png</image:loc>
     </image:image>
     <image:image>
-      <image:loc>https://hack-with-mumbai-40.vercel.app/images/past-events/hwm-1/title.jpg</image:loc>
+      <image:loc>https://www.hackwithmumbai.com/images/past-events/hwm-1/title.jpg</image:loc>
     </image:image>
     <image:image>
-      <image:loc>https://hack-with-mumbai-40.vercel.app/images/past-events/hwm-2/title.jpg</image:loc>
+      <image:loc>https://www.hackwithmumbai.com/images/past-events/hwm-2/title.jpg</image:loc>
     </image:image>
     <image:image>
-      <image:loc>https://hack-with-mumbai-40.vercel.app/images/past-events/build-it-tour/title.jpg</image:loc>
+      <image:loc>https://www.hackwithmumbai.com/images/past-events/build-it-tour/title.jpg</image:loc>
     </image:image>
     <image:image>
-      <image:loc>https://hack-with-mumbai-40.vercel.app/images/past-events/zero2web3/title.jpg</image:loc>
+      <image:loc>https://www.hackwithmumbai.com/images/past-events/zero2web3/title.jpg</image:loc>
     </image:image>
     <image:image>
-      <image:loc>https://hack-with-mumbai-40.vercel.app/images/past-events/rocketride-buildathon/title.jpg</image:loc>
+      <image:loc>https://www.hackwithmumbai.com/images/past-events/rocketride-buildathon/title.jpg</image:loc>
     </image:image>
     <image:image>
-      <image:loc>https://hack-with-mumbai-40.vercel.app/images/past-events/zero-internet-ctf/title.jpg</image:loc>
+      <image:loc>https://www.hackwithmumbai.com/images/past-events/zero-internet-ctf/title.jpg</image:loc>
     </image:image>
 
     <!-- Videos for Google Video Search -->
     <video:video>
-      <video:thumbnail_loc>https://hack-with-mumbai-40.vercel.app/images/posters/hackverse-poster.webp</video:thumbnail_loc>
+      <video:thumbnail_loc>https://www.hackwithmumbai.com/images/posters/hackverse-poster.webp</video:thumbnail_loc>
       <video:title>Hack With Mumbai 4.0 — Official Arena Backdrop</video:title>
       <video:description>36-hour national-level offline hackathon on 27–28 February 2027 at BVUDET, Kharghar, Navi Mumbai, organised by Hack With India.</video:description>
-      <video:content_loc>https://hack-with-mumbai-40.vercel.app/videos/hackverse-bg.mp4</video:content_loc>
+      <video:content_loc>https://www.hackwithmumbai.com/videos/hackverse-bg.mp4</video:content_loc>
       <video:publication_date>2026-12-26T00:00:00+05:30</video:publication_date>
       <video:family_friendly>yes</video:family_friendly>
     </video:video>
     <video:video>
-      <video:thumbnail_loc>https://hack-with-mumbai-40.vercel.app/images/posters/output1-poster.webp</video:thumbnail_loc>
+      <video:thumbnail_loc>https://www.hackwithmumbai.com/images/posters/output1-poster.webp</video:thumbnail_loc>
       <video:title>Hack With Mumbai 4.0 Stage 01 — When Code Meets Pure Adrenaline</video:title>
       <video:description>Cinematic chapter preview for Hack With Mumbai 4.0 at BVUDET Navi Mumbai Campus.</video:description>
-      <video:content_loc>https://hack-with-mumbai-40.vercel.app/videos/output1.mp4</video:content_loc>
+      <video:content_loc>https://www.hackwithmumbai.com/videos/output1.mp4</video:content_loc>
       <video:publication_date>2026-12-26T00:00:00+05:30</video:publication_date>
       <video:family_friendly>yes</video:family_friendly>
     </video:video>
     <video:video>
-      <video:thumbnail_loc>https://hack-with-mumbai-40.vercel.app/images/posters/output2-poster.webp</video:thumbnail_loc>
+      <video:thumbnail_loc>https://www.hackwithmumbai.com/images/posters/output2-poster.webp</video:thumbnail_loc>
       <video:title>Hack With Mumbai 4.0 Stage 02 — Assemble The Syndicate</video:title>
       <video:description>Squad formation protocol (2–4 student members) across AI/ML, Full-Stack Web, Mobile, Cloud, Cybersecurity, and Web3.</video:description>
-      <video:content_loc>https://hack-with-mumbai-40.vercel.app/videos/output2.mp4</video:content_loc>
+      <video:content_loc>https://www.hackwithmumbai.com/videos/output2.mp4</video:content_loc>
       <video:publication_date>2026-12-26T00:00:00+05:30</video:publication_date>
       <video:family_friendly>yes</video:family_friendly>
     </video:video>
     <video:video>
-      <video:thumbnail_loc>https://hack-with-mumbai-40.vercel.app/images/posters/output3-poster.webp</video:thumbnail_loc>
+      <video:thumbnail_loc>https://www.hackwithmumbai.com/images/posters/output3-poster.webp</video:thumbnail_loc>
       <video:title>Hack With Mumbai 4.0 Stage 03 — Grand Finale &amp; Podium Showcase</video:title>
       <video:description>Closing visual showcase for Hack With Mumbai 4.0 featuring ₹1,50,000 podium prize pool and campus incubation.</video:description>
-      <video:content_loc>https://hack-with-mumbai-40.vercel.app/videos/output3.mp4</video:content_loc>
+      <video:content_loc>https://www.hackwithmumbai.com/videos/output3.mp4</video:content_loc>
       <video:publication_date>2026-12-26T00:00:00+05:30</video:publication_date>
       <video:family_friendly>yes</video:family_friendly>
     </video:video>
   </url>
 
   <url>
-    <loc>https://hack-with-mumbai-40.vercel.app/readme/HWI%20BROCHERS%20.pdf</loc>
+    <loc>https://www.hackwithmumbai.com/readme/HWI%20BROCHERS%20.pdf</loc>
     <lastmod>2026-12-29</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>

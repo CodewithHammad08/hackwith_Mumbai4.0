@@ -90,7 +90,7 @@ export const CLUB_FOOTER_DATA = {
   emailLabel: "HackWithIndia BVDU",
   mapsUrl: "https://maps.app.goo.gl/3Fkd49yz2BPXfqBw7",
   chapterPortalUrl: "https://hwi-murex.vercel.app",
-  websiteUrl: "https://hackwithmumbai.com",
+  websiteUrl: "https://www.hackwithmumbai.com",
   unstopUrl: UNSTOP_REGISTRATION_URL,
   socials: {
     instagram: "https://www.instagram.com/hwi_bvudet_nm/",
